@@ -17,17 +17,13 @@ permissions:
 jobs:
   textbook:
     runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/xu-cheng/texlive-debian:20260401@sha256:35951023f74597247b06cd6b174e08fddbfb2d9ab4894e7019776659a08c6c6c
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-
-      - name: Install TeX Live and latexmk
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            latexmk lmodern texlive-latex-extra texlive-fonts-recommended texlive-pictures
 
       - name: Compile textbook with pdfLaTeX
         run: |
