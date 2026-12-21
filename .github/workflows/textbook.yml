@@ -1,0 +1,43 @@
+name: Compile Textbook
+run-name: "Specialist Mathematics — Build #${{ github.run_number }}"
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  textbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Install TeX Live and latexmk
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            latexmk lmodern texlive-latex-extra texlive-fonts-recommended texlive-pictures
+
+      - name: Compile textbook with pdfLaTeX
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+          mv main.pdf Specialist-Mathematics.pdf
+
+      - name: Publish PDF on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="rev-${GITHUB_RUN_NUMBER}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" Specialist-Mathematics.pdf --clobber
+          else
+            gh release create "$tag" Specialist-Mathematics.pdf \
+              --target "$GITHUB_SHA" \
+              --title "Specialist Mathematics — Revision $GITHUB_RUN_NUMBER" \
+              --notes "Textbook PDF built from commit $GITHUB_SHA."
+          fi

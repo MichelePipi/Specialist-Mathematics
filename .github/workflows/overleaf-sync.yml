@@ -1,0 +1,90 @@
+name: Sync Overleaf
+on:
+  schedule:
+    # UTC window covers Adelaide standard and daylight time. The local gate below
+    # also prevents delayed scheduled runs from syncing after 8 pm.
+    - cron: '5,20,35,50 0-9,22-23 * * *'
+    - cron: '35,50 21 * * *'
+    - cron: '5,20 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: textbook-overleaf-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check credentials
+        id: ready
+        env:
+          OL: ${{ secrets.OVERLEAF_GIT_TOKEN }}
+          GH: ${{ secrets.TEXTBOOK_SYNC_TOKEN }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            hour=$(TZ=Australia/Adelaide date +%H)
+            if (( 10#$hour < 8 || 10#$hour >= 20 )); then
+              echo "Outside 08:00–20:00 Adelaide; skipping sync."
+              exit 0
+            fi
+          fi
+          if [[ -n "$OL" && -n "$GH" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Waiting for OVERLEAF_GIT_TOKEN and TEXTBOOK_SYNC_TOKEN."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.enabled == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Read Overleaf source without checking out its files
+        if: steps.ready.outputs.enabled == 'true'
+        env:
+          OL: ${{ secrets.OVERLEAF_GIT_TOKEN }}
+          PROJECT_ID: ${{ secrets.OVERLEAF_PROJECT_ID }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          [[ "$PROJECT_ID" =~ ^[a-f0-9]{24}$ ]]
+          git -c credential.helper= -c 'credential.helper=!f() { if [ "$1" = get ]; then printf "password=%s\n" "$OL"; fi; }; f' fetch --no-tags https://git@git.overleaf.com/"$PROJECT_ID" HEAD
+          [[ "$(git ls-tree FETCH_HEAD -- main.tex | cut -d' ' -f1)" == 100644 ]]
+          git show FETCH_HEAD:main.tex > "$RUNNER_TEMP/source.tex"
+          grep -Fq '\begin{document}' "$RUNNER_TEMP/source.tex"
+          grep -Fq '\end{document}' "$RUNNER_TEMP/source.tex"
+      - name: Open and merge a source-only pull request
+        if: steps.ready.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.TEXTBOOK_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse HEAD)
+          current=$(git rev-parse HEAD:main.tex)
+          next=$(git hash-object "$RUNNER_TEMP/source.tex")
+          if [[ "$current" == "$next" ]]; then echo 'Already in sync'; exit 0; fi
+          expected=$(git log -1 --first-parent --format=%s --grep='^Overleaf snapshot [0-9a-f]\{40\}$')
+          expected=${expected#Overleaf snapshot }
+          if [[ "$current" != "${expected:-64ae874b5f0058e074ecdd799be841ca2b7a3607}" ]]; then
+            echo "::error::GitHub main.tex changed independently. Reconcile with Overleaf before continuing."
+            exit 1
+          fi
+          branch="overleaf-sync/$base-$next"
+          gh auth setup-git
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "::error::Sync branch already exists. Inspect the pending sync before retrying."
+            exit 1
+          fi
+          git switch -c "$branch"
+          cp "$RUNNER_TEMP/source.tex" main.tex
+          git add -- main.tex
+          [[ "$(git rev-parse :main.tex)" == "$next" ]]
+          git -c user.name='Overleaf Sync' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Overleaf snapshot $next"
+          head=$(git rev-parse HEAD)
+          git push origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr create --base main --head "$branch" --title "Overleaf sync: $(date -u '+%F %R UTC')" --body 'Automatic main.tex update from Overleaf. Editorial review is advisory.')
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" == "$base" ]]
+          gh pr merge "$pr" --squash --match-head-commit "$head" --subject "Overleaf snapshot $next" --delete-branch
