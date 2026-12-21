@@ -37,3 +37,9 @@ latexmk -pdf main.tex
 ```
 
 This produces `main.pdf`. The build runs LaTeX as many times as needed to resolve the table of contents and cross-references.
+
+### GitHub Actions
+
+Every push to `main` builds the textbook. Download the PDF from the **Specialist-Mathematics** artifact on the build's run summary.
+
+[Download the latest build](https://github.com/MichelePipi/Specialist-Mathematics/releases/latest/download/Specialist-Mathematics.pdf)
