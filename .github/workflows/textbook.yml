@@ -4,9 +4,15 @@ run-name: "Specialist Mathematics — Build #${{ github.run_number }}"
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: Edition tag (for example, 2027.1)
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   textbook:
@@ -28,16 +34,53 @@ jobs:
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main.tex
           mv main.pdf Specialist-Mathematics.pdf
 
-      - name: Publish PDF on GitHub Releases
+      - name: Save PDF as a build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Specialist-Mathematics
+          path: Specialist-Mathematics.pdf
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: textbook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Download the built PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: Specialist-Mathematics
+
+      - name: Tag and publish the edition
         env:
+          EDITION_TAG: ${{ inputs.edition }}
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          tag="rev-${GITHUB_RUN_NUMBER}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" Specialist-Mathematics.pdf --clobber
-          else
-            gh release create "$tag" Specialist-Mathematics.pdf \
-              --target "$GITHUB_SHA" \
-              --title "Specialist Mathematics — Revision $GITHUB_RUN_NUMBER" \
-              --notes "Textbook PDF built from commit $GITHUB_SHA."
+          if [[ ! "$EDITION_TAG" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] ||
+             ! git check-ref-format "refs/tags/$EDITION_TAG"; then
+            echo "Use a valid edition tag such as 2027.1."
+            exit 1
           fi
+
+          test -s Specialist-Mathematics.pdf
+
+          # Create the tag without moving any existing tag. A retry can reuse
+          # a tag already created for this exact commit.
+          if ! gh api --method POST "repos/$GH_REPO/git/refs" \
+            -f ref="refs/tags/$EDITION_TAG" -f sha="$GITHUB_SHA" --silent; then
+            tagged_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$EDITION_TAG" --jq '.object.sha')
+            if [[ "$tagged_sha" != "$GITHUB_SHA" ]]; then
+              echo "Edition tag already points to a different Git object."
+              exit 1
+            fi
+          fi
+
+          gh release create "$EDITION_TAG" Specialist-Mathematics.pdf \
+            --verify-tag --latest \
+            --title "Specialist Mathematics — Edition $EDITION_TAG" \
+            --notes "Textbook PDF built from commit $GITHUB_SHA."
