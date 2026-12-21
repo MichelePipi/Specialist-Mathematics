@@ -382,6 +382,11 @@
 
 Write your preface here.
 
+\chapter*{Acknowledgements} 
+\addcontentsline{toc}{chapter}{Acknowledgements}
+\markboth{Acknowledgements}{Acknowledgements}
+We acknowledge  
+
 \chapter*{To the student}
 \addcontentsline{toc}{chapter}{To the student}
 \markboth{To the student}{To the student}
@@ -1624,15 +1629,16 @@ To approach such problems, we generally apply the following procedure:
         $$(R \cos\theta - x) \frac{dx}{dt} = Rx \sin\theta \frac{d\theta}{dt},$$
         so
         $$\frac{dx}{dt} = \left( \frac{Rx \sin\theta}{R \cos\theta - x} \right)\frac{d\theta}{dt}.$$
-        \begin{flushright}
-            $\blacksquare$
-        \end{flushright}
         
         \item Suppose $R=3$ cm and $L=5$ cm, and the wheel rotates at a constant angular velocity of 15 rad/s. It is known that if the speed of the piston exceeds 40 cm/s, then the engine goes into \textit{overload} mode which is unhealthy for its operational lifespan. At the instant when $\theta=\frac{\pi}{2}$ rad, determine whether the engine is in \textit{overload} mode.
 
         It is clear we are given $R=3$cm, $L=5$cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine \textit{is} in \textit{overload} mode.
     \end{enumerate}
 \end{example}
+
+\begin{exercise}
+    
+\end{exercise}
 
 \begin{exercise}
     
@@ -2370,14 +2376,14 @@ $$\frac{P-y}{y}=\pm e^{-c}\cdot e^{-kt}$$
 $$\frac{P}{y}-1=Ae^{-kt} \,\, \{A=\pm e^{-c}\}$$
 $$y=\frac{P}{1+Ae^{-kt}}.$$
 \begin{example}
-    A wildlife reserve introduces a population of deer with an initial count of 200 ($t$ in years). Due to scarce habitat resources, the population approaches a limiting capacity of 1000, governed by the logistic differential equation $\frac{dy}{dt} = k(P-y)y$ with growth parameter $k = 0.0005$.
+    A wildlife reserve introduces a population of deer with an initial count of 200 ($t$ in years). Due to scarce habitat resources, the population approaches a limiting capacity of 1000, governed by the differential equation $$\frac{dy}{dt} = k(P-y)y$$ with growth parameter $k = 0.0005$.
 
     \begin{enumerate}[label=(\alph*)]
         \item Write down the governing differential equation for this population.
         
         \vspace{0.3em}
         
-        Substituting $P = 1000$ and $k = 0.0005$ into the logistic differential equation gives
+        Using $P = 1000$ and $k = 0.0005$ gives
         $$\frac{dy}{dt} = 0.0005(1000-y)y.$$
 
         \item Find the particular solution for $t \ge 0$.
@@ -2407,21 +2413,79 @@ $$y=\frac{P}{1+Ae^{-kt}}.$$
     \end{enumerate}
 \end{example}
 \begin{exercise}
-    A regional town monitors the adoption of electric vehicles (EVs), where $y$ denotes the number of EVs on the road at time $t$ (in years). Initially, there are $500$ EVs. Due to limited grid capacity, the number of EVs approaches a limiting value of $2500$, modelled by the differential equation $\frac{dy}{dt} = 0.0002(P-y)y$.
-
-    \begin{enumerate}[label=(\alph*)]
-        \item State the differential equation modelling this EV adoption.
-        \item Determine the particular solution for $t \ge 0$.
-        \item Calculate the number of EVs on the road after $4$ years, giving your answer to the nearest whole number.
-    \end{enumerate}
-\end{exercise}
-\begin{exercise}
-    Marine biologists at a coastal sanctuary are tracking the regrowth of a kelp forest, where $y$ represents the area covered (in $\text{m}^2$) after $t$ months. Constrained by available seabed space, the coverage levels off toward a maximum capacity of $600\text{ m}^2$, following the differential equation $\frac{dy}{dt} = k(P-y)y$ with growth constant $k = 0.0005$.
+    Marine biologists at a coastal sanctuary are tracking the regrowth of a kelp forest, where $y$ represents the area covered (in $\text{m}^2$) after $t$ months. Constrained by available seabed space, the coverage levels off toward a maximum capacity of $600\text{ m}^2$, following the differential equation $$\frac{dy}{dt} = 0.001(P-y)y.$$
 
     \begin{enumerate}[label=(\alph*)]
         \item State the differential equation describing this kelp bed recovery.
-        \item It is known that at the beginning of the research, the kelp spans $120\text{ m}^2$. Obtain the particular solution for $t \ge 0$.
+        \item At the beginning of the research, the kelp spanned across $120\text{ m}^2$. Determine the particular solution for $t \ge 0$.
         \item Estimate the area covered after $6$ months accurate to three significant figures.
+    \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+    During an experimental rocket engine test, engineers measure the chamber pressure $P$ (in $\text{kPa}$) at time $t$ (in milliseconds) as propellant combustion stabilises. The pressure buildup is governed by the logistic differential equation
+    \[
+        \frac{dP}{dt} = 0.25P\left(1 - \frac{P}{60}\right),
+    \]
+    whose particular solution for the initial ignition pressure $P(0) = 4$ is
+    \[
+        P(t) = \frac{60}{1 + 14e^{-0.25t}}.
+    \]
+
+    \begin{enumerate}[label=(\alph*)]
+        \item State the steady-state operating pressure of the combustion chamber according to this model.
+
+        \item The slope field below corresponds to the differential equation above. Using the given particular solution and initial condition, sketch the solution curve on the slope field for $0 \le t \le 24$, clearly showing its behaviour near any equilibrium values.
+
+        \begin{center}
+        \begin{tikzpicture}[
+            >=stealth,
+            scale=0.85,
+            declare function={
+                % dP/dt = 0.25 * P * (1 - P/60)
+                % x-axis: 0 to 24 -> 0 to 10.08 cm (xscale = 0.42 cm/unit)
+                % y-axis: 0 to 66 -> 0 to 7.92 cm (yscale = 0.12 cm/unit)
+                slopeP(\pval) = 0.25 * \pval * (1 - \pval / 60) * (0.12 / 0.42);
+            }
+        ]
+            % Dashed steady-state asymptote at P = 60
+            \draw[dashed, black!70] (0, 7.2) -- (10.35, 7.2);
+
+            % Axes
+            \draw[->, thick] (-0.35, 0) -- (10.6, 0) node[right] {$t$};
+            \draw[->, thick] (0, -0.35) -- (0, 8.3) node[above] {$P$};
+            \node[below left] at (0, 0) {$0$};
+
+            % x-axis ticks and labels (major every 6, minor every 2)
+            \foreach \t in {2,4,...,24} {
+                \draw (\t*0.42, -0.07) -- (\t*0.42, 0.07);
+            }
+            \foreach \t in {6,12,18,24} {
+                \draw[thick] (\t*0.42, -0.11) -- (\t*0.42, 0.11);
+                \node[below=3pt] at (\t*0.42, 0) {$\t$};
+            }
+
+            % y-axis ticks and labels (major every 20, minor every 5)
+            \foreach \y in {5,10,...,65} {
+                \draw (-0.07, \y*0.12) -- (0.07, \y*0.12);
+            }
+            \foreach \y in {20,40,60} {
+                \draw[thick] (-0.11, \y*0.12) -- (0.11, \y*0.12);
+                \node[left=3pt] at (0, \y*0.12) {$\y$};
+            }
+
+            % Slope field segments
+            \foreach \t in {1,2,...,24} {
+                \foreach \y in {5,10,...,65} {
+                    \pgfmathsetmacro{\m}{slopeP(\y)}
+                    \pgfmathsetmacro{\ang}{atan(\m)}
+                    \draw[black!65, line width=0.55pt]
+                        ({\t*0.42 - 0.16*cos(\ang)}, {\y*0.12 - 0.16*sin(\ang)}) --
+                        ({\t*0.42 + 0.16*cos(\ang)}, {\y*0.12 + 0.16*sin(\ang)});
+                }
+            }
+        \end{tikzpicture}
+        \end{center}
     \end{enumerate}
 \end{exercise}
 
@@ -2440,18 +2504,16 @@ $$y=\frac{P}{1+Ae^{-kt}}.$$
 
         \item Initially there were $12\,000$ seabirds, that is, $y(0) = 12\,000$.
         \begin{enumerate}[label=(\roman*)]
-            \item Using integration, show that the seabird population is given by
+            \item Show that the seabird population is given by
             \[
                 y = \frac{12\,000T}{(T - 12\,000)e^{0.08t} + 12\,000}.
             \]
 
-            \item Find, to the nearest whole number, the value of the threshold level, $T$, if $30$ years after monitoring began there were $4000$ seabirds.
+            \item Given that the colony had fallen to $4000$ seabirds $30$ years after monitoring began, determine the threshold population $T$, rounded to the nearest whole number.
 
-            \item The figure below shows the slope field of the solutions to the differential equation for the value of $T$ found in part (b)(ii) ($T \approx 12\,834$). On the slope field, draw the solution curve using the initial condition and the information given in part (b)(ii).
+            \item The slope field below represents the differential equation for the threshold value $T$ found in part (b)(ii). Sketch the solution curve passing through the initial condition and the point given in part (b)(ii).
         \end{enumerate}
-    \end{enumerate}
-\end{exercise}
-\begin{center}
+    \begin{center}
             \begin{tikzpicture}[
                 >=stealth,
                 scale=0.85,
@@ -2495,6 +2557,8 @@ $$y=\frac{P}{1+Ae^{-kt}}.$$
                 }
             \end{tikzpicture}
         \end{center}
+    \end{enumerate}
+\end{exercise}
 
 \chapter{Vector Calculus}
 \section{Parametric Equations}
