@@ -1,0 +1,162 @@
+\chapter{Vector Calculus}
+\section{Parametric Equations}
+Up to now, we have typically used explicit functions, such as $y=f(x)$, or implicit relations, such as $x^2+y^2=1$, to describe lines and curves on the Cartesian plane. However, expressing $x$ and $y$ as independent functions of a \emph{parameter} is sometimes much more useful.
+
+\begin{definition}
+    \label{def:parametric-equations}
+    Let $I$ be an interval of $\R$ and let $x,y:I\to\R$ be functions. The equations
+    \[
+        \begin{cases}
+            x=x(t),\\
+            y=y(t),
+        \end{cases}
+        \qquad t\in I,
+    \]
+    are called the \emph{parametric equations} of the curve traced out by the point $(x(t),y(t))$ as $t$ varies over $I$. We call $t$ the \emph{parameter}.
+\end{definition}
+
+For instance, a line in $\R^2$ which passes through $(1,2)$ with direction $\left\langle3,2\right\rangle$ has parametric equations  $x(t)=1+3t$ and $y(t)=2+2t$, where $t\in\R$ is a parameter.
+\Needspace{10cm}
+\begin{samepage}
+
+\begin{example}
+    Let us sketch the parametric curve described by:
+    \[
+        \begin{cases}
+            x(t)=t,\\
+            y(t)=t^2,
+        \end{cases}
+        \quad t\in\R.
+    \]
+    \label{ex:parametric}
+\end{example}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            width=7.5cm,
+            height=5cm,
+            xmin=-3.25, xmax=3.25,
+            ymin=-0.65, ymax=10.8,
+            axis lines=middle,
+            axis line style={black!75, semithick},
+            xlabel={$x$},
+            ylabel={$y$},
+            xlabel style={font=\small},
+            ylabel style={font=\small},
+            xtick={-3,-2,-1,0,1,2,3},
+            ytick={0,2,4,6,8,10},
+            tick label style={font=\small, color=black!75},
+            tick style={black!60},
+            grid=major,
+            major grid style={draw=gray!25, line width=0.3pt}
+        ]
+            % The curve: y = x^2
+            \addplot[
+                color=blue!70!black,
+                very thick,
+                domain=-3.4:3.4,
+                samples=250,
+            ] {x^2};
+
+            % Direction arrows for increasing t
+            \addplot[
+                color=blue!70!black,
+                line width=1.2pt,
+                -{Stealth[length=2mm]},
+                domain=-2.8:-2.15,
+                samples=30,
+            ] {x^2};
+            \addplot[
+                color=blue!70!black,
+                line width=1.2pt,
+                -{Stealth[length=2mm]},
+                domain=1.95:2.6,
+                samples=30,
+            ] {x^2};
+
+            % Mark the vertex
+            \addplot[
+                only marks,
+                mark=*,
+                mark size=1.5pt,
+                color=blue!70!black,
+            ] coordinates {(0,0)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{A sketch of the parametric curve described by $x(t)=t$, $y(t)=t^2$ for $t\in\R$.}
+    \label{fig:parametric-parabola}
+\end{figure}
+Notice that Figure \ref{fig:parametric-parabola} is in fact a sketch of the function $f:\R\to\R$, $x\mapsto x^2$. However, how might we show that this is true? Thankfully, for some parametric equations, we may determine a Cartesian equation describing the curve. Indeed, notice that in Example \ref{ex:parametric}, we have $x=t$ and $y=t^2$. Substituting $x=t$ into our equation for $y$, we have: \[y=t^2=x^2.\] Hence, this parametric curve indeed describes $y=x^2$. In general, we may determine an explicit equation $y=f(x)$ for a parametric curve by re-arranging $x(t)$ to determine $t$ as a function of $x$, and substituting the given equation into $y(t)$. 
+\end{samepage}
+\section{Arc lengths}
+\begin{proposition}
+    Let $x(t)$ and $y(t)$ be continuously differentiable\footnote{A function $f$ is continuously differentiable on an interval $I$ if the derivative $f'$ exists and is continuous on $I$.} parametric equations describing the path of a curve, where $a\leq t\leq b$ for some $a<b$. If this curve has velocity vector $\mathbf{v}=\left\langle x'(t),y'(t)\right\rangle$, then the length of the curve is: \[\int_a^b\lvert\mathbf{v}\rvert\,dt=\int_a^b\sqrt{\left[x'(t)\right]^2+\left[y'(t)\right]^2}\,dt.\]
+    % \begin{proof}[Proof idea]
+    %     \renewcommand{\qedsymbol}{}
+    %     Suppose we choose a number of points along the curve and join successive points by straight line segments. Adding the lengths of these segments gives us an approximation to the length of the curve.
+
+    %     Consider two such points corresponding to $t$ and $t+\Delta t$, where $\Delta t$ is small and positive. Let $\Delta x$ and $\Delta y$ be the changes in the $x$ and $y$ coordinates, respectively.
+    %     \par\smallskip{\centering
+    %         \begin{tikzpicture}[scale=.77,font=\small,line cap=round,line join=round]
+    %             \coordinate (P) at (0,0);
+    %             \coordinate (Q) at (6,2.7);
+    %             \coordinate (R) at (6,0);
+    %             \draw[dashed] (P) -- node[below=3pt] {$|\Delta x|$} (R)
+    %                 -- node[right=3pt] {$|\Delta y|$} (Q);
+    %             \draw (5.76,0) -- (5.76,.24) -- (6,.24);
+    %             \draw[thick] plot[domain=-.85:6.45,samples=60]
+    %                 (\x,{.065*\x*\x+.06*\x});
+    %             \draw[very thick] (P) -- node[midway,sloped,above=4pt]
+    %                 {$\sqrt{(\Delta x)^2+(\Delta y)^2}$} (Q);
+    %             \fill (P) circle (2pt) node[above left] {$t$};
+    %             \fill (Q) circle (2pt) node[above left] {$t+\Delta t$};
+    %         \end{tikzpicture}
+    %     \par}\smallskip
+    %     Since $x'(t)$ and $y'(t)$ give the rates of change of $x$ and $y$ with respect to $t$, we have $\Delta x\approx x'(t)\Delta t$ and $\Delta y\approx y'(t)\Delta t$. Hence, by Pythagoras' theorem, the length of the line segment is
+    %     \[
+    %         \sqrt{(\Delta x)^2+(\Delta y)^2}
+    %         \approx \sqrt{[x'(t)]^2+[y'(t)]^2}\,\Delta t
+    %         =\lvert\mathbf{v}(t)\rvert\,\Delta t.
+    %     \]
+    %     That is, over a short time interval, we may approximate the distance travelled by multiplying the speed at the beginning of the interval by its duration. Adding these distances over $[a,b]$ and letting the widths of the intervals approach zero gives
+    %     \[
+    %         L=\int_a^b\lvert\mathbf{v}(t)\rvert\,dt
+    %          =\int_a^b\sqrt{[x'(t)]^2+[y'(t)]^2}\,dt.
+    %     \]
+    % \end{proof} 
+\end{proposition}
+
+\begin{example}
+    Let us determine the length of the curve given by
+    $x(t)=\cos t$, $y(t)=\sin t$, $0\leq t\leq\pi/2$.
+    Differentiating with respect to $t$, we have $x'(t)=-\sin t$ and $y'(t)=\cos t$. Hence,
+    \par\smallskip\noindent\hfill $\displaystyle \begin{aligned}
+            L&=\int_0^{\pi/2}\sqrt{(-\sin t)^2+(\cos t)^2}\,dt\\
+             &=\int_0^{\pi/2}\sqrt{\sin^2 t+\cos^2 t}\,dt\\
+             &=\int_0^{\pi/2}1\,dt=\frac{\pi}{2}.
+        \end{aligned}$
+    \hfill
+        \begin{tikzpicture}[baseline=(current bounding box.center),scale=1.6,>=stealth,font=\small]
+            \draw[step=.25,gray!35,very thin] (0,0) grid (1.25,1.25);
+            \draw[->] (-.08,0)--(1.36,0) node[right] {$x$};
+            \draw[->] (0,-.08)--(0,1.36) node[above] {$y$};
+            \node[below left] at (0,0) {$O$};
+            \draw (.5,.025)--(.5,-.025) node[below] {$0.5$};
+            \draw (.025,.5)--(-.025,.5) node[left] {$0.5$};
+            \draw[thick] (1,0) arc (0:90:1);
+            \draw[very thick,->] (37:1) arc (37:50:1);
+            \fill (1,0) circle (1.2pt) node[below] {$1$};
+            \fill (0,1) circle (1.2pt) node[left] {$1$};
+        \end{tikzpicture}\hfill\null\par\smallskip
+    \noindent This is what we would expect, since the curve traces out a quarter of the unit circle.
+\end{example}
+
+\begin{exercise}
+    Determine the length of the curve given by
+    \[
+        x(t)=2\cos t,\qquad y(t)=2\sin t,\qquad 0\leq t\leq\pi.
+    \]
+\end{exercise}
+

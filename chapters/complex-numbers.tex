@@ -1,0 +1,434 @@
+\chapter{Complex Numbers}
+\section{The imaginary unit} 
+The equation $x+2=1$ has a solution in $\Z$, namely $x=-1$. 
+
+The roots of the polynomial $f(x)=x^2-2$ are given by $x=\pm \sqrt{2}$, where $\sqrt{2}$ is irrational. However, even with the real numbers, there are no solutions to simple polynomial equations such as $x^2+1=0$. For the solutions of such equations (if they exist), we require a larger set of numbers. To overcome this limitation, the real number system is extended to include a new type of number. 
+\begin{remark}
+    This brief explanation may still not serve as convincing evidence for why mathematics introduced complex numbers. Beyond solving polynomials, complex numbers are widely used in applied mathematics. For instance, complex numbers are integral to electrical engineering in modelling AC power, impedance, sound analysis (Fourier transforms), and wave functions.
+\end{remark}
+\begin{definition}
+    The \emph{imaginary} unit $i$ is the constant satisfying \[i^2=-1.\]
+    Numbers of the form \[z=x+yi\] where $x,y\in\R$, are called \emph{complex numbers}. When $y=0$, $z$ is real. When $x=0$ and $y\neq 0$, we say $z$ is \emph{purely imaginary}. We define $\Re(z)=x$ to be the \emph{real} part of a complex number, and $\Im(z)=y$ to be the \emph{imaginary} part of a complex number. 
+    \label{def:complex-numbers}
+\end{definition}
+\begin{remark}
+    The set of all complex numbers is denoted by $\C$, and may be represented as $\C=\set{x+yi:x,y\in\R}.$ All real numbers may be expressed as complex numbers by choosing $y=0$ in Definition \ref{def:complex-numbers}, that is, every real number is a complex number.
+\end{remark}
+\begin{remark}
+    The set of complex numbers $\C$ is not ordered. That is, the statement $z_1<z_2$ does not make sense for complex numbers $z_1$ and $z_2$. 
+\end{remark}
+\section{Complex numbers in cartesian form}
+We have defined complex numbers in the form $z=x+yi$, where $i^2=-1$. We now move to understanding the properties of such numbers, and derive their analogues of the four standard arithmetic operations for real numbers.
+\begin{proposition}[Arithmetic with complex numbers]
+Let $z_1=a+bi$, $z_2=c+di$, where $a,b,c,d\in\R$. Then: \begin{enumerate}
+    \item[(1)] $z_1+z_2=(a+c)+(b+d)i$.
+    \item[(2)] $z_1-z_2=(a-c)+(b-d)i$.
+    \item[(3)] $z_1z_2=(ac-bd)+(ad+bc)i$.
+    \item[(4)] If $z_2\ne0$, then $\displaystyle\frac{z_1}{z_2}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i$.
+\end{enumerate}
+\begin{proof}
+    We prove (4), and leave the rest as exercises. Since $z_2\ne0$, its conjugate $c-di$ is also non-zero. We have 
+    \begin{equation*}\frac{z_1}{z_2}=\frac{a+bi}{c+di}=\frac{a+bi}{c+di}\times \frac{c-di}{c-di}=\frac{(ac+bd)+(bc-ad)i}{c^2+d^2}.\qedhere\end{equation*}\end{proof}
+\end{proposition}
+\begin{example}
+    Take $z_1=1+i$ and $z_2=3-2i$. Then, we have: \[z_1+z_2=(1+i)+(3-2i)=(1+3)+(1-2)i=4-i.\]
+\end{example}
+\begin{exercise}
+    Let $z_1=3+\sqrt{2}i$ and $z_2=1+i$. Find $z_1z_2$ in the form $(a-\sqrt{b})+(a+\sqrt{b})i$, where $a,b\in\Z$. 
+\end{exercise}
+The following exercise illustrates the fact the quadratic formula is valid for problems with complex coefficients. 
+\begin{exercise}
+    Determine the values of $z$ such that $\displaystyle z^2-(2+i)z+(3+i)=0$. Hence, express $z^2-(2+i)z+(3+i)$ as the product of two linear factors. 
+\end{exercise}
+\begin{definition}
+    The \emph{conjugate} of $z=a+bi$ is $a-bi$, and is denoted $\bar{z}$.
+    \label{def:conjugate}
+\end{definition}
+\begin{example}
+    The conjugate of $1+2i$ is $1-2i$. The conjugate of any real number $x$ is itself. 
+\end{example}
+\begin{exercise}
+    Let $z=a+bi$. Prove that $z+\bar{z}$ is entirely real, and is equal to $2\cdot\Re(z)$.
+\end{exercise}
+\begin{definition}
+\label{def:complex-plane}
+    The \emph{complex plane} is the plane in which we represent each complex number $z=a+bi$ by the point $P(a,b)$. We call the horizontal axis the \emph{real axis} and the vertical axis the \emph{imaginary axis}. A diagram in which we represent complex numbers in this way is called an \emph{Argand diagram}.
+\end{definition}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=.51,>=stealth,font=\small]
+        \foreach \offset in {0,11} {
+            \begin{scope}[xshift=\offset cm]
+                \draw[step=1,gray!35,very thin] (-4,-4) grid (4,4);
+                \draw[<->] (-4.4,0)--(4.4,0) node[right] {$\Re$};
+                \draw[<->] (0,-4.4)--(0,4.4) node[above] {$\Im$};
+                \node[below left,inner sep=2pt] at (0,0) {$O$};
+                \foreach \k in {-4,-2,2,4} {
+                    \draw (\k,.09)--(\k,-.09) node[below,inner sep=1pt,font=\scriptsize] {$\k$};
+                    \draw (.09,\k)--(-.09,\k) node[left,inner sep=1pt,font=\scriptsize] {$\k$};
+                }
+            \end{scope}
+        }
+        \begin{scope}[xshift=11cm]
+            \fill (2,3) circle (2pt) node[above] {$2+3i$};
+            \fill (-3,1) circle (2pt) node[above] {$-3+i$};
+            \fill (2,-2) circle (2pt) node[below] {$2-2i$};
+            \fill (0,-2) circle (2pt) node[above right,inner sep=2pt] {$-2i$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{The complex plane (left) and an Argand diagram (right).}
+\end{figure}
+\begin{remark}
+    Notice that the real numbers lie on the real axis, whilst the purely imaginary numbers lie on the imaginary axis. In particular, the origin $O$ represents the complex number $0$.
+\end{remark}
+\begin{exercise}
+    Plot $3+i$, $-2+3i$, $-1-2i$, $3-i$, $-3$ and $2i$ on an Argand diagram.
+\end{exercise}
+\begin{definition}\label{def:magnitude}
+    Let $z=a+bi$, where $a,b\in\R$. The \emph{modulus}
+    (or \emph{magnitude}) of $z$, denoted by $|z|$, is the distance from the origin $O$ to the point $P(a,b)$ representing $z$ in the Argand diagram. By Pythagoras' theorem,
+    \[
+        |z|=\sqrt{a^2+b^2}.
+    \]
+\end{definition}
+\section{Complex numbers in polar form}
+
+Consider a complex number $z$ such that $|z|=2$, that is, $z$ is a point on the circle of radius $2$ centred at the origin. Hence, knowing the modulus of $z$ alone is insufficient to determine $z$. We also require the angle that the ray from $O$ through $P$ makes with the positive real axis, where $P$ represents $z$.
+\begin{figure}[H] 
+    \centering
+    \begin{tikzpicture}[scale=1.15,>=stealth,font=\small]
+        \draw[step=.5,gray!35,very thin] (-2.5,-2.5) grid (2.5,2.5);
+        \draw[<->] (-2.7,0)--(2.7,0) node[right] {$\Re$};
+        \draw[<->] (0,-2.7)--(0,2.7) node[above] {$\Im$};
+        \draw[thick] (0,0) circle (2);
+        \draw[dashed] (0,0)--(35:2) node[midway,above left,inner sep=2pt] {$2$};
+        \draw[dashed] (0,0)--(140:2);
+        \draw[dashed] (0,0)--(235:2);
+        \fill (0,0) circle (1.2pt) node[below right] {$O$};
+        \fill (35:2) circle (1.6pt) node[above right] {$z_1$};
+        \fill (140:2) circle (1.6pt) node[above left] {$z_2$};
+        \fill (235:2) circle (1.6pt) node[below left] {$z_3$};
+    \end{tikzpicture}
+    \caption{Complex numbers with modulus $2$.}
+\end{figure}
+\begin{definition}
+    Let $z\neq 0$ be represented by the point $P$. An
+    \emph{argument} of $z$ is an angle of rotation from the positive real axis to the ray from $O$ through $P$. We take anticlockwise rotations to be positive and clockwise rotations to be negative.
+\end{definition}
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[>=stealth,scale=1.25]
+        \draw[<->] (-.45,0) -- (3.6,0) node[right] {$\Re$};
+        \draw[<->] (0,-.38) -- (0,2.28) node[above] {$\Im$};
+        \node[below left] at (0,0) {$O$};
+        \draw[densely dashed,gray] (0,1.8) node[left,black] {$b$}
+            -- (2.4,1.8) -- (2.4,0) node[below,black] {$a$};
+        \draw[thick] (0,0) -- (2.4,1.8) node[midway,above left] {$r$};
+        \fill (2.4,1.8) circle (2pt) node[right] {$P(a,b)$};
+        \draw[->] (.77,0) arc (0:36.87:.77);
+        \node at (18.435:1.03) {$\theta$};
+    \end{tikzpicture}
+    \caption{The modulus $r$ and an argument $\theta$ of $z=a+bi$.}
+    \label{fig:polar-distance}\label{fig:complex-number-polar}
+\end{figure}
+A complete revolution leaves the ray unchanged. Thus, if $\theta$ is an argument of $z$, then all the arguments of $z$ are given by
+\[
+    \theta+2k\pi,\qquad k\in\Z.
+\]
+We call the unique argument in the interval $(-\pi,\pi]$ the
+\emph{principal argument} of $z$ and denote it by $\arg z$.
+\begin{remark}
+    Note that if $z$ is a negative real number, then $\arg z=\pi$, since $-\pi\notin(-\pi,\pi]$.
+\end{remark}
+Writing $r=|z|$ and taking $\theta$ to be any argument of $z$, we have $a=r\cos\theta$ and $b=r\sin\theta$. Hence the \emph{polar form} of $z$ is
+\[
+    z=r(\cos\theta+i\sin\theta)=r\cis\theta,
+    \qquad \cis\theta=\cos\theta+i\sin\theta.
+\]
+The number $0$ can be written as $0\cis\theta$ for any $\theta\in\R$. Its argument is undefined.
+Let us now consider how we may determine $\arg z$. For $a\neq 0$, dividing $b=r\sin\theta$ by $a=r\cos\theta$ gives
+\[
+    \tan\theta=\frac{b}{a}.
+\]
+The quotient $b/a$ gives the gradient of the line through $O$ and $P$. Since the two opposite rays on this line have the same gradient, the value of $\tan\theta$ alone does not determine $\arg z$.
+\begin{example}
+    Let us express $1+i$ and $-(1+i)$ in polar form using their principal arguments. First, we have
+    \[
+        |1+i|=\sqrt{1^2+1^2}=\sqrt{2},\qquad
+        |-1-i|=\sqrt{(-1)^2+(-1)^2}=\sqrt{2}.
+    \]
+    Hence, $1+i$ and $-(1+i)$ have the same modulus. However, as seen in the Argand diagram below, their arguments differ by an odd multiple of $\pi$.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.5,>=stealth]
+            \draw[<->] (-1.55,0) -- (1.55,0) node[right] {$\Re$};
+            \draw[<->] (0,-1.42) -- (0,1.42) node[above] {$\Im$};
+            \draw[thick] (-1,-1) -- (1,1);
+            \fill (1,1) circle (1pt) node[right] {$1+i$};
+            \fill (-1,-1) circle (1pt) node[left] {$-1-i$};
+            \node[above left] at (0,0) {$O$};
+            \draw[->] (.64,0) arc (0:45:.64);
+            \node at (22.5:1.02) {$\frac{\pi}{4}$};
+            \draw[->] (.64,0) arc (0:-135:.64);
+            \node at (-65:1.04) {$-\frac{3\pi}{4}$};
+        \end{tikzpicture}
+    \end{center}
+    Since $(1,1)$ lies in the first quadrant, we have
+    \[
+        \arg(1+i)=\tan^{-1}\left(\frac{1}{1}\right)=\frac{\pi}{4}.
+    \]
+    Now, if we were to apply the same calculation to $-(1+i)$, we would obtain
+    \[
+        \tan^{-1}\left(\frac{-1}{-1}\right)=\frac{\pi}{4}.
+    \]
+    However, $(-1,-1)$ lies in the third quadrant. Hence, an argument of $-(1+i)$ is $\frac{\pi}{4}+\pi=\frac{5\pi}{4}$. As $\frac{5\pi}{4}>\pi$, we subtract $2\pi$ to obtain the principal argument. That is,
+    \[
+        \arg(-(1+i))=\frac{5\pi}{4}-2\pi=-\frac{3\pi}{4}.
+    \]
+    Thus, in polar form, we have
+    \[
+        1+i=\sqrt{2}\cis\frac{\pi}{4},
+        \qquad
+        -(1+i)=\sqrt{2}\cis\left(-\frac{3\pi}{4}\right).
+    \]
+\end{example}
+\begin{remark}
+\label{rem:arg}
+    In general, to determine $\arg z$, we first plot $P(a,b)$ on an Argand diagram. If $ab\neq 0$, the acute angle between $OP$ and the real axis is the \emph{reference angle}
+$\alpha=\tan^{-1}(|b|/|a|)$. Measuring from the positive real axis, we have the following cases.
+\[
+    \begin{array}{c|cccc}
+        \text{Quadrant} & \mathrm{I} & \mathrm{II} & \mathrm{III} & \mathrm{IV}\\ \hline
+        \arg z & \alpha & \pi-\alpha & -\pi+\alpha & -\alpha
+    \end{array}
+\]
+We may check our result by noting that $\cos\theta$ and $\sin\theta$ have the same signs as $a$ and $b$, respectively. If $z\neq 0$ and $P$ lies on either axis, we may determine $\arg z$ directly. That is, for $t>0$,
+\[
+    \arg t=0,\quad \arg(it)=\frac{\pi}{2},\quad
+    \arg(-t)=\pi,\quad \arg(-it)=-\frac{\pi}{2}.
+\]
+\end{remark}
+\begin{exercise}\label{ex:cartesian-polar-conversions}
+    \begin{itemize}
+        \item[(a)] Express each of the following in polar form using its principal argument.
+        \[
+            \begin{array}{@{}lll@{}}
+                \text{(i)}\ 2+2i & \text{(ii)}\ 1+\sqrt{3}i & \text{(iii)}\ -\sqrt{3}+i \\[14pt]
+                \text{(iv)}\ -2-2\sqrt{3}i & \text{(v)}\ 3-3i & \text{(vi)}\ -4i
+            \end{array}
+        \]
+        \item[(b)] Express each of the following in Cartesian form.
+        \[
+            \begin{array}{@{}lll@{}}
+                \text{(i)}\ \displaystyle 4\cis\frac{\pi}{6} &
+                \text{(ii)}\ \displaystyle 2\sqrt{2}\cis\frac{3\pi}{4} &
+                \text{(iii)}\ \displaystyle 3\cis\pi \\[14pt]
+                \text{(iv)}\ \displaystyle 2\cis\left(-\frac{\pi}{3}\right) &
+                \text{(v)}\ \displaystyle 6\cis\frac{2\pi}{3} &
+                \text{(vi)}\ \displaystyle 4\cis\left(-\frac{5\pi}{6}\right)
+            \end{array}
+        \]
+    \end{itemize}
+\end{exercise}
+\begin{proposition}\label{prop:cis-identities}
+    Take $x,y\in\R$. Then: \begin{itemize}
+        \item[(1)] $\displaystyle \cis x\times \cis y=\cis (x+y)$.
+        \item[(2)] $\displaystyle \frac{\cis x}{\cis y}=\cis (x-y)$.
+        \item[(3)] $\cis(x+2k\pi)=\cis x$ for $k\in\Z$. 
+    \end{itemize} 
+    \begin{proof}
+        We prove each of these in a similar process. For (1), we have: \begin{align*}
+            \cis x\times \cis y&=(\cos x+i\sin x)(\cos y+i\sin y)\\&= \cos x\cos y+i\sin x\cos y+i^2\sin x\sin y+i\sin y\cos x\\&=(\cos x\cos y-\sin x\sin y)+i(\sin x\cos y+\sin y\cos x)\\&= \cos(x+y)+i\sin(x+y)\\&=\cis(x+y).
+        \end{align*}
+        Then, for (2), we have: \begin{align*}
+            \frac{\cis x}{\cis y}&=\frac{\cos x+i\sin x}{\cos y+i\sin y}=\frac{\cos x+i\sin x}{\cos y+i\sin y}\times \frac{\cos y-i\sin y}{\cos y-i\sin y}\\&=\frac{(\cos x+i\sin x)(\cos{y}-i\sin y)}{\cos ^2y-i^2\sin^2y}\\&=\frac{\cos{x}\cos{y}+i\sin{x}\cos{y}-i^2\sin{x}\sin{y}-i\cos{x}\sin{y}}{\cos^2{y}+\sin^2{y}}\\&=(\cos{x}\cos{y}+\sin{x}\sin{y})+i(\sin{x}\cos{y}-\cos{x}\sin{y})\\&=\cos(x-y)+i\sin(x-y)\\&=\cis(x-y).
+        \end{align*}
+        Finally, (3) follows from addition identities, and the fact $\cos{2k\pi}=1$ and $\sin{2k\pi}=0$ when $k\in\Z$: \begin{align*}
+            \cis(x+2k\pi)&=\cos(x+2k\pi)+i\sin(x+2k\pi)\\
+            &=\cos x\cos(2k\pi)-\sin x\sin(2k\pi)\\
+            &\quad+i\bigl(\sin x\cos(2k\pi)+\cos x\sin(2k\pi)\bigr)\\
+            &=\cos x+i\sin x=\cis x.\qedhere
+        \end{align*}
+    \end{proof}
+\end{proposition}
+\begin{exercise}
+    If $z=r\cis\theta$ is a complex number, show that the conjugate of $z$ is given by $\bar{z}=r\cis(-\theta)$.
+\end{exercise}
+\begin{theorem}[De Moivre's Theorem]
+    \label{thm:de-moivre}
+    Let $z=r\cis\theta$, where $r>0$ and $\theta\in\R$. Then, for all $n\in\Z$,
+    \[
+        z^n=(r\cis\theta)^n=r^n\cis(n\theta).
+    \]
+    If $r=0$, the result holds for all $n\in\Z^+$.
+    \begin{proof}
+        The proof when $n\in\Z^+$ is asked of you in Exercise \ref{ex:de-moivre}. It remains to consider $n=0$ and $n<0$. In both cases, we require $r>0$.
+
+        When $n=0$, we have $z^0=1=r^0\cis 0$.
+
+        Now, suppose $n<0$. Write $n=-m$, where $m\in\Z^+$. Since $m$ is a positive integer, we have $z^m=r^m\cis(m\theta)$. Hence, we have
+        \begin{align*}
+            z^n=z^{-m}&=\frac{1}{z^m}\\
+            &=\frac{\cis 0}{r^m\cis(m\theta)}\\
+            &=\frac{1}{r^m}\cis(0-m\theta) \quad \{\text{Proposition \ref{prop:cis-identities}}\}\\
+            &=r^{-m}\cis(-m\theta)\\
+            &=r^n\cis(n\theta).\qedhere
+        \end{align*}
+    \end{proof}
+\end{theorem}
+\begin{example}
+    If $z=\sqrt{3}+i$, then we may determine $z^8$ via Theorem \ref{thm:de-moivre} more efficiently than by direct expansion. First, we have $|z|=\sqrt{3+1}=2$. Now, the reference angle is given by $\alpha=\arctan (1/\sqrt{3})=\pi/6$. By Remark \ref{rem:arg}, since $z$ is in quadrant $1$, we have $\arg z=\pi/6$. That is, $z=2\cis \frac{\pi}{6}$. We now apply Theorem \ref{thm:de-moivre}: \begin{align*}
+        z^8&=\left(2\cis\frac{\pi}{6}\right)^8=2^8\cis \frac{4\pi}{3} =2^8\left(\cos \frac{4\pi}{3}+i\sin \frac{4\pi}{3}\right)\\&= 2^8\left(-\frac{1}{2}-\frac{\sqrt{3}}{2}i\right)=-2^7-2^7 \sqrt{3} i=-128-128\sqrt{3}i.
+    \end{align*} 
+\end{example}
+\begin{exercise}
+    Use De Moivre's theorem to express each of the following in Cartesian form.
+    \par\medskip
+    \noindent
+    \begin{tabular}{@{}c@{}c@{}c@{}}
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(i)] $\displaystyle\left(2\cis\frac{\pi}{6}\right)^4$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(ii)] $\displaystyle\left(3\cis\frac{\pi}{4}\right)^6$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iii)] $\displaystyle\left(2\cis\frac{\pi}{3}\right)^{-3}$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iv)] $(1+i)^6$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(v)] $(\sqrt{3}-i)^5$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vi)] $(-1+i)^8$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vii)] $(-\sqrt{3}-i)^{-4}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(viii)] $\displaystyle\left(\frac{1+i}{1-i}\right)^{15}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(ix)] $\displaystyle\frac{(1+i)^{12}}{(\sqrt{3}-i)^6}$
+            \end{itemize}
+        \end{minipage}
+    \end{tabular}
+\end{exercise}
+\section{Sets of complex numbers}
+
+\begin{theorem}[Triangle inequality]
+    \label{thm:triangle-inequality}
+    Let $a,b\in\R$. Then
+    \[
+        \lvert a+b\rvert \leq \lvert a\rvert + \lvert b\rvert.
+    \]
+\end{theorem}
+
+\begin{proof}
+    Since $\lvert ab\rvert \geq ab$ for real $a$ and $b$, we have
+    \begin{align*}
+        \lvert a+b\rvert^2
+        &= a^2 + 2ab + b^2 \\
+        &\leq a^2 + 2\lvert ab\rvert + b^2 \\
+        &= \lvert a\rvert^2 + 2\lvert a\rvert\lvert b\rvert + \lvert b\rvert^2 \\
+        &= (\lvert a\rvert + \lvert b\rvert)^2.
+    \end{align*}
+    Both $\lvert a+b\rvert$ and $\lvert a\rvert + \lvert b\rvert$ are nonnegative, so taking square roots gives $\lvert a+b\rvert \leq \lvert a\rvert + \lvert b\rvert$.
+\end{proof}
+\begin{definition}
+    \label{def:complex-set}
+    A \emph{set of complex numbers} is any subset of $\C$. When we represent all the complex numbers satisfying a given condition on an Argand diagram, the resulting set of points is called a \emph{locus}.
+\end{definition}
+\begin{definition}
+    \label{def:ray}
+    A \emph{ray} is a part of a straight line that starts at a fixed point and extends indefinitely in one direction.
+\end{definition}
+Let $-\pi<\theta\leq\pi$. The set of all complex numbers satisfying $\arg z=\theta$ is
+\[
+    \{z\in\C\setminus\{0\}:\arg z=\theta\}
+    =\{r\cis\theta:r>0\}.
+\]
+As shown in Figure \ref{fig:arg-ray}, this set is represented on an Argand diagram by the ray from the origin through the point representing $\cis\theta$, with the origin excluded. We use an open circle at the origin since $\arg 0$ is undefined.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.15,>=stealth,font=\small]
+        \draw[step=.5,gray!35,very thin] (-1.5,-1) grid (3.5,2.5);
+        \draw[<->] (-1.7,0)--(3.7,0) node[right] {$\Re$};
+        \draw[<->] (0,-1.2)--(0,2.7) node[above] {$\Im$};
+        \draw[thick,->] (0,0)--(35:4) node[midway,above,sloped,inner sep=2pt] {$\arg z=\theta$};
+        \draw[->] (.77,0) arc (0:35:.77);
+        \node at (17.5:1.03) {$\theta$};
+        \draw[thick,fill=white] (0,0) circle (2pt) node[below left] {$O$};
+    \end{tikzpicture}
+    \caption{The set of complex numbers $z$ satisfying $\arg z=\theta$.}
+    \label{fig:arg-ray}
+\end{figure}
+
+\begin{example}
+    \label{example:argument-ray-cartesian}
+    Consider the set of complex numbers satisfying $\arg z=\frac{\pi}{4}$. This is the ray from the origin at an angle of $\frac{\pi}{4}$ to the positive real axis, with the origin excluded.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.15,>=stealth,font=\small]
+            \draw[step=.5,gray!35,very thin] (-.5,-.5) grid (3,3);
+            \draw[<->] (-.7,0)--(3.2,0) node[right] {$\Re$};
+            \draw[<->] (0,-.7)--(0,3.2) node[above] {$\Im$};
+            \draw[thick,->] (0,0)--(45:4) node[midway,above,sloped,inner sep=2pt] {$\arg z=\frac{\pi}{4}$};
+            \draw[->] (.65,0) arc (0:45:.65);
+            \node at (22.5:.95) {$\frac{\pi}{4}$};
+            \draw[thick,fill=white] (0,0) circle (2pt) node[below left] {$O$};
+        \end{tikzpicture}
+    \end{center}
+    Write $z=x+iy$, where $x,y\in\R$. Since the ray lies in the first quadrant, $x>0$ and
+    \[
+        \arg z=\arctan\left(\frac{y}{x}\right)=\frac{\pi}{4}.
+    \]
+    Taking the tangent of both sides gives $y/x=1$, so $y=x$. Hence, in Cartesian form, the set is
+    \[
+        \{x+iy:x,y\in\R,\ y=x,\ x>0\}.
+    \]
+    The restriction $x>0$ selects the first-quadrant ray and excludes the origin.
+\end{example}
+
+We may extend this result to inequalities involving $\arg z$. Rather than a single ray, a range of arguments describes a region between rays. Whether a boundary ray is included depends on the inequality; the origin is always excluded because its argument is undefined.
+
+\begin{example}
+    \label{example:argument-inequality-region}
+    Consider the set
+    \[
+        \left\{z\in\C\setminus\{0\}:\frac{\pi}{6}\leq\arg z<\frac{\pi}{3}\right\}.
+    \]
+    Its points lie between the rays with arguments $\frac{\pi}{6}$ and $\frac{\pi}{3}$. The first ray is included and the second is excluded, so we draw them as a solid line and a dashed line, respectively.
+    \begin{center}
+        \begin{tikzpicture}[scale=1.15,>=stealth,font=\small]
+            \fill[gray!20] (0,0) -- (30:3.4) arc (30:60:3.4) -- cycle;
+            \draw[step=.5,gray!35,very thin] (-.5,-.5) grid (3.5,3.5);
+            \draw[<->] (-.7,0)--(3.7,0) node[right] {$\Re$};
+            \draw[<->] (0,-.7)--(0,3.7) node[above] {$\Im$};
+            \draw[thick,->] (0,0)--(30:3.5) node[right] {$\frac{\pi}{6}$};
+            \draw[thick,dashed,->] (0,0)--(60:3.5) node[above] {$\frac{\pi}{3}$};
+            \draw[thick,fill=white] (0,0) circle (2pt) node[below left] {$O$};
+        \end{tikzpicture}
+    \end{center}
+    The shaded region represents the set and extends indefinitely outwards.
+\end{example}
+
+%  VECTORS in 3 dimensions

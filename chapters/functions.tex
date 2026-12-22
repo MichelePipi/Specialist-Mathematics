@@ -1,0 +1,126 @@
+\chapter{Functions}
+\begin{definition}
+    \label{def:function}
+    A \emph{function} $f$ consists of three things:
+    \begin{enumerate}
+        \item a set $A$, called the \emph{domain} of $f$, 
+        \item a set $B$, called the \emph{target} or \emph{codomain} of $f$ (note that we will assume a codomain of $\R$ for all of our functions).        
+        \item a \emph{rule} that assigns to each element $x$ of $A$ a unique element of $B$. In our work, we will only consider explicit equations as our rule.
+    \end{enumerate}
+    We write $f:A\to B$ to indicate that $f$ is a function with domain $A$, to codomain $B$. We say that $f$ is a function from $A$ to $B$.
+\end{definition}
+\begin{example}
+    Consider the function $f:[-2,2]\to\R$ defined by $f(x)=x^2$. 
+    The graph of $f$ is shown in Figure~\ref{fig:function-example}.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=0.7, >=stealth, font=\small]
+            % Axes
+            \draw[->] (-2.75,0) -- (2.75,0) node[right] {$x$};
+            \draw[->] (0,-0.6) -- (0,4.9) node[above] {$y$};
+
+            % Axis markings
+            \foreach \x in {-2,-1,1,2}
+                \draw (\x,0.07) -- (\x,-0.07)
+                    node[below] {$\x$};
+
+            \foreach \y in {1,2,3,4}
+                \draw (0.07,\y) -- (-0.07,\y)
+                    node[left] {$\y$};
+
+            \node[below left] at (0,0) {$O$};
+
+            % Graph
+            \draw[thick, domain=-2:2, samples=101, smooth]
+    plot (\x,{\x*\x});
+
+            % Endpoints
+            \fill (-2,4) circle (1.7pt);
+            \fill (2,4) circle (1.7pt);
+
+            % Curve label
+            \node[right] at (1.45,1.8) {$y=f(x)$};
+        \end{tikzpicture}
+        \caption{The graph of $f(x)=x^2$ for $-2\leq x\leq 2$.}
+        \label{fig:function-example}
+    \end{figure}
+
+    Referring to Definition~\ref{def:function}, we can identify
+    the three components of $f$.
+
+    \begin{itemize}
+        \item The \emph{domain} of $f$ is $[-2,2]$. This is the
+        set of all permissible inputs to $f$. Although we may
+        certainly evaluate the expression $x^2$ for $x=3$, for
+        instance, $f(3)$ is undefined since $3$ does not belong
+        to the domain of $f$. 
+        \item The \emph{codomain} of $f$ is $\R$. This is the
+        set to which every output of $f$ must belong. Observe
+        that we do not require every element of the codomain
+        to be an output of $f$. For instance, although
+        $-1\in\R$, there is no $x\in[-2,2]$ for which
+        $f(x)=-1$. The \emph{range}, the set of values actually attained by $f$, is $[0,4]$.
+        \item The \emph{rule} of $f$ is given by $y=f(x)=x^2$.
+        This rule assigns to each element of the domain its
+        square. Observe that whilst two distinct elements of
+        the domain may be assigned the same element of the
+        codomain, as is the case with $f(-1)=f(1)=1$, each
+        element of the domain must be assigned \emph{precisely
+        one} element of the codomain.
+    \end{itemize}
+
+    We emphasise that the equation $y=x^2$ alone is insufficient
+    to completely specify a function. Its domain and codomain
+    must also be specified, although the latter is not required in specialist mathematics.
+\end{example} 
+\begin{exercise}
+    Let $f:(a,\infty)\to\R$, $f(x)=\ln{x}$, where $a$ is an unknown constant. State the \emph{smallest} possible value of $a$. 
+\end{exercise}
+\begin{exercise}
+    A relation representing the unit circle is given by $x,y\in\R$ such that $x^2+y^2=1$. Use Definition \ref{def:function} to show that this relation is \emph{not} a function. \emph{Hint. You may recall this rule as the vertical line test}. 
+\end{exercise}
+\begin{definition}[Composite Function]
+    \label{def:composite-function}
+    Let $f:A\to B$ and $g:C\to D$ be functions. Their composition $g\circ f$ is given by $(g\circ f)(x)=g(f(x))$ on the domain
+    \[
+        \{x\in A:f(x)\in C\}.
+    \]
+    We first apply $f$, then apply $g$. If every output of $f$ lies in $C$, the domain of $g\circ f$ is all of $A$.
+\end{definition}
+Note that $g\circ f\neq f\circ g$ in general. For instance, if $g(x)=x+2$ and $f(x)=3x$, then $g(f(x))=3x+2\neq 3x+6=f(g(x))$. 
+\begin{example}
+    Let $f:\R\to\R,f(x)=1-x^2$ and $g:\R\to\R,g(x)=\sqrt{2}x-2$. Then: \[
+\begin{array}{c@{\qquad\qquad}c}
+\begin{aligned}
+(f\circ g)(x)
+&=f(g(x))\\
+&=f(\sqrt{2}x-2)\\
+&=1-(\sqrt{2}x-2)^2\\
+&=1-2x^2+4\sqrt{2}x-4\\
+&=\boxed{-2x^2+4\sqrt{2}x-3,}
+\end{aligned}
+&
+\begin{aligned}
+(g\circ f)(x)
+&=g(f(x))\\
+&=g(1-x^2)\\
+&=\sqrt{2}(1-x^2)-2\\
+&=\sqrt{2}-\sqrt{2}x^2-2\\
+&=\boxed{-\sqrt{2}x^2+\sqrt{2}-2.}
+\end{aligned}
+\end{array}
+\] 
+\end{example}
+It is important to check whether the outputs of the first function lie in the domain of the second. For example, let $f:[0,\infty)\to\R$ be given by $f(x)=x$, and let $g:\R\to\R$ be given by $g(x)=-1$. Since $-1$ is outside the domain of $f$, $f(g(x))$ is undefined for every $x\in\R$.
+\begin{exercise}
+    Let $f:[0,\infty)\to\R$, $f(x)=\sqrt{x}$ and $g:\R\to\R$, $g(x)=1+x^2$. Find the following and state the domain of each composition.
+    \begin{enumerate}
+    % \begin{array}{cc}
+        \item[(i)] $(f\circ g)(x)$, 
+     \item[(ii)] $(f\circ g)(3)$, 
+    \item[(iii)] $(g\circ f)(x)$, 
+   \item[(iv)] $(g\circ f)(1)$. 
+   % \end{array}  
+    \end{enumerate}
+\end{exercise} 

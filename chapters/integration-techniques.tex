@@ -1,0 +1,118 @@
+\chapter{Integration Techniques}
+We now aim to extend our understanding of integration and integral techniques. In particular, recall that a function $F(x)$ is an \emph{antiderivative} of a function $f(x)$ if $F'(x)=f(x)$ on the domain $f(x)$ is defined. 
+\begin{example}
+    Take $F(x)=\ln{x}+c$, where $c\in\R$. Then $F'(x)=1/x$, so $\int{\frac{1}{x}}\,dx=\ln{x}+c$ for $x>0$. 
+    \label{example:reciprocal-x}
+\end{example}
+Considering Example \ref{example:reciprocal-x}, we can also find an antiderivative when $x<0$. In that case $\frac{d}{dx}\ln(-x)=1/x$. On any interval excluding $0$, we therefore have
+\[
+    \int\frac{1}{x}\,dx=\ln|x|+c.
+\]
+If we specify an antiderivative on all of $\R\setminus\{0\}$, the constants on $x<0$ and $x>0$ may be chosen independently.
+
+Similarly, for $a\ne0$, on any interval where $ax+b\ne0$ we have
+\[
+    \int\frac{1}{ax+b}\,dx=\frac{1}{a}\ln|ax+b|+c.
+\]
+\begin{exercise}
+    \label{ex:integral-reciprocals}
+    (a) Determine each of the following. (i) $\displaystyle\int\frac{3}{x}\,dx$
+
+    (ii) $\displaystyle\int{\frac{2}{1-3x}}\,dx$
+
+    (b) Does the function $f(x)=1/x$ have an antiderivative for all $x\in\R$? Explain your answer.
+\end{exercise}
+\begin{remark}
+    Recall each of the following integrals from previous study. 
+    \begin{align*}
+        \int{k\,dx}&=kx+c,\\\int{x^n}\,dx&=\frac{x^{n+1}}{n+1}+c,n\neq -1,\\\int{(ax+b)^n\,dx}&=\frac{1}{a}\frac{(ax+b)^{n+1}}{n+1}+c,n\neq -1,\\\int{e^{ax+b}}\,dx&=\frac{1}{a}e^{ax+b}+c,\\\int{\cos(ax+b)}\,dx&=\frac{1}{a}\sin(ax+b)+c,\\\int{\sin(ax+b)}\,dx&=-\frac{1}{a}\cos(ax+b)+c.
+    \end{align*}
+\end{remark}
+\begin{example}
+    \label{ex:inverse-integrals}
+    Let us determine an explicit expression for $\displaystyle\int\frac{1}{\sqrt{a^2-x^2}}\,dx$ by first considering when $a=1$. Take $y=\arcsin x$ for $|x|<1$. Then $x=\sin y$ and $-\pi/2<y<\pi/2$, so $\cos y>0$. Hence
+    \[
+        \frac{dx}{dy}=\cos{y}=\sqrt{1-\sin^2 y}=\sqrt{1-x^2}.
+    \]
+    By the chain rule, $\frac{dy}{dx}\frac{dx}{dy}=1$, so $\frac{dy}{dx}=1/(dx/dy)$. Thus
+    \[
+        \frac{dy}{dx}=\frac{1}{\sqrt{1-x^2}}
+        \qquad\text{for }|x|<1,
+    \]
+    and hence
+    \[
+        \int\frac{1}{\sqrt{1-x^2}}\,dx=\arcsin{x}+c
+    \]
+    for $c\in\R$.
+
+    Now, let $a>0$ and take $y=\arcsin\frac{x}{a}$ for $|x|<a$. Then
+    \[
+        \frac{dy}{dx}
+        =\frac{1}{\sqrt{1-(x/a)^2}}\times\frac{1}{a}
+        =\frac{1}{\sqrt{a^2-x^2}},
+    \]
+    so
+    \[
+        \int\frac{1}{\sqrt{a^2-x^2}}\,dx=\arcsin\frac{x}{a}+c.
+    \]
+\end{example} 
+\begin{exercise}
+    For $a>0$ and $|x|<a$, show that $\displaystyle \int-\frac{1}{\sqrt{a^2-x^2}}\,dx=\arccos\frac{x}{a}+c$. \emph{Hint. The process in Example \ref{ex:inverse-integrals} is quite useful.}
+\end{exercise}
+\section{Integrating inverse trigonometric functions}
+\begin{definition}
+    \label{def:inverse-trig-branches}
+    The functions $\arcsin$, $\arccos$ and $\arctan$ are the inverses of $\sin$ restricted to $[-\pi/2,\pi/2]$, $\cos$ restricted to $[0,\pi]$, and $\tan$ restricted to $(-\pi/2,\pi/2)$, respectively.
+\end{definition}
+\section{Integration by substitution}
+\begin{theorem}[Integration by Substitution]
+    
+\end{theorem}
+\section{Integration by parts}
+Integration problems in which the integrand is written as a product may be simplified by using the method of integration by parts. The result itself is expressed in the following theorem.
+\begin{theorem}
+    \label{thm:integration-by-parts}
+    Let $f$ and $g$ be continuously differentiable on $[a,b]$. Then
+    \[
+        \int_a^b f'(x)g(x)\,dx
+        =[f(x)g(x)]_a^b-\int_a^b f(x)g'(x)\,dx.
+    \]
+    In indefinite form, $\displaystyle\int f'(x)g(x)\,dx=f(x)g(x)-\int f(x)g'(x)\,dx$, with an arbitrary constant understood.
+    \begin{proof}
+        By the product rule, $(fg)'=f'g+fg'$. Integrating from $a$ to $b$ gives
+        \[
+            [f(x)g(x)]_a^b=\int_a^b f'(x)g(x)\,dx+\int_a^b f(x)g'(x)\,dx.
+        \]
+        Rearranging gives the definite form. The indefinite form follows by taking antiderivatives of the product rule.
+    \end{proof}
+\end{theorem}
+\begin{example}
+    We wish to integrate $f(x)=xe^x$. Let $g(x)=x$ and $h'(x)=e^x$, so $g'(x)=1$ and $h(x)=e^x$. Then, by Theorem \ref{thm:integration-by-parts}, \[
+    \int{xe^x}\,dx=xe^x-\int{1\cdot e^x}\,dx=xe^x-e^x+c
+    \]
+    for $c\in\R$. We may verify this result by differentiating $h(x)=xe^x-e^x+c$, at which we obtain $h'(x)=e^x+xe^x-e^x=xe^x=f(x)$.
+\end{example}
+Note that integration by parts may be applied to functions by re-writing them as a product. For instance, $\ln{x}$ may be written as $1\times \ln{x}$. The integral itself is provided in the following exercise. 
+\begin{exercise}
+    \label{ex:integrate-ln}
+    Show that $\displaystyle \int{\ln{x}}\,dx=x\ln{x}-x+c$, where $c\in\R$. Hence, show that $\displaystyle \int_1^3\ln{x}\,dx=3\ln{3}-2$. 
+\end{exercise}
+\begin{exercise}
+    Determine the exact value of $\lambda>1$ such that $\int_1^{\lambda}{\frac{(\ln{x})^2}{x}}\,dx=8/3$.
+\end{exercise}
+\section{Volumes of revolution}
+\moreexercises
+\moreexercise Let $f(x)$ be a function defined on $0\leq x\leq a$, where $a\geq 0$ and $f(x)\geq 0$. Such a function is \emph{fancy} if the area between the curve and the $x$-axis on $0\leq x\leq a/2$ is equal to the area between the curve and the $x$-axis on $a/2\leq x\leq a$. That is, $\displaystyle \int_0^{a/2}f(x)\,dx=\int_{a/2}^{a}f(x)\,dx$. 
+\begin{itemize}
+    \item[(a)] Show that $\displaystyle f(x)=2+x\cos (2\pi x)+\frac{\sin(2\pi x)}{2\pi}$ on $0\leq x\leq 1$ is fancy.
+    \item[(b)] Let $a\geq 0$. A function $f:[0,a]\to\mathbb{R}$ is called \emph{symmetric about the midpoint} if
+\[
+f\left(\frac{a}{2}-t\right)=f\left(\frac{a}{2}+t\right)
+\quad\text{for every }t\in\left[0,\frac{a}{2}\right].
+\]
+Prove that every continuous function $f:[0,a]\to\mathbb{R}$ that is symmetric about the midpoint and $f(x)\geq 0$ is fancy.
+\item[(c)] Let $a>0$, and define the family of functions \[f_k(x)=1+\sin\left(\frac{4\pi kx}{a}\right)\qquad0\leq x\leq a\] for every $k\in\Z^{+}$.\begin{itemize}
+    \item[(i)] Show that the function $f_1(x)$ is fancy. 
+    \item[(ii)] Show that $f_k(x)$ is fancy for \emph{all} $k\in\Z^{+}$. 
+\end{itemize} 
+\end{itemize}

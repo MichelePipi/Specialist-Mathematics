@@ -1,0 +1,1211 @@
+\chapter{Rates of Change and Differential Equations}
+Many physical systems are most naturally described not by the state of a quantity alone, but by how rapidly that state evolves. This chapter introduces the \textit{differential equation}; an equation linking a quantity to its rate of change. It will explore the methods for constructing and interpreting its solutions. Before solving these equations, however, we must understand the fundamentals of \textit{implicit differentiation} and \textit{related rates}. We will then investigate different forms of differential equations, including those that are \textit{separable}. The chapter will be concluded by exploring the concept of \textit{slope fields} and applying our knowledge to a range of physical problems.
+
+\section{Implicit Differentiation}
+\textbf{Motivation. }Suppose we are attempting to find the slope of the tangent to a circle at some point $(x,y)$ on the circle as illustrated in Figure \ref{fig:circle-tangent}.
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.7, >=stealth, font=\small]
+        % Parameters
+        \def\r{2}
+        \def\ang{45}
+
+        % Axes (positive x-axis extended to 3.3)
+        \draw[<->] (-2.7,0) -- (3.3,0) node[right] {$x$};
+        \draw[<->] (0,-2.7) -- (0,3.3) node[above] {$y$};
+
+        % Origin label
+        \node[below left] at (0,0) {$O$};
+
+        % Circle centered at the origin
+        \draw[semithick] (0,0) circle (\r);
+
+        % Tangent line at angle \ang
+        \draw[semithick] ({\r / cos(\ang)},0) -- (0,{\r / sin(\ang)});
+
+        % Point of tangency
+        \fill (\ang:\r) circle (1.7pt) node[above right=2pt] {$(x,y)$};
+    \end{tikzpicture}
+    \caption{A circle of radius $r$ centred at the origin with a tangent line at $(x,y)$.}
+    \label{fig:circle-tangent}
+\end{figure}
+As a starting point, we could begin by considering how we
+would answer this question for another sort of curve, rather than a circle specifically. Finding the gradient of a curve is quite straightforward when $y$ is given explicitly as a function $y=f(x)$ since we can directly compute $\frac{dy}{dx}$. A circle of radius $r$ centered at the origin, however, follows
+$$x^2+y^2=r^2,$$
+which does not express $y$ explicitly in terms of $x$ because
+$$y=\sqrt{r^2-x^2} \quad \text{or} \quad y=-\sqrt{r^2-x^2}$$
+where the positive and negative square roots are the top and bottom halves of the circle, respectively. Here, to differentiate $y$ with respect to $x$ is a somewhat lengthy process resulting in $\frac{dy}{dx} = -\frac{x}{y}$. Following this method is time-consuming and requires more work than necessary. Instead we use a more efficient approach to the problem, that is implicit differentiation.
+
+\vspace{1em}
+
+\noindent
+\textbf{Implicit Differentiation. }When a function defines $y$ implicitly as a function of $x$, we differentiate both sides with respect to $x$ as normal using standard calculus techniques (such as power, chain, product rules). By the chain rule, differentiating a term involving $y$ requires multiplying the differential $\frac{dy}{dx}$. This may be denoted as
+$$\frac{d}{dx}\left(y^n\right) = ny^{n-1} \frac{dy}{dx}.$$
+We proceed to make $\frac{dy}{dx}$ the subject of the equation. Let's apply this useful tool to the above circle problem.
+
+\vspace{1em}
+
+\textit{Recall.} A circle of radius $r$ centered at the origin is described by
+$$x^2+y^2=r^2.$$
+Differentiating both sides with respect to $x$ gives
+$$\frac{d}{dx}\left(x^2+y^2\right) = \frac{d}{dx}(r^2),$$
+and so using implicit differentiation,
+$$2x+2y\frac{dy}{dx} = 0.$$
+Thus, the slope of the tangent to a circle at some point $(x,y)$ on the circle is
+$$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}.$$
+
+\begin{example} We seek to evaluate $\frac{d}{dx}(x^2y)$. To do so, we must consider $x^2y$ as a product of two functions, say $f(x)=x^2$ and $g(y)=y$. The derivative can therefore be expressed as $\frac{d}{dx}\left(f(x)g(y)\right)=f'(x)g(y)+f(x)g'(y)\frac{dy}{dx}$ using the product rule. Hence $\frac{d}{dx}(x^2y)=2xy+x^2\frac{dy}{dx}.$
+\end{example}
+
+\begin{exercise}
+    Differentiate each of the following with respect to $x$.
+    \par\medskip
+    \noindent
+    \begin{tabular}{@{}c@{}c@{}c@{}}
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(i)] $y^4$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(ii)] $\sqrt{y}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iii)] $2xy$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iv)] $\displaystyle\frac{1}{y^2}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(v)] $x^3y^2$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vi)] $\sin(3y)$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vii)] $e^{xy}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(viii)] $\displaystyle\frac{y}{x^2+y}$
+            \end{itemize}
+        \end{minipage} &
+    \end{tabular}
+\end{exercise}
+
+
+The gradient of a tangent at a particular point can be determined if both the $x$ and $y$ coordinates of the point are known.
+\begin{example}
+    If $y$ is a function of $x$, evaluate $\frac{dy}{dx}$ for $\cos y + xe^y = 10y$ at $y=0$.
+
+    \vspace{1em}
+    
+    \noindent
+    When $y=0$, $\cos(0) + xe^0 = 10(0)     \Rightarrow x=-1$
+    
+    \vspace{1em}
+    
+    Differentiating with respect to $x$ gives
+    \begin{align*}
+        e^y + xe^y \frac{dy}{dx} - \sin y &= 10\frac{dy}{dx} \\[6pt]
+        \left(xe^y-10\right)\frac{dy}{dx} &= \sin y - e^y \\[6pt]
+        \therefore \frac{dy}{dx} &= \frac{\sin y - e^y}{xe^y - 10} \\[6pt]
+    \end{align*}
+    Thus,
+    $$\left. \frac{dy}{dx} \right|_{(x,y)=(0,-1)} = \frac{0-1}{-1-11} = \frac{1}{11}$$
+\end{example}
+
+
+\section{Related Rates}
+\textbf{Motivation. }Suppose we have a scenario where we know two variables are mathematically related in such a certain way, and both vary over time (or, generally speaking, with respect to a common parameter). Differentiating this relationship implicitly permits us to establish the relationship between the rates of change of these variables, known as \textit{related rates}.
+
+\vspace{1em}
+
+To approach such problems, we generally apply the following procedure:
+
+\begin{itemize}
+    \item Construct an equation relating the variables from the given scenario.
+    \item Differentiate with respect to time $t$.
+    \item Substitute the known values and rates at the \textit{particular} point of interest.
+    \item Solve for the required rate of change at that instant.
+\end{itemize}
+
+\begin{example}
+    A square has side length $x$ cm and area $A$ cm$^2$. The side length of the square is increasing at 3 cm per second.
+
+    \begin{enumerate}[label=(\alph*)]
+        \item State the relationship between $x$ and $A$.
+        $$A=x^2$$
+        \item Differentiate the relationship with respect to time $t$.
+        $$\frac{dA}{dt} = 2x\frac{dx}{dt}$$
+        \item At what rate is the area increasing when the side length is 8cm?
+        
+        \vspace{0.3em}
+        
+        We are already given that $\frac{dx}{dt}=3$ cm$^2$. We are required to find $\frac{dA}{dt}$ at the \textit{particular} instant when $x=8$ cm so substituting all the known values gives $\frac{dA}{dt} = 2\cdot8\cdot3=48$ cm$^2$ per second.
+    \end{enumerate}
+\end{example}
+
+\begin{example}
+    Water is poured into a fish tank at a constant rate of 4 cm$^3$s$^{-1}$. The volume, $V$ cm$^3$, of water in the fish tank is given by $V=9\pi h^2 - \frac{2\pi}{3}h^3$ where $h$ is the height of the water in cm and $0\le h\le 6$.
+    
+    \begin{enumerate}[label=(\alph*)]
+        \item Find $h$ when the volume of water is $72\pi$ cm$^3$.
+        $$9\pi h^2 - \frac{2\pi}{3}h^3 = 72\pi$$
+        Using technology, the only feasible solution is $h \approx 3.25$ cm.
+        \item Show that $\frac{dh}{dt}=
+        \frac{1}{2\pi h\left(9-h\right)}\frac{dV}{dt}$
+
+        \vspace{0.3em}
+        
+        Differentiate $V$ with respect to $t$
+        $$\frac{dV}{dt} = 18\pi h\frac{dh}{dt} - 2\pi h^2\frac{dh}{dt}$$
+        Rearranging for $\frac{dh}{dt}$
+        $$\frac{dV}{dt} = 2\pi h (9-h)\frac{dh}{dt}$$
+        $$\therefore \frac{dh}{dt} = \frac{1}{2\pi h (9-h)}\frac{dV}{dt}.$$
+
+        \item Hence, find the rate of change of the height of the water in the fish tank at the instant when the volume of the water is $72\pi$ cm$^3$. State the answer correct to three significant figures.
+
+        \vspace{0.3em}
+
+        We are already given $\frac{dV}{dt}=4$cm$^3$ s$^{-1}$. We are required to find $\frac{dh}{dt}$ at the \textit{particular} instant when $V=72\pi$ cm$^3$, that is when $h\approx3.25$ cm as established in (a). Substituting all the known values gives $\frac{dh}{dt} = \frac{1}{2\pi \cdot 3.25 \left(9-3.35\right)}\cdot 4 \approx 0.0338$ cm s$^{-1}$, therefore at this instant the height of the water is \textit{increasing} (since $\frac{dh}{dt}>0$) at a rate of $0.0338$ cm s$^{-1}$.
+    \end{enumerate}
+\end{example}
+
+\begin{example}
+    Suppose we consider the inside of an engine where a piston is driven back and forth, and a connecting rod converts that linear motion into the rotation of a wheel. Let's illustrate a simplified diagram of this situation where $R$ is the radius of the wheel and $L$ is the length of the connecting rod.
+
+    \begin{center}
+    \begin{tikzpicture}[>=stealth, line cap=round, line join=round, scale=0.75, transform shape]
+    % Parameters (in cm)
+    \def\R{2.0}           % Wheel radius
+    \def\L{5.0}           % Connecting rod length
+    \def\thetaDeg{62}     % Crank angle in degrees
+    \def\pistonW{1.3}     % Piston width
+    \def\pistonH{1.35}    % Piston height
+    \def\wallGap{0.18}    % Clearance between piston and guide lines
+
+    % Key coordinates
+    \coordinate (O) at (0,0); % Centre of wheel
+    \coordinate (P) at ({\R*cos(\thetaDeg)}, {\R*sin(\thetaDeg)}); % Crank pin on wheel
+
+    % Horizontal position of piston pin joint Q along axis
+    \pgfmathsetmacro{\xPos}{\R*cos(\thetaDeg) + sqrt(\L*\L - (\R*sin(\thetaDeg))^2)}
+    \coordinate (Q) at (\xPos, 0);
+
+    % Piston block bounds
+    \pgfmathsetmacro{\pLeft}{\xPos - \pistonW/2}
+    \pgfmathsetmacro{\pRight}{\xPos + \pistonW/2}
+    \pgfmathsetmacro{\pTop}{\pistonH/2}
+    \pgfmathsetmacro{\pBot}{-\pistonH/2}
+    \pgfmathsetmacro{\wallTop}{\pTop + \wallGap}
+    \pgfmathsetmacro{\wallBot}{\pBot - \wallGap}
+
+    % Full stroke bounds for subtle guide lines
+    \pgfmathsetmacro{\xMin}{\L - \R}
+    \pgfmathsetmacro{\xMax}{\L + \R}
+    \pgfmathsetmacro{\wallStart}{\xMin - 0.25}
+    \pgfmathsetmacro{\wallEnd}{\xMax + \pistonW/2 + 0.45}
+
+    % Subtle parallel guide lines (indicating horizontal motion)
+    \draw[thin, dashed, gray!60] (\wallStart, \wallTop) -- (\wallEnd, \wallTop);
+    \draw[thin, dashed, gray!60] (\wallStart, \wallBot) -- (\wallEnd, \wallBot);
+
+    % Wheel (crank path)
+    \draw[thin] (O) circle (\R);
+    \fill (O) circle (1.5pt);
+
+    % Angle arc and label for theta
+    \draw[thin] (0.55,0) arc (0:\thetaDeg:0.55);
+    \node at ({0.88*cos(\thetaDeg/2)}, {0.88*sin(\thetaDeg/2)}) {$\theta$};
+
+    % Piston block with rounded corners and label to the right
+    \fill[gray!12, rounded corners=3.5pt] (\pLeft, \pBot) rectangle (\pRight, \pTop);
+    \draw[thin, rounded corners=3.5pt] (\pLeft, \pBot) rectangle (\pRight, \pTop);
+    \node[right=4pt] at (\pRight, 0) {Piston};
+
+    % Horizontal x line drawn on top of piston up to joint Q
+    \draw[thin] (O) -- node[below=2pt, fill=white, inner sep=1.5pt] {$x$} (Q);
+
+    % Connecting rod and radius with clear label spacing
+    \draw[thin] (O) -- node[above left=1pt, fill=white, inner sep=1pt] {$R$} (P);
+    \draw[thin] (P) -- node[above=5pt, fill=white, inner sep=1.5pt] {$L$} (Q);
+
+    % Pin joints at wheel rim (P) and piston (Q)
+    \fill[white] (P) circle (2.2pt);
+    \draw[thin] (P) circle (2.2pt);
+
+    \fill[white] (Q) circle (2.2pt);
+    \draw[thin] (Q) circle (2.2pt);
+
+    \end{tikzpicture}
+    \end{center}
+
+    It is important to note that $x$ is the distance from the centre of the wheel to the piston, and the piston is restricted to movement only along this axis.
+
+    \begin{enumerate}[label=(\alph*)]
+        \item Show that $\frac{dx}{dt} = \left(\frac{Rx\sin\theta}{R\cos\theta-x}\right)\frac{d\theta}{dt}$.
+
+        \vspace{0.3em}
+
+        The speed of the piston, that is $\frac{dx}{dt}$ is simply the rate of change of $x$. Using the cosine rule, we have $$L^2 = R^2 + x^2 - 2Rx \cos\theta.$$
+        
+        
+        Differentiating the above with respect to time $t$ gives
+        $$2x \frac{dx}{dt} - 2R \cos\theta \frac{dx}{dt} + 2Rx \sin\theta \frac{d\theta}      {dt} = 0.$$
+        
+        Rearranging we have
+        $$(R \cos\theta - x) \frac{dx}{dt} = Rx \sin\theta \frac{d\theta}{dt},$$
+        so
+        $$\frac{dx}{dt} = \left( \frac{Rx \sin\theta}{R \cos\theta - x} \right)\frac{d\theta}{dt}.$$
+        
+        \item Suppose $R=3$ cm and $L=5$ cm, and the wheel rotates at a constant angular velocity of 15 rad/s. It is known that if the speed of the piston exceeds 40 cm/s, then the engine goes into \textit{overload} mode which is unhealthy for its operational lifespan. At the instant when $\theta=\frac{\pi}{2}$ rad, determine whether the engine is in \textit{overload} mode.
+
+        It is clear we are given $R=3$cm, $L=5$cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine \textit{is} in \textit{overload} mode.
+    \end{enumerate}
+\end{example}
+
+\begin{exercise}
+    
+\end{exercise}
+
+\begin{exercise}
+    
+\end{exercise}
+
+\begin{exercise}
+    
+\end{exercise}
+
+\section{Differential Equations}
+We begin our journey exploring differential equations by familiarising ourselves with basic definitions and classifications.
+\subsection{Definitions and classifications}
+\begin{enumerate}
+    \item[(1)] A \textbf{differential equation} is an equation that relates an unknown function (called the dependent variable) to one or more of its derivatives.
+    \item[(2)] An \textbf{ordinary differential equation (ODE)} is a differential equation that contains derivatives with respect to one independent variable (e.g. time).
+    \item[(3)] The \textbf{order} of a differential equation refers to the order of the highest derivative in the equation.
+\end{enumerate}
+In this course, our focus will remain exclusively on \textit{first-order ordinary differential equations} (simply referred to as differential equations). Some examples using $y$ as the dependent variable and $x$ as the independent variable (in other words, $y$ is a function of $x$ or $y=f(x)$) include:
+$$\frac{dy}{dx}=x^3+2x^2, \qquad \frac{dy}{dx}=y, \qquad \frac{dy}{dx}=\frac{x}{2y}, \qquad \sqrt{4-x^2}\frac{dy}{dx}=1-y.$$
+\subsection{Solutions to Differential Equations}
+A \textbf{solution} to a differential equation is a function defined on some interval that satisfies the differential equation.
+\begin{example}
+    Verify that $y=4e^{3x}$ is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$
+    $$\frac{dy}{dx}=12e^{3x}.$$
+    Substituting into the differential equation
+    $$\text{LHS}=12e^{3x}-3\cdot4e^{3x}=12e^{3x}-12e^{3x}=0=\text{RHS}$$
+    which is true. So we say that $y=4e^{3x}$ is a solution to the differential equation.
+    \label{ex:particular}
+\end{example}
+    It may also be shown that $y=2e^{3x}, y=9e^{3x}, y=17e^{3x}$ or even $y=100e^{3x}$ are all solutions to the differential equation in the above example, which are left as exercises to the reader. This poses the question: how many solutions to the differential equation are there? Infinitely many!
+\begin{example}
+    Verify that $y=ce^{3x}$ (for some constant $c\in\mathbb{R}$) is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$
+    $$\frac{dy}{dx}=3ce^{3x}.$$
+    Substituting into the differential equation
+    $$\text{LHS}=3ce^{3x}-3ce^{3x}=0=\text{RHS}$$
+    which is true. So we say $y=ce^{3x}$ is a solution to the differential equation.
+    \label{ex:general}
+\end{example}
+The arbitrary constant $c$ implies that there are infinitely many solutions since the value of $c$ can be any real number. We observed two different types of solutions in the previous two examples. Differential equations may have
+\begin{enumerate}
+    \item[(1)] a solution containing an arbitrary constant called a \textbf{general solution} which is what we call a `family of functions' (e.g. $y=x^2+c$), and
+    \item[(2)] a solution containing no arbitrary constants called a \textbf{particular solution} (e.g. $y=x^2+1$). To find the particular solution, we must be provided with the \textbf{initial condition} of the problem. We then apply the initial condition to the general solution.
+\end{enumerate}
+\begin{exercise}
+    Verify that
+    \begin{enumerate}
+        \item[(a)] $y=2x^3-3x^2+5$ is a solution to $\frac{dy}{dx}=6x(x-1)$
+        \item[(b)] $y=\sqrt{x^2+c}$ is a solution to $\frac{dy}{dx}=\frac{x}{y}$ where $c\in\mathbb{R}$
+        \item[(c)] $y=4e^{x^2-3x}$ is a solution to $\frac{dy}{dx}+3y=2xy$
+    \end{enumerate}
+For each of the above, state whether it is a general or particular solution.
+\end{exercise}
+\subsection{Solving Different Forms of Differential Equations}
+Now that we can identify, define, and classify differential equations, what do we actually do with them? We solve them! We have already established the meaning of a solution, and so now we will explore the process behind finding those solutions analytically. It is important to understand that equations of the form
+$$\frac{dy}{dx}=f(x)$$
+are indeed differential equations which may be solved by $$y=\int f(x)\,dx.$$ More obviously, another form that differential equations may exist in is
+$$\frac{dy}{dx}=g(y)$$ which may be solved by $$\int \frac{1}{g(y)}\,dy = \int\,dx.$$
+Other, rather more complex, differential equations take the form $$\frac{dy}{dx}=\frac{f(x)}{g(y)}$$ which are \textit{variable separable} (or just \textit{separable}). These may be solved by, as the name suggests, separating the variables and then solve by integrating both sides. Thus, 
+$$\int g(y) \,dy=\int f(x)\, dx.$$
+Table \ref{tab:de-summary} summarises solution methods for several forms of differential equations.
+\begin{table}[h]
+    \centering
+    \caption{Solving differential equations}
+    \label{tab:de-summary}
+    \begin{tabular}{|c|c|}
+    \hline
+       Differential equation form  & Method for solving \\[4pt]
+    \hline
+        $\frac{dy}{dx}=f(x)$ & $y=\int f(x)\,dx$ \\[4pt]
+    \hline
+        $\frac{dy}{dx}=g(y)$ & $\int \frac{1}{g(y)}\,dy = \int\,dx$ \\[4pt]
+    \hline
+        $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ & $\int g(y) \,dy=\int f(x)\, dx$ \\[4pt]
+    \hline
+    \end{tabular}
+\end{table}
+
+Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ with $g(y)$ and $f(x)$ equal to a nonzero constant, respectively.
+\begin{example}
+    Find the general solution to $\frac{dy}{dx}=x^3+2x^2$.
+    $$y=\int x^3+2x^2\,dx = \frac{1}{4}x^4+\frac{2}{3}x^3+c$$
+\end{example}
+\begin{example}
+    Find the general solution to $\frac{dy}{dx}=y$.
+    First note that $y=0$ is a solution. For $y\ne0$, we can separate the variables.
+    $$\frac{1}{y}\,dy = dx$$
+    $$\int\frac{1}{y}\,dy = \int\,dx$$
+    $$\ln\abs{y}=x+c$$
+    $$e^{\ln\abs{y}}=e^{x+c}$$
+    $$\abs{y}=e^x \cdot e^c$$
+    $$y=\pm e^c \cdot e^x$$
+    $$y=Ae^x \quad \{A=\pm e^c\}$$
+    Including the solution $y=0$ gives $y=Ae^x$ for any $A\in\R$.
+\end{example}
+\begin{example}
+    Find the general solution to $\frac{dy}{dx}=\frac{x}{y}$.
+    On an interval where $y\ne0$, separate the variables and integrate.
+    \[
+        \int y\,dy=\int x\,dx
+        \qquad\Longrightarrow\qquad y^2=x^2+c.
+    \]
+    Thus $y=\pm\sqrt{x^2+c}$, taking a fixed sign on an interval where $x^2+c>0$.
+\end{example}
+\begin{example}
+    Find the particular solution to $\sqrt{4-x^2}\frac{dy}{dx}=1-y$ where $x\in\left(-2,2\right)$ and $y\ne1$, given $y(0)=3$.
+    $$\int\frac{1}{1-y}\,dy=\int\frac{1}{\sqrt{4-x^2}}\,dx$$
+    $$-\ln\abs{1-y}=\arcsin{\frac{x}{2}}+c$$
+    $$\ln\abs{1-y}=-\arcsin{\frac{x}{2}}+c$$
+    $$1-y=\pm e^c \cdot e^{-\arcsin{\frac{x}{2}}}$$
+    $$y=1\mp e^c\cdot e^{-\arcsin{\frac{x}{2}}}$$
+    $$y=1+Ae^{-\arcsin{\frac{x}{2}}} \quad \{A=\mp e^c\}$$
+    which is the general solution. Now we use the condition $y(0)=3$,
+    $$1+Ae^{-\arcsin{0}}=3$$
+    $$1+A=3$$
+    $$A=2$$
+    $$y=1+2e^{-\arcsin\frac{x}{2}}$$
+    which is the particular solution.
+\end{example}
+\begin{exercise}
+    Find the general solution to
+    \begin{enumerate}[label=(\alph*)]
+        \item $\frac{dy}{dx}=\frac{x}{y^2}, \quad x,y\ne0$
+        \item $\frac{dy}{dx}=y\cos x, \quad x\in\left(0,\frac{\pi}{2}\right), y\ne0$
+        \item $\frac{dy}{dx}=9x^3e^y, \quad x\ne0$
+        \item $y\frac{dy}{dx}=\sec^2x, \quad y\ne0$
+        \item $-3x^2+\frac{dy}{dx}=3x^2y^2, \quad x\ne0$
+        \item $(x+1)\frac{dy}{dx}=y(1-x), \quad y>0, x>-1$
+    \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+    Find the particular solution to
+    \begin{enumerate}[label=(\alph*)]
+        \item $\frac{dy}{dx}=-ky$ for some constant $k$ given that $y(0)=12$
+        \item $\frac{dy}{dx}=\frac{\sqrt{y}}{2}$ given that $y(8)=25$.
+        \item $x\frac{dy}{dx}=-\cos^2y$ given that $y(e^2)=-\frac{\pi}{4}$
+        \item $\left(x^2-4x+3\right)\frac{dy}{dx}=(7-x)y^2$ given that $y(2)=\frac{1}{3}$ by first showing that $\frac{7-x}{x^2-4x+3}=-\frac{3}{x-1}+\frac{2}{x-3}$
+        \item $1+\frac{dy}{dx}=-y^2$ given that $y(0)=3$ (\textit{Hint:} use the antiderivative of $\frac{1}{1+y^2}$)
+        \item $\frac{dy}{dx}=e^xy^2+2ye^x+2e^x$ given that the solution $y(x)$ passes through the origin (\textit{Hint:} show that $y^2+2y+2$ can be written in the form $a+(y+b)^2$ for some constants $a,b$)
+    \end{enumerate}
+\end{exercise}
+\section{Slope Fields}
+\begin{definition}
+    A \textbf{slope field} for the differential equation $\frac{dy}{dx}=f(x,y)$ where $f$ is defined on domain $D\subseteq \mathbb{R}^2$ is a graphical representation in the $xy$-plane consisting of short line segments centred at selected grid points $(x_i,y_j)\in D$ each drawn with slope
+    $$m_{i,j}=f(x_i,y_j).$$
+\end{definition}
+\newpage
+\begin{example}
+    We wish to construct the slope field for $\frac{dy}{dx}=y$ on the grid of points $(x,y)$ where $x$ and $y$ range from $-3$ to 3 in steps of 0.5. To do so, we must calculate the slope at each \textit{desired} point. Since the gradient $\frac{dy}{dx}$ only depends on $y$, we do not need to consider the $x$-coordinates.
+    \begin{table}[h]
+        \centering
+        \begin{tabular}{c|c}
+           $y$  & $\frac{dy}{dx}=y$ \\[4pt]
+        \hline
+           3 & 3 \\
+           2.5 & 2.5 \\
+           2 & 2 \\
+           $\vdots$ & $\vdots$ \\
+           $-3$ & $-3$
+        \end{tabular}
+        \label{tab:dy/dx=y}
+    \end{table}
+    
+    \noindent
+    Let's take the point $(1,2)$, for instance, and visualise this on the graph. $\frac{dy}{dx}|_{(x,y)=(1,2)}=2$ which means the gradient of the line segment at this point is 2.
+    \begin{center}
+  \begin{tikzpicture}[scale=1]
+  % axes
+  \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+  \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
+
+  % optional tick marks for clarity
+  \foreach \k in {-3,-2,-1,1,2,3} {
+    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\k$};
+    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
+  }
+
+  % slope field: at each point (i,j) the slope is j
+  \foreach \i in {-3,-2.5,...,3} {
+    \foreach \j in {-3,-2.5,...,3} {
+      \draw[blue!70, thick, rotate around={atan(\j):(\i,\j)}]
+        (\i-0.2,\j) -- (\i+0.2,\j);
+    }
+  }
+
+  % highlight the segment at (1, 2) with gradient m = 2
+  \draw[red!80!black, very thick, rotate around={atan(2):(1,2)}]
+    (1-0.25, 2) -- (1+0.25, 2);
+  \fill[red!80!black] (1,2) circle (2pt);
+  \node[above left, red!80!black, font=\small] at (1,2) {$(1,2)$};
+  \end{tikzpicture}
+\end{center}
+\end{example}
+Slope fields show the behaviour of the differential equation without the need to solve algebraically. Any solution $y(x)$ to the differential equation is a smooth curve that follows the direction of the line segments, remaining tangent to them at every point along its path. We have already established that a differential equation has infinitely many particular solutions; accordingly, its solution curves form a family of functions that satisfy the slope field. Specifying an initial condition, such as $y(x_0)=y_0$, yields a particular solution curve passing through $(x_0,y_0)$.
+\begin{example}
+    The slope field for $\frac{dy}{dx}=y$ is shown below. Sketch the solution curve which passes through $(1,2)$.
+    \begin{center}
+  \begin{tikzpicture}[scale=1]
+  % axes
+  \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+  \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
+
+  % integer tick marks
+  \foreach \k in {-3,-2,-1,1,2,3} {
+    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\k$};
+    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
+  }
+
+  % slope field: at each point (i,j) the slope is j
+  \foreach \i in {-3,-2.5,...,3} {
+    \foreach \j in {-3,-2.5,...,3} {
+      \draw[blue!70, thick, rotate around={atan(\j):(\i,\j)}]
+        (\i-0.2,\j) -- (\i+0.2,\j);
+    }
+  }
+
+  % particular solution y = 2e^(x-1) passing through (1,2)
+  % cropped at y = 3.3 (where x = 1 + ln(1.65) ≈ 1.50) so it stays inside the field
+  \draw[red!80!black, semithick, <->, domain=-3:1.5, samples=100, smooth]
+    plot (\x, {2*exp(\x - 1)});
+
+  % mark and label the initial condition (1,2)
+  \fill[red!80!black] (1,2) circle (2.2pt);
+  \node[above left, red!80!black, font=\small] at (1,2) {$(1,2)$};
+  \end{tikzpicture}
+\end{center}
+\end{example}
+It is important to note that the solution curve \textbf{does not touch} any line segments except for the one corresponding to its initial condition (that is, (1,2), in the above example).
+\begin{aside}
+Although understanding how slope fields are constructed is important, greater emphasis is placed on correctly sketching solution curves.
+\label{asd:slope-fields}
+\end{aside}
+\newpage
+\begin{example}
+    The slope field for $\frac{dy}{dx}=x^2$ is shown below. Sketch the solution curve which passes through $(0,-1)$.
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+        % axes
+        \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+        \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
+        
+        % integer tick marks
+        \foreach \k in {-3,-2,-1,1,2,3} {
+          \draw (\k, 0.08) -- (\k, -0.08) node[below,       font=\footnotesize] {$\k$};
+          \draw (0.08, \k) -- (-0.08, \k) node[left,    font=\footnotesize] {$\k$};
+        }
+        
+        % slope field: at each point (i,j) the slope is i^2
+        \foreach \i in {-3,-2.5,...,3} {
+          \foreach \j in {-3,-2.5,...,3} {
+            \draw[blue!70, thick, rotate around={atan((\i)^2):      (\i,\j)}]
+              (\i-0.2,\j) -- (\i+0.2,\j);
+          }
+        }
+        
+        % particular solution y = x^3/3 - 1 passing through (0,-1)
+        % domain [-1.85, 2.32] keeps y inside [-3.1, 3.16]
+        \draw[
+          red!80!black,
+          semithick,
+          <->,
+          domain=-1.85:2.32,
+          samples=100,
+          smooth,
+          postaction={decorate},
+        ] plot (\x, {(\x)^3 / 3 - 1});
+        
+        % mark and label the initial condition (0,-1)
+        \fill[red!80!black] (0,-1) circle (2pt);
+        \node[below right, red!80!black, font=\small] at (0,-1)     {$(0,-1)$};
+        \end{tikzpicture}
+    \end{center}
+\end{example}
+\begin{example}
+The slope field for $\frac{dy}{dx}=x^2y-xy$ is shown below. Sketch the solution curve which passes through $(0,1)$.
+    \begin{center}
+        \begin{tikzpicture}[scale=1]
+        % axes
+        \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
+        \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
+        
+        % integer tick marks
+        \foreach \k in {-3,-2,-1,1,2,3} {
+          \draw (\k, 0.08) -- (\k, -0.08) node[below,       font=\footnotesize] {$\k$};
+          \draw (0.08, \k) -- (-0.08, \k) node[left,    font=\footnotesize] {$\k$};
+        }
+        
+        % slope field: dy/dx = x^2 y - x y = x y (x - 1)
+        \foreach \i in {-3,-2.5,...,3} {
+          \foreach \j in {-3,-2.5,...,3} {
+            \pgfmathsetmacro{\slope}{(\i)*(\i)*(\j) - (\i)*(\j)}
+            \pgfmathsetmacro{\angle}{atan(\slope)}
+            \draw[blue!70, thick, rotate around={\angle:    (\i,\j)}]
+              (\i-0.2,\j) -- (\i+0.2,\j);
+          }
+        }
+        % particular solution through (0,1)
+        \draw[red!80!black, semithick, <->, domain=-2.8:2.2,    samples=100, smooth]
+          plot (\x, {exp((\x)^3/3 - (\x)^2/2)});
+        \fill[red!80!black] (0,1) circle (2pt);
+        \node[above left, red!80!black, font=\small] at (0,1)         {$(0,1)$};
+        \end{tikzpicture}
+    \end{center}
+\end{example}
+\newpage
+\begin{exercise}
+    The slope field for $\frac{dy}{dx}=2x-1$ is shown below. Sketch the solution curve which passes through $(0,3).$
+    \begin{center}
+  \begin{tikzpicture}[scale=1]
+  % axes
+  \draw[<->] (-2.4,0) -- (4.4,0) node[right] {$x$};
+  \draw[<->] (0,-2.4) -- (0,5.4) node[above] {$y$};
+
+  % tick marks
+  \foreach \k in {-2,-1,1,2,3,4} {
+    \draw (\k, 0.1) -- (\k, -0.1) node[below, font=\footnotesize] {$\k$};
+  }
+  \foreach \k in {-2,-1,1,2,3,4,5} {
+    \draw (0.1, \k) -- (-0.1, \k) node[left, font=\footnotesize] {$\k$};
+  }
+
+  % slope field: dy/dx = 2x - 1 on x in [-2, 4], y in [-2, 6]
+  \foreach \i in {-2,-1.5,...,4} {
+    \foreach \j in {-2,-1.5,...,5} {
+      \pgfmathsetmacro{\slope}{2*(\i) - 1}
+      \pgfmathsetmacro{\angle}{atan(\slope)}
+      \draw[blue!70, thick, rotate around={\angle:(\i,\j)}]
+        (\i-0.18,\j) -- (\i+0.18,\j);
+    }
+  }
+  \end{tikzpicture}
+\end{center}
+\end{exercise}
+\begin{exercise}
+    The slope field for $\frac{dy}{dx}=\frac{y(x-1)}{x+2}$ is shown below. Sketch the solution curve which passes through $(1,1).$
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+    % axes
+    \draw[<->] (-4.4,0) -- (4.4,0) node[right] {$x$};
+    \draw[<->] (0,-2.4) -- (0,4.4) node[above] {$y$};
+    
+    % tick marks
+    \foreach \k in {-4,-3,-2,-1,1,2,3,4} {
+      \draw (\k, 0.08) -- (\k, -0.08) node[below,     font=\footnotesize] {$\k$};
+    }
+    \foreach \k in {-2,-1,1,2,3,4} {
+      \draw (0.08, \k) -- (-0.08, \k) node[left,  font=\footnotesize] {$\k$};
+    }
+    
+    % vertical segments along x = -2 to visually indicate undefined dy/dx
+    \foreach \j in {-2,-1.5,...,4} {
+      \draw[blue!70, thick, rotate around={90:(-2,\j)}]
+        (-2-0.18,\j) -- (-2+0.18,\j);
+    }
+    
+    % slope field: dy/dx = y(x - 1)/(x + 2) on x in [-4, 4],  y in [-2, 4]
+    \foreach \i in {-4,-3.5,...,4} {
+      \foreach \j in {-2,-1.5,...,4} {
+        \pgfmathsetmacro{\denom}{(\i) + 2}
+        \pgfmathparse{abs(\denom) > 0.05 ? 1 : 0}
+        \ifnum\pgfmathresult=1
+          \pgfmathsetmacro{\slope}{(\j)*((\i) - 1) / \denom}
+          \pgfmathsetmacro{\angle}{atan(\slope)}
+          \draw[blue!70, thick, rotate around={\angle:    (\i,\j)}]
+            (\i-0.18,\j) -- (\i+0.18,\j);
+        \fi
+      }
+    }
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+\newpage
+\begin{exercise}
+    The slope field for $\frac{dy}{dx}=y\cos(x)$ is shown below. Sketch the solution curve which passes through $\left(\frac{\pi}{2},3\right).$
+    \begin{center}
+  \begin{tikzpicture}[scale=1]
+  % axes
+  \draw[<->] (-4.4,0) -- (4.4,0) node[right] {$x$};
+  \draw[<->] (0,-2.4) -- (0,3.9) node[above] {$y$};
+
+  % tick marks (using multiples of pi/2 on the x-axis for clean trig alignment)
+  \foreach \k/\lbl in {-3.1416/{-\pi}, -1.5708/{-\frac{\pi}{2}}, 1.5708/{\frac{\pi}{2}}, 3.1416/{\pi}} {
+    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\lbl$};
+  }
+  \foreach \k in {-2,-1,1,2,3} {
+    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
+  }
+
+  % slope field: dy/dx = y cos(x) on x in [-4, 4], y in [-2, 3.5]
+  % Note: TikZ's cos() takes degrees by default, so cos(\i r) evaluates in radians
+  \foreach \i in {-4,-3.5,...,4} {
+    \foreach \j in {-2,-1.5,...,3.5} {
+      \pgfmathsetmacro{\slope}{(\j)*cos((\i) r)}
+      \pgfmathsetmacro{\angle}{atan(\slope)}
+      \draw[blue!70, thick, rotate around={\angle:(\i,\j)}]
+        (\i-0.18,\j) -- (\i+0.18,\j);
+    }
+  }
+  \end{tikzpicture}
+\end{center}
+\end{exercise}
+\section{Modelling}
+\label{sec:modelling}
+First-order differential equations may be used to model scenarios involving how variables change continuously with respect to one independent variable, where the current rate of change depends on the present state of the system. In this course, separable differential equations will be formulated to express these relationships, yielding a general family of solutions from which initial conditions are used to determine the specific solution that describes the problem.
+
+\vspace{1em}
+
+\noindent
+\textbf{Motivation. } Imagine someone pours a cup of tea at $90^\circ$C on a desk that is in a room with temperature $20^\circ$C and they wish to drink it once it cools down to $60^\circ$C. How long would they have to wait until they drink the tea? 
+
+\vspace{1em}
+
+\noindent
+\textit{The incorrect approach. } Suppose a thermometer was initially placed in the tea. The person notices that the tea temperature dropped around $3.5^\circ$C after one minute. Now, if we extrapolated this trend of the tea dropping $3.5^\circ$C every minute, the person would have to wait around 8.57 minutes to reach the desired temperature. Following this trend, however, puts the tea at $-15^\circ$C after 30 minutes. This is an absurd result so we know that this model fails.
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=plot,
+    width=9.8cm,
+    height=6.8cm,
+    axis x line=center,
+    axis y line*=left,
+    x axis line style={
+      draw={rgb,255:red,26;green,26;blue,26},
+      line width=0.6pt,
+      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+    },
+    y axis line style={
+      draw={rgb,255:red,26;green,26;blue,26},
+      line width=0.6pt,
+      {Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}-{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+    },
+    xmin=0, xmax=34,
+    ymin=-24, ymax=104,
+    xtick={10,20,30},
+    ytick={0,20,90},
+    tick style={draw=none},
+    tick label style={text={rgb,255:red,26;green,26;blue,26}, font=\small},
+    xticklabel style={yshift=-3pt},
+    yticklabel style={xshift=-4pt},
+    clip=false,
+  ]
+
+    % Horizontal axis label directly to the right of the +x arrow
+    \node[
+      text={rgb,255:red,26;green,26;blue,26},
+      font=\small,
+      anchor=west,
+      xshift=5pt
+    ] at (axis cs:34,0) {time (mins)};
+
+    % Room temperature reference line (20 °C), dashed
+    \draw[draw={rgb,255:red,156;green,163;blue,175}, line width=0.7pt, dashed]
+      (axis cs:0,20) -- (axis cs:30,20);
+    \node[
+      text={rgb,255:red,156;green,163;blue,175},
+      font=\small,
+      anchor=west,
+      xshift=4pt,
+      fill=white,
+      fill opacity=0.85,
+      inner sep=1.5pt
+    ] at (axis cs:30,20) {Room temperature};
+
+    % Shaded region below room temp (20 °C) and under the cooling line (t = 20 to 30)
+    \addplot[
+      draw=none,
+      fill={rgb,255:red,194;green,106;blue,90},
+      fill opacity=0.35
+    ] coordinates {(20,20) (30,20) (30,-15)} -- cycle;
+
+    % Main cooling line: T(t) = 90 - 3.5*t
+    \addplot[
+      color={rgb,255:red,230;green,184;blue,0},
+      line width=1.4pt,
+      domain=0:30,
+      samples=2
+    ] {90 - 3.5*x};
+
+    % Slope label near top
+    \node[
+      text={rgb,255:red,230;green,184;blue,0},
+      font=\bfseries\small,
+      anchor=west,
+      xshift=5pt,
+      yshift=2pt
+    ] at (axis cs:0,90) {$-3.5^\circ\text{C}$/min};
+
+    % Start marker (red) and end marker (blue)
+    \addplot[
+      only marks,
+      mark=*,
+      mark size=2.2pt,
+      color={rgb,255:red,220;green,38;blue,38}
+    ] coordinates {(0,90)};
+    \addplot[
+      only marks,
+      mark=*,
+      mark size=2.2pt,
+      color={rgb,255:red,37;green,99;blue,235}
+    ] coordinates {(30,-15)};
+
+    % End temperature label (blue), offset cleanly from marker and shading
+    \node[
+      text={rgb,255:red,37;green,99;blue,235},
+      font=\bfseries\small,
+      anchor=north east,
+      xshift=-6pt,
+      yshift=-5pt,
+      fill=white,
+      fill opacity=0.85,
+      inner sep=1.5pt
+    ] at (axis cs:30,-15) {$-15^\circ\text{C}$};
+
+  \end{axis}
+
+  % Y-axis label parallel to the y-axis, to the left of the tick labels
+  \node[
+    rotate=90,
+    anchor=south,
+    text={rgb,255:red,26;green,26;blue,26},
+    font=\small
+  ] at ([xshift=-26pt]plot.west) {Tea temperature ($^\circ\text{C}$)};
+\end{tikzpicture}
+\end{center}
+The reason that this model fails is that the rate depends on the temperature.
+
+\vspace{1em}
+
+\noindent
+\textit{The correct approach. } To model this scenario correctly, we must consider \textit{Newton's Law of Cooling} which states that \textit{an object's temperature changes at a rate proportional to the temperature difference between the object and its surroundings.} This may be expressed as
+$$\frac{dT}{dt} \propto \left(T-T_S\right)$$
+which gives the differential equation
+$$\frac{dT}{dt}=-k\left(T-T_S\right)$$
+where $T$ is the temperature of the object, $T_S$ is the surrounding (or ambient) temperature, $t$ is time, and $k$ is the cooling constant specific to the object. In this case, $T$ is the temperature of the tea, $T_S=20$ is the room temperature, $t$ is time (in minutes), and $k=0.05$.  Let's apply Newton's Law of Cooling to the scenario. We should observe that the hot tea cools fast at first, then slows down as it approaches room temperature.
+$$\frac{dT}{dt}=-0.05\left(T-20\right)$$
+Solving for $T$,
+$$\int\frac{1}{T-20}\,dT=\int-0.05\,dt$$
+$$\ln\abs{T-20}=-0.05t+c$$
+$$T-20=\pm e^c\cdot e^{0.05t}$$
+$$T(t)=20+Ae^{-0.05t} \quad \{A=\pm e^c\}$$
+Using the initial condition $T(0)=90$,
+$$20+Ae^0=90$$
+$$A=70$$
+$$\therefore T(t)=20+70e^{-0.05t}$$
+Now, to answer the proposed question, we must calculate $t$ when $T(t)=60$,
+$$20+70e^{-0.05t}=60$$
+$$e^{-0.05t}=\frac{4}{7}$$
+$$t=-\frac{1}{0.05}\ln\left(\frac{4}{7}\right)$$
+$$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    name=plot,
+    width=9.8cm,
+    height=6.8cm,
+    axis lines*=left,
+    x axis line style={
+      draw={rgb,255:red,26;green,26;blue,26},
+      line width=0.6pt,
+      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+    },
+    y axis line style={
+      draw={rgb,255:red,26;green,26;blue,26},
+      line width=0.6pt,
+      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+    },
+    xmin=0, xmax=88,
+    ymin=0, ymax=104,
+    xtick={0,20,40,60,80},
+    ytick={0,20,90},
+    tick style={draw=none},
+    tick label style={text={rgb,255:red,26;green,26;blue,26}, font=\small},
+    xticklabel style={yshift=-3pt},
+    yticklabel style={xshift=-4pt},
+    clip=false,
+  ]
+
+    % Horizontal axis label directly to the right of the +x arrow
+    \node[
+      text={rgb,255:red,26;green,26;blue,26},
+      font=\small,
+      anchor=west,
+      xshift=5pt
+    ] at (axis cs:88,0) {time (mins)};
+
+    % Room temperature asymptote / reference line (20 °C), continuous
+    \draw[draw={rgb,255:red,140;green,150;blue,165}, line width=0.75pt, dashed]
+      (axis cs:0,20) -- (axis cs:80,20);
+    \node[
+      text={rgb,255:red,120;green,130;blue,145},
+      font=\small,
+      anchor=west,
+      xshift=4pt,
+      fill=white,
+      inner sep=1.5pt
+    ] at (axis cs:80,20) {Room temperature};
+
+    % Previous linear model (clipped to y >= 0), muted rust/terracotta
+    \addplot[
+      color={rgb,255:red,180;green,95;blue,85},
+      line width=1.15pt,
+      dashed,
+      domain=0:25.714,
+      samples=2
+    ] {90 - 3.5*x};
+    \node[
+      text={rgb,255:red,165;green,80;blue,70},
+      font=\small,
+      anchor=west,
+      xshift=4pt,
+      fill=white,
+      inner sep=1.5pt
+    ] at (axis cs:22.8,10.2) {Incorrect model};
+
+    % Exponential cooling curve: T(t) = 20 + 70*exp(-0.05*t)
+    \addplot[
+      color={rgb,255:red,230;green,184;blue,0},
+      line width=1.4pt,
+      domain=0:80,
+      samples=160,
+      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+    ] {20 + 70*exp(-0.05*x)};
+
+    % Model equation label near top
+    \node[
+      text={rgb,255:red,220;green,170;blue,0},
+      font=\bfseries\small,
+      anchor=west,
+      xshift=6pt,
+      yshift=2pt
+    ] at (axis cs:0,90) {$T = 20 + 70e^{-0.05t}$};
+
+    % Start marker (yellow)
+    \addplot[
+      only marks,
+      mark=*,
+      mark size=2.2pt,
+      color={rgb,255:red,230;green,184;blue,0}
+    ] coordinates {(0,90)};
+
+    % Highlighted point (11.192, 60) labeled as (11.2, 60)
+    \addplot[
+      only marks,
+      mark=*,
+      mark size=2.2pt,
+      color={rgb,255:red,220;green,38;blue,38}
+    ] coordinates {(11.192,60)};
+    \node[
+      text={rgb,255:red,26;green,26;blue,26},
+      font=\small,
+      anchor=south west,
+      xshift=5pt,
+      yshift=4pt,
+      fill=white,
+      inner sep=1.5pt
+    ] at (axis cs:11.192,60) {(11.2, 60)};
+
+  \end{axis}
+
+  % Y-axis label parallel to the y-axis, to the left of the tick labels
+  \node[
+    rotate=90,
+    anchor=south,
+    text={rgb,255:red,26;green,26;blue,26},
+    font=\small
+  ] at ([xshift=-26pt]plot.west) {Tea temperature ($^\circ\text{C}$)};
+\end{tikzpicture}
+\end{center}
+\begin{exercise}
+    
+\end{exercise}
+\begin{exercise}
+    
+\end{exercise}
+\begin{exercise}
+    
+\end{exercise}
+\begin{example}
+    Super advanced chain rule example 
+\end{example}
+\begin{exercise}
+    
+\end{exercise}
+
+\section{Logistic Differential Equation}
+We extend our study from Section~\ref{sec:modelling} (Modelling) to a specific type of problem involving \textbf{logistic growth: }a growth pattern where a population (a relatively large quantity of a certain thing) begins to accelerate, then eventually plateaus as it approaches a limiting value. This behaviour is described by the differential equation
+$$\frac{dy}{dt}=k\left(P-y\right)y$$
+where $y$ denotes the quantity of the population, $P>0$ is the carrying capacity, and $k>0$ controls population growth. Further, logistic growth is characterised by the condition that: 
+$$\frac{dy}{dt}\to 0 \,\,\text{ as }\,\, y\to P.$$
+The graph below represents a solution to the above differential equation, which is a \textit{logistic function} (for $t\ge0$).
+\begin{center}
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      >=stealth,
+      scale=0.75,
+      line cap=round,
+      line join=round,
+      declare function={
+        P = 3.2;          % carrying capacity
+        r = 0.95;         % exponential rate r = kP
+        t0 = 0.85;        % horizontal shift
+        logistic(\t) = P / (1 + exp(-r*(\t - t0)));
+      }
+    ]
+    % Horizontal asymptote at y = P
+    \draw[dashed, black] (0, {P}) -- (6.8, {P});
+
+    % Axes (single arrows on positive ends, thin black lines)
+    \draw[->, black] (-1.4, 0) -- (7.2, 0) node[right=2pt] {$t$};
+    \draw[->, black] (0, -0.6) -- (0, 4.0) node[above=2pt] {$y$};
+
+    % Origin label O in bottom-left
+    \node[below left=2pt] at (0, 0) {$O$};
+
+    % Tick mark and label for P
+    \draw[black] (-0.06, {P}) -- (0.06, {P}) node[left=4pt] {$P$};
+
+\draw[->, thick, black, domain=0:6.8, samples=120]
+  plot (\x, {logistic(\x)})
+  coordinate[pos=0] (t0pt); % or plot coordinates {(0, {logistic(0)})}
+
+% Filled dot at t = 0
+\fill[black] (0, {logistic(0)}) circle (2pt);
+\end{tikzpicture}
+  \caption{Logistic growth curve approaching the limiting value $P$.}
+  \label{fig:logistic-curve}
+\end{figure}
+\end{center}
+To solve logistic differential equations, the following identity proves useful:
+$$\frac{P}{\left(P-y\right)y}=\frac{1}{y}+\frac{1}{P-y}.$$
+The constant functions $y=0$ and $y=P$ are equilibrium solutions. For other solutions, separate the variables and multiply by $P$ before integrating.
+\begin{align*}
+    \int\left(\frac{1}{y}+\frac{1}{P-y}\right)\,dy&=kPt+c\\
+    \ln\abs{\frac{y}{P-y}}&=kPt+c.
+\end{align*}
+Exponentiating and rearranging gives
+\[
+    \frac{P-y}{y}=Ae^{-kPt}
+    \qquad\Longrightarrow\qquad
+    y(t)=\frac{P}{1+Ae^{-kPt}},
+\]
+where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator is non-zero. If $0<y(0)<P$, then $A=(P-y(0))/y(0)>0$.
+\begin{example}
+    A wildlife reserve introduces a population of deer with an initial count of 200 ($t$ in years). Due to scarce habitat resources, the population approaches a limiting capacity of 1000, governed by the differential equation $$\frac{dy}{dt} = k(P-y)y$$ with growth parameter $k = 0.0005$.
+
+    \begin{enumerate}[label=(\alph*)]
+        \item Write down the governing differential equation for this population.
+        
+        \vspace{0.3em}
+        
+        Using $P = 1000$ and $k = 0.0005$ gives
+        $$\frac{dy}{dt} = 0.0005(1000-y)y.$$
+
+        \item Find the particular solution for $t \ge 0$.
+
+        \vspace{0.3em}
+
+        Separate the variables and integrate
+        $$\int \frac{1}{(1000-y)y}\,dy = \int 0.0005\,dt$$
+        Using the identity $\frac{1000}{(1000-y)y} = \frac{1}{y} + \frac{1}{1000-y}$
+        $$\frac{1}{1000}\int \frac{1}{y} + \frac{1}{1000-y}\,dy = 0.0005t + c$$
+        $$\ln|y| - \ln|1000-y| = 0.5t + c$$
+        $$\ln\left|\frac{y}{1000-y}\right| = 0.5t + c$$
+        $$\therefore \frac{y}{1000-y} = \pm e^{c} \cdot e^{0.5t}$$
+        $$\frac{1000-y}{y} = \pm e^{-c} \cdot e^{-0.5t}$$
+        $$\frac{1000}{y} - 1 = Ae^{-0.5t} \quad \{A = \pm e^{-c}\}$$
+        $$y(t) = \frac{1000}{1 + Ae^{-0.5t}}.$$
+        Substituting the initial condition $t = 0$, $y = 200$
+        $$200 = \frac{1000}{1 + A}$$
+        $$1 + A = 5 \implies A = 4$$
+        $$\therefore y(t) = \frac{1000}{1 + 4e^{-0.5t}}.$$
+
+        \item Hence, find the number of deers in the population after 5 years. State the answer correct to the nearest whole number.
+
+        \vspace{0.3em}
+
+        Substituting all the known values gives $y(5) = \frac{1000}{1 + 4e^{-2.5}} \approx 753$, therefore the population consists of 753 deer after 5 years.
+    \end{enumerate}
+\end{example}
+\begin{exercise}
+    Marine biologists at a coastal sanctuary are tracking the regrowth of a kelp forest, where $y$ represents the area covered (in $\text{m}^2$) after $t$ months. Constrained by available seabed space, the coverage levels off toward a maximum capacity of $600\text{ m}^2$, following the differential equation $$\frac{dy}{dt} = 0.001(P-y)y.$$
+
+    \begin{enumerate}[label=(\alph*)]
+        \item State the differential equation describing this kelp bed recovery.
+        \item At the beginning of the research, the kelp spanned across $120\text{ m}^2$. Determine the particular solution for $t \ge 0$.
+        \item Estimate the area covered after $6$ months accurate to three significant figures.
+    \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+    During an experimental rocket engine test, engineers measure the chamber pressure $P$ (in $\text{kPa}$) at time $t$ (in milliseconds) as propellant combustion stabilises. The pressure buildup is governed by the logistic differential equation
+    \[
+        \frac{dP}{dt} = 0.25P\left(1 - \frac{P}{60}\right),
+    \]
+    whose particular solution for the initial ignition pressure $P(0) = 4$ is
+    \[
+        P(t) = \frac{60}{1 + 14e^{-0.25t}}.
+    \]
+
+    \begin{enumerate}[label=(\alph*)]
+        \item State the steady-state operating pressure of the combustion chamber according to this model.
+
+        \item The slope field below corresponds to the differential equation above. Using the given particular solution and initial condition, sketch the solution curve on the slope field for $0 \le t \le 24$, clearly showing its behaviour near any equilibrium values.
+
+        \begin{center}
+        \begin{tikzpicture}[
+            >=stealth,
+            scale=0.85,
+            declare function={
+                % dP/dt = 0.25 * P * (1 - P/60)
+                % x-axis: 0 to 24 -> 0 to 10.08 cm (xscale = 0.42 cm/unit)
+                % y-axis: 0 to 66 -> 0 to 7.92 cm (yscale = 0.12 cm/unit)
+                slopeP(\pval) = 0.25 * \pval * (1 - \pval / 60) * (0.12 / 0.42);
+            }
+        ]
+            % Dashed steady-state asymptote at P = 60
+            \draw[dashed, black!70] (0, 7.2) -- (10.35, 7.2);
+
+            % Axes
+            \draw[->, thick] (-0.35, 0) -- (10.6, 0) node[right] {$t$};
+            \draw[->, thick] (0, -0.35) -- (0, 8.3) node[above] {$P$};
+            \node[below left] at (0, 0) {$0$};
+
+            % x-axis ticks and labels (major every 6, minor every 2)
+            \foreach \t in {2,4,...,24} {
+                \draw (\t*0.42, -0.07) -- (\t*0.42, 0.07);
+            }
+            \foreach \t in {6,12,18,24} {
+                \draw[thick] (\t*0.42, -0.11) -- (\t*0.42, 0.11);
+                \node[below=3pt] at (\t*0.42, 0) {$\t$};
+            }
+
+            % y-axis ticks and labels (major every 20, minor every 5)
+            \foreach \y in {5,10,...,65} {
+                \draw (-0.07, \y*0.12) -- (0.07, \y*0.12);
+            }
+            \foreach \y in {20,40,60} {
+                \draw[thick] (-0.11, \y*0.12) -- (0.11, \y*0.12);
+                \node[left=3pt] at (0, \y*0.12) {$\y$};
+            }
+
+            % Slope field segments
+            \foreach \t in {1,2,...,24} {
+                \foreach \y in {5,10,...,65} {
+                    \pgfmathsetmacro{\m}{slopeP(\y)}
+                    \pgfmathsetmacro{\ang}{atan(\m)}
+                    \draw[black!65, line width=0.55pt]
+                        ({\t*0.42 - 0.16*cos(\ang)}, {\y*0.12 - 0.16*sin(\ang)}) --
+                        ({\t*0.42 + 0.16*cos(\ang)}, {\y*0.12 + 0.16*sin(\ang)});
+                }
+            }
+        \end{tikzpicture}
+        \end{center}
+    \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+    A conservation agency monitors an endangered seabird colony whose population is at risk of collapse. The rate of change of the population is given by
+    \[
+        \frac{dy}{dt} = -0.08y\left(\frac{T - y}{T}\right),
+    \]
+    where $t$ is time in years after monitoring began, $y$ is the population size, and $T$ is a positive constant representing the critical threshold population. The colony will decline toward extinction if the population falls below $T$.
+
+    \begin{enumerate}[label=(\alph*)]
+        \item Show that
+        \[
+            \frac{T}{y(T - y)} = \frac{1}{y} + \frac{1}{T - y}.
+        \]
+
+        \item Initially there were $12\,000$ seabirds, that is, $y(0) = 12\,000$.
+        \begin{enumerate}[label=(\roman*)]
+            \item Show that the seabird population is given by
+            \[
+                y = \frac{12\,000T}{(T - 12\,000)e^{0.08t} + 12\,000}.
+            \]
+
+            \item Given that the colony had fallen to $4000$ seabirds $30$ years after monitoring began, determine the threshold population $T$, rounded to the nearest whole number.
+
+            \item The slope field below represents the differential equation for the threshold value $T$ found in part (b)(ii). Sketch the solution curve passing through the initial condition and the point given in part (b)(ii).
+        \end{enumerate}
+    \begin{center}
+            \begin{tikzpicture}[
+                >=stealth,
+                scale=0.85,
+                declare function={
+                    Tval = 12.834;
+                    slope(\y) = -0.08 * \y * (Tval - \y) / Tval * (0.6 /            0.082);
+                }
+            ]
+                % Axes (0 to 120 -> 9.84 cm, 0 to 14k -> 8.4 cm)
+                \draw[->, thick] (-0.35, 0) -- (10.25, 0) node[right] {$t$};
+                \draw[->, thick] (0, -0.35) -- (0, 8.8) node[above] {$y$};
+                \node[below left] at (0, 0) {$0$};
+            
+                % x-axis ticks and labels
+                \foreach \t in {10,20,...,120} {
+                    \draw (\t*0.082, -0.07) -- (\t*0.082, 0.07);
+                }
+                \foreach \t in {40,80,120} {
+                    \draw[thick] (\t*0.082, -0.11) -- (\t*0.082, 0.11);
+                    \node[below=3pt] at (\t*0.082, 0) {$\t$};
+                }
+            
+                % y-axis ticks and labels
+                \foreach \y in {1,2,...,14} {
+                    \draw (-0.07, \y*0.6) -- (0.07, \y*0.6);
+                }
+                \foreach \y/\lbl in {4/{4\,000}, 8/{8\,000}, 12/{12\,000}} {
+                    \draw[thick] (-0.11, \y*0.6) -- (0.11, \y*0.6);
+                    \node[left=3pt] at (0, \y*0.6) {$\lbl$};
+                }
+            
+                % Slope field segments
+                \foreach \t in {10,20,...,120} {
+                    \foreach \y in {1,2,...,14} {
+                        \pgfmathsetmacro{\m}{slope(\y)}
+                        \pgfmathsetmacro{\ang}{atan(\m)}
+                        \draw[black!65, line width=0.55pt]
+                            ({\t*0.082 - 0.20*cos(\ang)}, {\y*0.6 -             0.20*sin(\ang)}) --
+                            ({\t*0.082 + 0.20*cos(\ang)}, {\y*0.6 +             0.20*sin(\ang)});
+                    }
+                }
+            \end{tikzpicture}
+        \end{center}
+    \end{enumerate}
+\end{exercise}
+

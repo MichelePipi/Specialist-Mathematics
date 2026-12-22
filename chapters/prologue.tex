@@ -1,0 +1,109 @@
+\chapter{Prologue}
+Unfortunately, a litany of notational quirks in mathematics are not emphasised enough for students to grasp. Namely, the summation notation $\sum_{i=1}^{n}$ is quite misunderstood by students. In this section, we will closely examine such notation and learn how to understand, interpret, and write clear mathematics. 
+\section{Sums and Products}
+Suppose we wish to add the first $100$ positive integers. We could write
+\[
+    1+2+3+\dots+100.
+\]
+In this instance, we have little difficulty determining which terms the dots represent. However, this is not always the case. How might we specify precisely which terms we wish to add without writing each of them out?
+
+\begin{definition}
+    \label{def:finite-sum}
+    Let $(a_n)$ be a sequence and let $j$ and $k$ be indices of the sequence with $j\leq k$. We denote the \emph{sum} of the terms from $a_j$ to $a_k$ inclusive by
+    \[
+        \sum_{i=j}^{k}a_i=a_j+a_{j+1}+\dots+a_k.
+    \]
+\end{definition}
+\begin{definition}
+    \label{def:product}
+    Let $(a_n)$ be a sequence and let $j$ and $k$ be indices of the sequence with $j\leq k$. We denote the \emph{product} of the terms from $a_j$ to $a_k$ inclusive by
+    \[
+        \prod_{i=j}^{k}a_i=a_j\cdot a_{j+1}\cdots a_k.
+    \]
+\end{definition}
+In each case, we call $i$ the \emph{index}, and $j$ and $k$ the \emph{lower limit} and \emph{upper limit} respectively. We substitute each successive integer from $j$ to $k$ for $i$ in $a_i$. The symbol $\sum$ tells us to add the resulting terms, whereas $\prod$ tells us to multiply them. If $j=k$, we have only one term. That is,
+\[
+    \sum_{i=j}^{j}a_i=\prod_{i=j}^{j}a_i=a_j.
+\]
+Returning to our original sum, we have $a_i=i$ and hence
+\[
+    1+2+3+\dots+100=\sum_{i=1}^{100}i.
+\]
+
+\begin{example}
+    \label{example:expand-sum-product}
+    Let us evaluate $\displaystyle\sum_{i=2}^{5}(2i-1)$ and $\displaystyle\prod_{i=2}^{5}(2i-1)$. Substituting $i=2,3,4,5$ in turn, we have
+    \begin{align*}
+        \sum_{i=2}^{5}(2i-1)
+        &=(2\cdot 2-1)+(2\cdot 3-1)+(2\cdot 4-1)+(2\cdot 5-1)\\
+        &=3+5+7+9=24,\\[4pt]
+        \prod_{i=2}^{5}(2i-1)
+        &=3\cdot 5\cdot 7\cdot 9=945.
+    \end{align*}
+    Notice that although the upper limit is $5$, we have only $4$ terms. In general, there are $k-j+1$ integers from $j$ to $k$ inclusive.
+\end{example}
+
+\begin{example}
+    \label{example:write-sum-of-squares}
+    How might we express $4+9+16+\dots+100$ in summation notation? Identifying each term as a perfect square, we have
+    \[
+        4+9+16+\dots+100=2^2+3^2+4^2+\dots+10^2
+        =\sum_{i=2}^{10}i^2.
+    \]
+    Suppose instead that we wish to begin at $i=1$. Our first term is $2^2$, so we may write $(i+1)^2$ in place of $i^2$. Our final term is $10^2$, which we obtain when $i=9$. Thus,
+    \[
+        \sum_{i=2}^{10}i^2=\sum_{i=1}^{9}(i+1)^2.
+    \]
+\end{example}
+
+\begin{example}
+    \label{example:write-even-product}
+    Let $n\in\Z^+$. Let us express the product of the first $n$ positive even integers in product notation. Since the $i$th positive even integer is $2i$, we have
+    \[
+        2\cdot 4\cdot 6\cdots (2n)=\prod_{i=1}^{n}(2i).
+    \]
+    We could just as readily have used the letter $r$ in place of $i$. That is,
+    \[
+        \prod_{i=1}^{n}(2i)=\prod_{r=1}^{n}(2r).
+    \]
+    In this example, $n$ tells us how many factors we have, whereas the index tells us which factor we are considering.
+\end{example}
+
+\begin{exercise}
+    \label{ex:expand-finite-sums-products}
+    Write out each of the following in full, then evaluate it.
+    \[
+        \begin{array}{@{}l@{\qquad\qquad}l@{}}
+            \text{(i)}\quad \displaystyle\sum_{i=1}^{5}i^2 & \text{(ii)}\quad \displaystyle\prod_{r=2}^{5}r \\[12pt]
+            \text{(iii)}\quad \displaystyle\sum_{k=0}^{4}2^k & \text{(iv)}\quad \displaystyle\prod_{i=1}^{4}\frac{i+1}{i}
+        \end{array}
+    \]
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:expand-indexed-terms}
+    Let $(a_i)_{i=1}^{\infty}$ be a sequence and let $n\geq 4$ be an integer. Write each of the following without using $\sum$ or $\prod$. Use dots to indicate the continuation of a pattern where necessary.
+    \[
+        \begin{array}{@{}l@{\qquad\qquad}l@{}}
+            \text{(i)}\quad \displaystyle\sum_{i=1}^{n}a_i & \text{(ii)}\quad \displaystyle\prod_{i=3}^{n}a_i \\[12pt]
+            \text{(iii)}\quad \displaystyle\sum_{r=1}^{n}a_{2r} & \text{(iv)}\quad \displaystyle\prod_{k=1}^{n-1}(a_k+a_{k+1})
+        \end{array}
+    \]
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:write-indexed-sums-products}
+    Let $(a_i)_{i=1}^{\infty}$ be a sequence and let $n\geq 4$ be an integer. Express each of the following in summation or product notation.
+    \[
+        \begin{array}{@{}l@{\qquad}l@{}}
+            \text{(i)}\; a_1+a_2+\dots+a_n & \text{(ii)}\; a_2\cdot a_3\cdots a_{n+1} \\[12pt]
+            \text{(iii)}\; 1+3+5+\dots+(2n-1) & \text{(iv)}\; \displaystyle\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4}\cdots\frac{n}{n+1} \\[12pt]
+            \text{(v)}\; a_1+a_3+a_5+\dots+a_{2n-1} & \text{(vi)}\; a_1+2a_2+3a_3+\dots+na_n
+        \end{array}
+    \]
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:change-lower-limit}
+    Express $3^2+4^2+5^2+\dots+12^2$ in summation notation in three different ways, using lower limits of $3$, $1$ and $0$ respectively.
+\end{exercise}

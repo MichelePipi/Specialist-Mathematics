@@ -1,0 +1,74 @@
+\chapter{Real Polynomials}
+\section{Arithmetic with polynomials}
+\begin{definition}
+    A \emph{polynomial function} is a function $P(x)$ in the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where each coefficient $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+\end{definition}
+\begin{definition}
+    Let $f(x)=ax^2+bx+c$ be a quadratic polynomial, with $a\neq 0$. The discriminant of $f(x)$, denoted $\Delta$, is defined \[\Delta=b^2-4ac.\] If $\Delta>0$, then $f(x)=0$ has exactly two real solutions. If $\Delta=0$, then $f(x)=0$ has exactly one repeated real solution. If $\Delta<0$, then $f(x)=0$ has exactly two non-real complex solutions.
+\end{definition}
+\begin{exercise}
+    (a) Show that $x^2+5x+5=0$ has exactly two real solutions \emph{without} determining them. (b) Show that the solutions to $x^2-10x+50=0$ are non-real \emph{without} determining them. 
+\end{exercise}
+Note that standard arithmetic with polynomials applies to the coefficients of each term, which we will illustrate in the following example.
+\begin{example}
+    Take the functions $P(x)=x^4+2\sqrt{2}x^2+9x$ and $Q(x)=4x^2-x-1$. Then: \begin{align*}P(x)+Q(x)&=(x^4+2\sqrt{2}x^2+9x)+(4x^2-x-1)\\&=x^4+(2\sqrt{2}+4)x^2+(9-1)x-1\\&=x^4+(2\sqrt{2}+4)x^2+8x-1.\end{align*}
+\end{example}
+\begin{exercise}
+    Let $P(x)$ and $G(x)$ be non-zero polynomials of degree $n$ and $m$ respectively. Prove that the degree of the  product $P(x)G(x)$ is $n+m$. 
+\end{exercise}
+\begin{definition}
+    Let $P(x)$ be a polynomial. Then $\alpha\in\C$ is a \emph{zero} of the polynomial $P(x)$ if and only if\footnote{`If and only if' means that two statement are logically equivalent. That is, if the statement `A if and only if B' is true, then $B$ is true if $A$ is true, and $A$ is true if $B$ is true.} $P(\alpha)=0$.
+
+    The \emph{roots} of a polynomial equation are the solutions to the equation $P(x)=0$. That is, $\alpha$ is a root of $P(x)$ if and only if $P(\alpha)=0$. 
+
+    The linear factor $(x-a)$ is a \emph{factor} of the polynomial $P(x)$ if and only if there exists a polynomial $Q(x)$ such that $P(x)=(x-a)Q(x)$. 
+\label{def:factor-theorem}
+\end{definition}
+Definition \ref{def:factor-theorem} allows us to factorise polynomials far more efficiently if we are able to determine the roots of the equation first.
+\begin{example}
+    Let us find the zeros of $x^2+6x+10$. Note that the discriminant $\Delta=6^2-4(1)(10)<0$, meaning the zeros are non-real complex numbers. By the quadratic formula, the zeros are given by \[x=\frac{-6\pm\sqrt{-4}}{2}=-3\pm i.\] Thus the zeros are $-3+i$ and $-3-i$. 
+\end{example}
+\begin{exercise}
+    \label{ex:polynomial-roots-linear-factors}
+    (a) Determine the roots of each of the following.
+    \[
+        \begin{array}{@{}l@{\qquad}l@{}}
+            \text{(i)}\; x^2+x+1=0 & \text{(ii)}\; x^2-4x+32=0 \\[12pt]
+            \text{(iii)}\; x^3+2x=0 & \text{(iv)}\; 6x^3-x^2-x=0 \\[12pt]
+            \text{(v)}\; z^4+4z^2-4=0 & \text{(vi)}\; z^4-3z^2-10=0
+        \end{array}
+    \]
+
+    (b) Determine the \emph{linear factors} of each of the following over $\C$.
+    \[
+        \begin{array}{@{}l@{\qquad}l@{}}
+            \text{(i)}\; x^2-5x+6 & \text{(ii)}\; x^2+9 \\[12pt]
+            \text{(iii)}\; x^2+4x+13 & \text{(iv)}\; x^3-2x^2+5x \\[12pt]
+            \text{(v)}\; x^4-16 & \text{(vi)}\; x^4+5x^2+4
+        \end{array}
+    \]
+\end{exercise}
+\begin{theorem}[Remainder theorem]\label{thm:remainder}
+    Let $P(x)$ be a polynomial and $k\in\C$. When $P(x)$ is divided by $x-k$ until a constant remainder $R$ is obtained, then $R=P(k)$. 
+    \begin{proof}
+        This theorem follows directly from the Euclidean division algorithm for polynomials. By Euclidean division, there is a function $q(x)$ and a remainder $r$ such that $P(x)=(x-k)q(x)+r$. Then the degree of $r$ is less than the degree of $x-k$, so $r$ is a constant. Then $P(k)=(k-k)q(k)+r=r.$
+    \end{proof}
+\end{theorem}
+\begin{exercise}
+    Determine the remainder when the polynomial $x^4+3x^2+3x+3$ is divided by $x-9$. 
+\end{exercise}
+\begin{theorem}[Factor theorem]
+Let $P(x)$ be a polynomial and $k\in\C$. Then $k$ is a zero of $P(x)$ if and only if $(x-k)$ is a factor of $P(x)$. 
+\begin{proof}
+    By Definition \ref{def:factor-theorem}, $k$ is a zero of $P(x)$ if and only if $P(k)=0$ if and only if $R=0$ (Theorem \ref{thm:remainder}) if and only if there is a polynomial $Q(x)$ such that $P(x)=Q(x)(x-k)$. By the definition of a factor, $P(x)=Q(x)(x-k)$ if and only if $(x-k)$ is a factor of $P(x)$. 
+\end{proof}
+    \label{thm:factor}
+\end{theorem}
+\begin{theorem}[Complex conjugate root theorem]
+    Let $P(x)=a_nx^n+\dots+a_1x+a_0$ be a polynomial, where all $a_n,\dots,a_0\in\R$. If $\zeta\in\C$ is a root of $P$, then its complex conjugate $\bar{\zeta}$ is too (see Definition \ref{def:conjugate}).
+    \begin{proof}
+By the definition of a root, we have $P(\zeta)=0$, that is: \[P(\zeta)=a_n\zeta^n+\dots+a_1\zeta+a_0=0.\]It remains to be shown that $P(\bar{\zeta})=0$. We may write $P(\zeta)$ as \[P(\zeta)=\sum_{r=0}^{n}a_r\zeta^r=0.\] Now, \[P(\bar{\zeta})=\sum_{r=0}^{n}a_r(\bar\zeta)^r=\sum_{r=0}^na_r\bar{\zeta ^r}=\sum_{r=0}^n\overline{a_r\zeta^r}=\overline{\sum_{r=0}^na_r\zeta^r}.\] Then, since $\sum_{r=0}^na_r\zeta^r=0$, we have $P(\bar{\zeta})=\bar{0}=0$, so $\bar{\zeta}$ is a root of $P$.
+    \end{proof}
+\end{theorem}
+
+%  FUNCTIONS 

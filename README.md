@@ -22,7 +22,7 @@ Where a formal proof requires mathematics beyond the course, we outline the main
 
 ## Building the textbook
 
-We keep the LaTeX source and TikZ diagrams in [`main.tex`](main.tex).
+The preamble and document structure are in [`main.tex`](main.tex). Chapter source and TikZ diagrams are in the [`chapters/`](chapters/) directory.
 
 ### Overleaf
 

@@ -1,0 +1,305 @@
+\chapter{Induction}
+
+\section{Sets of numbers}
+We begin by recalling the standard sets of numbers: the integers $\Z$, the positive integers $\Z^{+}$, the natural numbers $\N=\{1,2,\dots\}$, the rationals $\Q$, and the real numbers $\R$. Further, the definition of an interval is integral to sets, as well as later study in functions. 
+\begin{definition}
+    An interval of $\R$ is a subset of $\R$ of one of the following types, where $a\leq b\in\R$. 
+     \begin{align*}
+        (a,b) &= \{x : a < x < b\}\\
+        [a,b] &= \{x : a \leq x \leq b\}\\
+        (a,b] &= \{x : a < x \leq b\}\\
+        [a,b) &= \{x : a \leq x < b\}\\
+        (a,\infty) &= \{x : x > a\}\\
+        (-\infty,a) &= \{x : x < a\}\\
+        [a,\infty) &= \{x : x \geq a\}\\
+        (-\infty,a] &= \{x : x \leq a\}\\
+        (-\infty,\infty) &= \R
+    \end{align*} 
+\end{definition}
+To avoid listing every element of a set, we typically use a general description of its members; for instance, we may define the set of real numbers $x$ between $0$ and $1$ (inclusive) by $A=\{x\,|\,0\leq x\leq 1,x\in\R\}$ (note that this is simply the closed interval $[0,1]$).
+\begin{exercise}
+    State the set of real numbers between $-10$ and $10$ inclusive in interval notation. State the set of \emph{integers} between $-10$ and $10$ inclusive in any form. 
+\end{exercise}
+
+\section{Proof techniques}
+Before we introduce the Principle of Induction, it is worthwhile to take some time examining basic techniques of proving mathematical statements. 
+
+\begin{definition}
+    An integer $x$ is \emph{odd} if and only if there is an integer $n$ such that $x=2n+1$. 
+
+    An integer $x$ is \emph{even} if and only if there is an integer $n$ such that $x=2n$.
+    \label{def:odd-even}
+\end{definition}
+Definition \ref{def:odd-even} is quite obvious, and may not seem useful at first glance. However, we may in fact use it to prove a litany of statements. 
+\begin{example}
+    Let's prove that the product of two odd integers is itself odd.\begin{proof} Let the two integers be $x$ and $y$. Definition \ref{def:odd-even} implies that $x=2n+1$ and $y=2m+1$ for integers $n,m$. Hence, \begin{align*}
+        xy&=(2n+1)(2m+1)\\&=4nm+2m+1+2n\\&=2(2nm+m+n)+1.
+    \end{align*}
+    Since $n$ and $m$ are integers, their product is also an integer, so the sum $2nm+m+n$ is also an integer. Hence, $xy$ may be written in the form $2a+1$, where $a=2nm+m+n$ is an integer. By Definition \ref{def:odd-even}, $xy$ is odd.
+    \end{proof} 
+\end{example}
+\begin{exercise}
+    Prove that the product of two even integers is even. 
+\end{exercise}
+\section{The Principle of Mathematical Induction} 
+It's quite easy to show that $1+2=3$, $1+2+3=6$, $1+2+3+4=10$, and so on for the first $n$ positive integers. Defining $1+2+\dots+n$ as the sum of the first $n$ positive integers, we observe that $1+2+\dots+n=n(n+1)/2$, for $n=1,2,3,4,5$. Indeed, we may make the \emph{conjecture} that ``the sum of the first $n$ positive integers is $n(n+1)/2$''. This statement is indeed true, but how might we approach proving it? We could prove the first few cases by hand, or even the first billion cases with computers, but this is not sufficient to show that the relation holds for \emph{all} $n$. This is where the \emph{principle of induction} rises to prominence. In effect, induction is a method of proof where we are proving each case follows if the previous holds. If the first case (the \emph{base} case) holds, then the proposition is true for all cases. 
+
+A simple analogy considers a row of dominoes. If we may prove that the first domino falls (the base case), and that any falling domino knocks over the next one ($P(k)\implies P(k+1)$), then every domino in the line must fall. 
+% First, while it is important we explain what induction is, it is also sometimes worthwhile to have a non-example, to express how induction can sometimes fail (with an incorrect premise or hypothesis). 
+\begin{principle}[Induction]
+Let $P(n)$ be a property defined for $n\in\Z^+$. Suppose that
+\begin{itemize}
+    \item[(i)] $P(1)$ is true, and
+    \item[(ii)] for every $k\in\Z^+$, $P(k)$ implies $P(k+1)$.
+\end{itemize}
+Then $P(n)$ is true for all $n\in\Z^+$.
+\end{principle}
+An example of why we cannot just consider the first few cases of a statement arises when considering whether the sequence $a_n=n^2+n+41$ is always prime. Indeed, every integer $n=0,1,\dots,39$, $f(n)$ outputs a prime number. However, $a_{40}=41^2$, forty cases after our base case!
+\begin{example}
+    Let us use induction to prove that $1+2+\dots+n=n(n+1)/2$ for $n\in\Z^+$. Let $P(n)$ be the property that $1+2+\dots+n=n(n+1)/2$. This is true for $n=1$, as $1=1(1+1)/2$. Say $1+2+\dots+k=k(k+1)/2$ for some $k\in\Z^+$. Then, for $k+1$, we have \begin{align*}1+2+ \dots+k+(k+1)&=\frac{k(k+1)}{2}+(k+1)\\&=\frac{k(k+1)+2(k+1)}{2}\\&=\frac{(k+1)(k+2)}{2}.\end{align*} That is, $P(k+1)$ holds when $P(k)$ holds. By induction, we see that $P(n)$ holds for all $n\in\Z^+$. 
+\end{example}
+\begin{exercise}
+    Prove that $1+3+5+\dots+(2n-1)=n^2$ for $n\in\Z^{+}$.
+\end{exercise}
+\begin{definition}
+    Let $n\in\N$. The \emph{factorial} of $n$, denoted by $n!$, is defined as
+    \[
+        n! = \prod_{k=1}^{n} k.
+    \]
+    By convention, $0!=1$.
+\end{definition}
+\begin{exercise}
+    Prove that $1\cdot 1!+2\cdot 2!+...+n\cdot n!=(n+1)!-1$ for $n\in\Z^+$.
+\end{exercise}
+\section{Proving divisibility, sums, and products}
+\begin{definition}[Divisibility]
+    An integer $m$ is divisible by an integer $n$ if there exists an integer $x$ such that $m=xn$. 
+    \label{def:divisibility}
+\end{definition}
+As an example, $4$ is divisible by $2$ because $4=2\cdot 2$. This idea may be freely expanded to our strategy of induction. Namely, take the sequence $a_n=6^n+4$ for $n\in\Z^{+}$. Then $a_1=6+4=5\cdot 2$, $a_2=36+4=5\cdot 8$, and so on. Let's prove the following conjecture about the expression $6^n+4$ for $n\in\Z^{+}$:
+\[
+6^n+4\text{ is divisible by }5\text{ for }n\in\Z^{+}. 
+\]
+\begin{proof}
+    Let $P(n)$ be the property that $6^n+4$ is divisible by $5$ for $n\in\Z^{+}$. We have already established that $P(1)$ is true. 
+
+    Let our inductive hypothesis be that $P(k)$ is true for $k\in\Z^{+}$, i.e $6^k+4$ is divisible by 5. By Definition \ref{def:divisibility}, this implies there is an integer $x$ such that $6^k+4=5x$, or $6^k=5x-4$. Now, \begin{align*}
+        6^{k+1}+4&=6\cdot 6^k+4\\&=6(5x-4)+4\quad\{\text{inductive hypothesis}\}
+        \\&=5(6x)+4-24\\&=5(6x-4).
+    \end{align*}
+    Since $x$ is an integer, $6x-4$ is too, meaning $6^{k+1}+4=5r$, where $r=6x-4\in \Z$. By Definition \ref{def:divisibility}, $6^{k+1}+4$ is divisible by 5, so $P(k+1)$ is true when $P(k)$ is true. Since $P(1)$ is also true, the Principle of Mathematical Induction implies $P(n)$ is true for all $n\in\Z^{+}$.
+\end{proof}
+Note that all the above proof required was substituting the inductive hypothesis into our expression. The following is a slightly more complicated example, mixing exponential and linear terms.
+\begin{example}
+    Let's prove that $5^n+8n+3$ is divisible by $4$ for $n\in\Z^{+}$. 
+    \begin{proof}
+        Let $P(n)$ be the property that $5^n+8n+3$ is divisible by $4$ for $n\in\Z^{+}$. First, $P(1)$ is true, since $5+8+3=16=4\cdot 4$. As in our previous example, suppose that $5^k+8k+3$ is divisible by $4$ for some $k\in\Z^{+}$. Hence, there is an integer $x$ such that $5^k+8k+3=4x$. Now, \begin{align*}
+            5^{k+1}+8(k+1)+3&=5\cdot 5^k+8k+11\\&= 5(4x-8k-3)+8k+11\quad\{\text{hypothesis}\}\\&= 20x-32k-15+11\\&=4(5x-8k-1).
+        \end{align*}
+        Since $x,k\in\Z$, we have $5x-8k-1\in\Z$, so $5^{k+1}+8(k+1)+3$ is divisible by $4$ when $5^k+8k+3$ is too. Hence, $P(k+1)$ is true when $P(k)$ is true. Since $P(1)$ is also true, the Principle of Mathematical Induction implies $P(n)$ is true for all $n\in\Z^{+}$. 
+    \end{proof}
+\end{example}
+
+\begin{exercise}
+     Prove that $3\times 5^{2n+1}+2^{3n+1}$ is divisible by 17 for all $n\in\Z^+$. 
+\end{exercise}
+\begin{exercise}
+    \label{ex:induction-conjecture-cubes}
+    Calculate $1^3$, $1^3+2^3$, $1^3+2^3+3^3$ and $1^3+2^3+3^3+4^3$. Use these values to conjecture a formula for $\displaystyle\sum_{i=1}^{n}i^3$ in terms of $n$, and prove your conjecture by induction for all $n\in\Z^+$.
+\end{exercise}
+\begin{exercise}
+    \begin{itemize}
+        \item[(a)] Prove by induction that \[1+\frac{1}{x}+\frac{1}{x^2}+\dots+\frac{1}{x^n}=\frac{x^{n+1}-1}{x^n(x-1)},\,\, n\in \Z^{+},x\neq 0, x\neq 1.\](b) Hence, show that \[1+\frac{1}{11}+\frac{1}{11^2}+\dots+\frac{1}{11^n}<1.1,\,\, n\in\Z^{+}.\]
+    \end{itemize}
+\end{exercise}
+\section{Proofs of matrices}
+\begin{remark}
+    Let $A=\begin{bmatrix}
+        a_1 & b_1
+        \\c_1 & d_1
+    \end{bmatrix}$
+    and $B=\begin{bmatrix}
+        a_2 & b_2\\c_2 & d_2.
+    \end{bmatrix}$ Then the product of $A$ and $B$, $AB$, is: \[AB=\begin{bmatrix}
+        a_1a_2+b_1c_2 & a_1b_2+b_1d_2 \\c_1a_2+d_1c_2&c_1b_2+d_1d_2
+    \end{bmatrix}.\]
+    Furthermore, the \emph{determinant} of $A$, denoted $\det{A}$ or $|A|$, is: \[\det{A}=a_1d_1-b_1c_1.\]
+\end{remark}
+\begin{example}
+    Let $M=\begin{bmatrix}
+        2 &3\\0 & 1
+    \end{bmatrix}.$ We will prove by induction that \[M^n=\begin{bmatrix}
+        2^n & 3(2^n-1)\\0 & 1
+    \end{bmatrix}\]for $n\in\Z^{+}$. 
+    \begin{proof}
+        Let $P(n)$ be the proposition that $M^n=\begin{bmatrix}
+        2^n &3(2^n-1)\\0 & 1
+    \end{bmatrix}$ for $n\in\Z^+$. When $n=1$, $M^1=\begin{bmatrix}
+        2^1 & 3(2^1-1)\\0 & 1
+    \end{bmatrix}=\begin{bmatrix}
+        2 & 3\\
+        0 & 1
+    \end{bmatrix}$, so $P(1)$ is true. Now, if $P(k)$ is true for some $k\in\Z^+$, then $M^k=\begin{bmatrix}
+        2^k & 3(2^k-1)\\0 & 1
+    \end{bmatrix}$. We have: \begin{align*}
+        M^{k+1}&=MM^k\\&= \begin{bmatrix}
+            2 & 3\\0 & 1
+        \end{bmatrix}\begin{bmatrix}
+            2^k & 3(2^k-1)\\0 & 1
+        \end{bmatrix}\\&= \begin{bmatrix}
+            2\cdot 2^k+3\cdot 0 & 2\cdot 3(2^k-1)+3\cdot 1\\0 & 0+1\cdot 1
+        \end{bmatrix}\\&=\begin{bmatrix}
+            2^{k+1} & 2 \cdot 3\cdot 2^k-3\\0 & 1
+        \end{bmatrix}=\begin{bmatrix}
+            2^{k+1} & 3(2^{k+1}-1)\\0 & 1
+        \end{bmatrix},
+    \end{align*}
+    so $P(k+1)$ is true whenever $P(k)$ is true. Since $P(1)$ is true, $P(n)$ is true for all $n\in\Z^+$ by Induction.
+    \end{proof}
+\end{example}
+\section{Advanced induction}
+\begin{identity}[Trigonometric Identities]
+    \label{id:trig} Take $x,y\in\R$. Then, when they are defined, \begin{itemize}
+        \item $\sin^2 x+\cos^2 x=1$,
+        \item $\tan^2 x+1=\sec^2 x$,
+        \item $1+\cot ^2 x=\csc ^2 x$,
+        \item $\sin(x\pm y)=\sin x\cos y\pm \cos x\sin y$,
+        \item $\cos(x\pm y)=\cos x\cos y\mp \sin x\sin y$,
+        \item $\displaystyle \tan(x\pm y)=\frac{\tan x\pm \tan y}{1\mp \tan x\tan y}$,
+        \item $\sin 2x=2\sin x\cos x$,
+        \item $\cos 2x=\cos^2 x-\sin^2 x=2\cos ^2x-1=1-2\sin ^2x$.
+    \end{itemize}
+\end{identity}
+\begin{example}
+    \label{example:trig-sum-induction}
+    Fix $x\in\R$ with $\sin x\neq 0$. Let $P(n)$ be the proposition that
+    \[
+        \sum_{i=1}^{n}2\cos(2ix)=\frac{\sin[(2n+1)x]}{\sin x}-1.
+    \]
+    Let us prove that $P(n)$ is true for all $n\in\Z^+$.
+    \begin{proof}
+        When $n=1$, the sum is $2\cos(2x)$. By the addition and double-angle identities, the right-hand side is
+        \begin{align*}
+            \frac{\sin 3x}{\sin x}-1
+            &=\frac{\sin(2x)\cos x+\cos(2x)\sin x}{\sin x}-1\\
+            &=2\cos^2 x+\cos(2x)-1\\
+            &=2\cos(2x).
+        \end{align*}
+        Thus $P(1)$ is true.
+
+        Suppose $P(k)$ is true for some $k\in\Z^+$. Adding the next term and using the inductive hypothesis gives
+        \begin{align*}
+            \sum_{i=1}^{k+1}2\cos(2ix)
+            &=\frac{\sin[(2k+1)x]}{\sin x}-1+2\cos[(2k+2)x]\\
+            &=\frac{\sin[(2k+1)x]+2\sin x\cos[(2k+2)x]}{\sin x}-1.
+        \end{align*}
+        Adding the sine addition and subtraction identities gives
+        $2\sin x\cos u=\sin(x+u)+\sin(x-u)$.
+        Taking $u=(2k+2)x$ and using $\sin(-v)=-\sin v$, we obtain
+        \[
+            2\sin x\cos[(2k+2)x]=\sin[(2k+3)x]-\sin[(2k+1)x].
+        \]
+        Substituting this expression cancels the two $\sin[(2k+1)x]$ terms, leaving
+        \[
+            \sum_{i=1}^{k+1}2\cos(2ix)=\frac{\sin[(2k+3)x]}{\sin x}-1.
+        \]
+        Since $2k+3=2(k+1)+1$, this establishes $P(k+1)$. Hence, by mathematical induction, $P(n)$ is true for all $n\in\Z^+$.
+    \end{proof}
+\end{example}
+\begin{example}
+    \label{example:trig-products}
+    For each $n\in\Z^+$, let $P(n)$ be the proposition that
+    \[
+        \prod_{j=1}^{n}\cos(j\pi)=(-1)^{\frac{n(n+1)}{2}}.
+    \]
+    Let us prove by induction that $P(n)$ is true for all $n\in\Z^+$.
+    \begin{proof}
+        When $n=1$, we have
+        \[
+            \prod_{j=1}^{1}\cos(j\pi)=\cos\pi=-1=(-1)^{\frac{1(1+1)}{2}}.
+        \]
+        Thus, $P(1)$ is true.
+
+        Suppose that $P(k)$ is true for some $k\in\Z^+$. That is,
+        \[
+            \prod_{j=1}^{k}\cos(j\pi)=(-1)^{\frac{k(k+1)}{2}}.
+        \]
+        Now, recalling that $\cos(m\pi)=(-1)^m$ for all $m\in\Z$, we have
+        \begin{align*}
+            \prod_{j=1}^{k+1}\cos(j\pi)
+            &=\left(\prod_{j=1}^{k}\cos(j\pi)\right)\cos((k+1)\pi)\\
+            &=(-1)^{\frac{k(k+1)}{2}}(-1)^{k+1}
+                \quad \{\text{inductive hypothesis}\}\\
+            &=(-1)^{\frac{k(k+1)+2(k+1)}{2}}\\
+            &=(-1)^{\frac{(k+1)(k+2)}{2}}.
+        \end{align*}
+        Hence, $P(k+1)$ is true whenever $P(k)$ is true. Since $P(1)$ is true, it follows by mathematical induction that $P(n)$ is true for all $n\in\Z^+$.
+    \end{proof}
+\end{example}
+\begin{remark}
+    \label{rem:trig-product-direct}
+    We can also prove the identity in Example \ref{example:trig-products} directly. Since each factor is a power of $-1$, we need only add the exponents. Thus,
+    \[
+        \prod_{j=1}^{n}\cos(j\pi)
+        =\prod_{j=1}^{n}(-1)^j
+        =(-1)^{\sum_{j=1}^{n}j}
+        =(-1)^{\frac{n(n+1)}{2}}.
+    \]
+\end{remark}
+\moreexercises
+\moreexercise Prove that $9^n+3$ is divisible by $4$ for all $n\in\N$. 
+\moreexercise (i) Prove that $1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}{6}$ for $n\in\Z^+$. 
+
+(ii) Hence, determine $12^2+13^2+\dots+60^2$.
+
+\moreexercise The following proof by induction was employed to prove the statement ``all horses are the same colour'':
+\begin{proof}[Incorrect proof]
+We first establish the base case for one horse ($n=1$). If there is only one horse in the group, then all horses in that group have the same colour; if they were not, then there must be two horses of different colours, but since there is precisely one horse in this group, this requirement is necessarily absent.
+
+Suppose that $n\in\N$ horses are always the same colour, and consider a group of $n+1$ horses. If we remove the first horse from the group, then, by the inductive hypothesis, the remaining $n$ horses must all have the same colour. Similarly, if we return the first horse to the group and instead remove the last horse, then the remaining $n$ horses must also have the same colour. Since these two groups have horses in common, all $n+1$ horses must have the same colour. Hence, by mathematical induction, all horses are the same colour.
+\end{proof}
+\noindent Explain why the above proof by induction is invalid.
+\moreexercise (i) Prove by induction that $7^n-6n-1$ is divisible by $36$ for all $n\in\Z^+$.
+
+(ii) Hence, determine the remainder when $7^{2025}$ is divided by $36$.
+\moreexercise Prove that $\displaystyle\prod_{i=1}^{n}\left(1-\frac{2}{i+2}\right)=\frac{2}{(n+1)(n+2)}$ for all $n\in\Z^{+}$.   
+\moreexercise Prove by induction that, for all $n\in\Z^+$,
+\[
+    \prod_{k=1}^{n}\left(1-\frac{1}{(k+1)^2}\right)=\frac{n+2}{2(n+1)}.
+\]
+\moreexercise Prove that $\displaystyle(1+x)(1+x^2)(1+x^4)\dots(1+x^{2^{n-1}})=\frac{1-x^{2^n}}{1-x}$ for all $n\in\Z^{+}$ and $x\neq 1$. 
+\moreexercise Let $M=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. Prove by induction that, for all $n\in\Z^+$,
+\[
+    M^n=\frac{1}{2}\begin{bmatrix}
+        3^n+1 & 3^n-1\\
+        3^n-1 & 3^n+1
+    \end{bmatrix}.
+\]
+\moreexercise Let $f:\R\,\backslash\,\{0\}\to\R$, $f(x)=1/x$. Prove that the $n$th derivative of $f$, denoted $f^{(n)}(x)$, is given by $\displaystyle f^{(n)}(x)=\frac{(-1)^n n!}{x^{n+1}}$, for $n\in\Z^+$.
+
+\moreexercise Let $f:\R\to\R$, $f(x)=x^2e^x$. Prove by induction that the $n$th derivative of $f$ is given by
+\[
+    f^{(n)}(x)=\left(x^2+2nx+n(n-1)\right)e^x
+\]
+for all $n\in\Z^+$.
+\moreexercise\label{ex:de-moivre} Define $z=r\operatorname{cis}\theta=r(\cos\theta+i\sin\theta)$ where $r\geq 0$, so $z\in\C$. In this exercise, we will prove that $z^n=r^n\operatorname{cis} n\theta=r^n(\cos n\theta+i\sin n\theta)$ when $n\in\Z^+$. This relation is the positive integer case of Theorem \ref{thm:de-moivre}. \begin{itemize}
+    \item[(i)] Show that $z^2=r^2(\cos2\theta+i\sin2\theta)$. 
+    \item[(ii)] Hence, show that $z^3=r^3(\cos3\theta+i\sin3\theta)$. 
+    \item[(iii)] Let $n\in\Z^+$. Use induction to prove that $z^n=r^n\operatorname{cis} n\theta$.
+\end{itemize}
+\challengeexercises[\footnote{Challenge exercises incorporate the techniques that you have learnt in this chapter to a highly unfamiliar context. You are not required to complete them; they are merely for those interested.}] 
+\challengeexercise\label{ex:challenge-well-ordering}
+Provide a proof by induction of the following theorem. 
+\begin{theorem}
+    Every nonempty subset of $\N$ has a smallest element.
+    \label{thm:well-ordering}
+\end{theorem}
+\noindent This is the \emph{well-ordering property} of $\N$; we say that $\N$ is \emph{well-ordered}. \emph{Hint. Prove the contrapositive; that is, if a subset $S$ of $\N$ has no least element, then $S$ is empty ($S=\emptyset$).}
+
+
+\challengeexercise\label{ex:challenge-general-leibniz}%
+If $f$ and $g$ are $n$-times differentiable (that is, they may be differentiated $n$ times) such that the product $fg$ is also $n$-times differentiable, prove that the $n$th derivative of $fg$ is given by \[(fg)^{(n)}=\sum_{k=0}^{n}\binom{n}{k} f^{(n-k)}g^{(k)}.\]This identity is the General Leibniz rule for the product of two functions. \textit{Hint. The identity $ \binom{m}{k}+\binom{m}{k-1}=\binom{m+1}{k}$ may be useful in the inductive step.}
+% ============================================================
+% NEXT CHAPTER
+% ============================================================
+
