@@ -56,15 +56,19 @@ Notice that the order in which we subtract the coordinates is important: $\overr
         \abs{\mathbf{v}}=\sqrt{a^2+b^2+c^2}.
     \]
 \end{proposition}
-\begin{proof}
-    Consider the point $P=(a,b,c)$, and the point $Q=(a,b,0)$ directly above or below which $P$ lies. By Pythagoras' theorem in the $xy$-plane, the length of $OQ$ is $\sqrt{a^2+b^2}$. Since $PQ$ is perpendicular to the $xy$-plane and has length $\abs{c}$, a second application of Pythagoras' theorem gives
-    \[
-        \abs{\mathbf{v}}^2=a^2+b^2+c^2.
-    \]
-    Taking the non-negative square root gives the desired result. The formula also holds when $P$ or $Q$ coincides with the origin, or when $P=Q$, by direct substitution.
-\end{proof}
+% \begin{proof}
+%     Consider the point $P=(a,b,c)$, and the point $Q=(a,b,0)$ directly above or below which $P$ lies. By Pythagoras' theorem in the $xy$-plane, the length of $OQ$ is $\sqrt{a^2+b^2}$. Since $PQ$ is perpendicular to the $xy$-plane and has length $\abs{c}$, a second application of Pythagoras' theorem gives
+%     \[
+%         \abs{\mathbf{v}}^2=a^2+b^2+c^2.
+%     \]
+%     Taking the non-negative square root gives the desired result. The formula also holds when $P$ or $Q$ coincides with the origin, or when $P=Q$, by direct substitution.
+% \end{proof} 
 
 The vector $\mathbf{0}=\langle0,0,0\rangle$ is called the \emph{zero vector}. It is the only vector with magnitude zero.
+\begin{definition}[Unit vectors]
+Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{unit vector}.
+    \label{def:unit-vector}
+\end{definition}
 
 \begin{example}
     \label{example:displacement-and-magnitude-3d}
@@ -85,7 +89,7 @@ The vector $\mathbf{0}=\langle0,0,0\rangle$ is called the \emph{zero vector}. It
 \begin{exercise}
     \label{ex:displacement-and-magnitude-3d}
     Let $P=(-1,2,3)$, $Q=(1,-1,3)$ and $R=(2,1,-1)$.
-    \begin{alphlist}
+    \begin{alphlist} 
         \item Determine $\overrightarrow{OP}$, $\overrightarrow{PQ}$ and $\overrightarrow{QR}$.
         \item Determine the exact distance between $P$ and $R$.
         \item Explain why $\overrightarrow{PQ}$ and $\overrightarrow{QP}$ have the same magnitude, but are not equal.
