@@ -1,11 +1,8 @@
 name: Sync Overleaf
 on:
   schedule:
-    # UTC window covers Adelaide standard and daylight time. The local gate below
-    # also prevents delayed scheduled runs from syncing after 8 pm.
-    - cron: '5,20,35,50 0-9,22-23 * * *'
-    - cron: '35,50 21 * * *'
-    - cron: '5,20 10 * * *'
+    # Run twice daily, twelve hours apart.
+    - cron: '5 */12 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,13 +21,6 @@ jobs:
           OL: ${{ secrets.OVERLEAF_GIT_TOKEN }}
           GH: ${{ secrets.TEXTBOOK_SYNC_TOKEN }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            hour=$(TZ=Australia/Adelaide date +%H)
-            if (( 10#$hour < 8 || 10#$hour >= 20 )); then
-              echo "Outside 08:00–20:00 Adelaide; skipping sync."
-              exit 0
-            fi
-          fi
           if [[ -n "$OL" && -n "$GH" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
