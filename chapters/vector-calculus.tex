@@ -54,23 +54,23 @@ For instance, a line in $\R^2$ which passes through $(1,2)$ with direction $\lef
         ]
             % The curve: y = x^2
             \addplot[
-                color=blue!70!black,
-                very thick,
+                color=black!70!black,
+                thick,
                 domain=-3.4:3.4,
                 samples=250,
             ] {x^2};
 
             % Direction arrows for increasing t
             \addplot[
-                color=blue!70!black,
-                line width=1.2pt,
+                color=black!70!black,
+                thick,
                 -{Stealth[length=2mm]},
                 domain=-2.8:-2.15,
                 samples=30,
             ] {x^2};
             \addplot[
-                color=blue!70!black,
-                line width=1.2pt,
+                color=black!70!black,
+                thick, 
                 -{Stealth[length=2mm]},
                 domain=1.95:2.6,
                 samples=30,
@@ -81,7 +81,7 @@ For instance, a line in $\R^2$ which passes through $(1,2)$ with direction $\lef
                 only marks,
                 mark=*,
                 mark size=1.5pt,
-                color=blue!70!black,
+                color=black!70!black,
             ] coordinates {(0,0)};
         \end{axis}
     \end{tikzpicture}
@@ -90,6 +90,8 @@ For instance, a line in $\R^2$ which passes through $(1,2)$ with direction $\lef
 \end{figure}
 Notice that Figure \ref{fig:parametric-parabola} is in fact a sketch of the function $f:\R\to\R$, $x\mapsto x^2$. However, how might we show that this is true? Thankfully, for some parametric equations, we may determine a Cartesian equation describing the curve. Indeed, notice that in Example \ref{ex:parametric}, we have $x=t$ and $y=t^2$. Substituting $x=t$ into our equation for $y$, we have: \[y=t^2=x^2.\] Hence, this parametric curve indeed describes $y=x^2$. In general, we may determine an explicit equation $y=f(x)$ for a parametric curve by re-arranging $x(t)$ to determine $t$ as a function of $x$, and substituting the given equation into $y(t)$. 
 \end{samepage}
+\section{Varying quantities}
+\section{Trigonometric curves} 
 \section{Arc lengths}
 \begin{proposition}
     Let $x(t)$ and $y(t)$ be continuously differentiable\footnote{A function $f$ is continuously differentiable on an interval $I$ if the derivative $f'$ exists and is continuous on $I$.} parametric equations describing the path of a curve, where $a\leq t\leq b$ for some $a<b$. If this curve has velocity vector $\mathbf{v}=\left\langle x'(t),y'(t)\right\rangle$, then the length of the curve is: \[\int_a^b\lvert\mathbf{v}\rvert\,dt=\int_a^b\sqrt{\left[x'(t)\right]^2+\left[y'(t)\right]^2}\,dt.\]

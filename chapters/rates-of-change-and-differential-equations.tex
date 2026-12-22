@@ -34,7 +34,7 @@ would answer this question for another sort of curve, rather than a circle speci
 $$x^2+y^2=r^2,$$
 which does not express $y$ explicitly in terms of $x$ because
 $$y=\sqrt{r^2-x^2} \quad \text{or} \quad y=-\sqrt{r^2-x^2}$$
-where the positive and negative square roots are the top and bottom halves of the circle, respectively. Here, to differentiate $y$ with respect to $x$ is a somewhat lengthy process resulting in $\frac{dy}{dx} = -\frac{x}{y}$. Following this method is time-consuming and requires more work than necessary. Instead we use a more efficient approach to the problem, that is implicit differentiation.
+where the positive and negative square roots are the top and bottom halves of the circle, respectively. Here, to differentiate $y$ with respect to $x$ is a somewhat lengthy process resulting in $\frac{dy}{dx} = -x/y$. Following this method is time-consuming and requires more work than necessary. Instead we use a more efficient approach to the problem, that is implicit differentiation.
 
 \vspace{1em}
 
@@ -56,7 +56,6 @@ $$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}.$$
 
 \begin{example} We seek to evaluate $\frac{d}{dx}(x^2y)$. To do so, we must consider $x^2y$ as a product of two functions, say $f(x)=x^2$ and $g(y)=y$. The derivative can therefore be expressed as $\frac{d}{dx}\left(f(x)g(y)\right)=f'(x)g(y)+f(x)g'(y)\frac{dy}{dx}$ using the product rule. Hence $\frac{d}{dx}(x^2y)=2xy+x^2\frac{dy}{dx}.$
 \end{example}
-
 \begin{exercise}
     Differentiate each of the following with respect to $x$.
     \par\medskip
@@ -89,44 +88,173 @@ $$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}.$$
         \end{minipage} &
         \begin{minipage}[c]{.333\linewidth}
             \begin{itemize}[leftmargin=2.5em,nosep]
-                \item[(vi)] $\sin(3y)$
+                \item[(vi)] $\ln(x^2 + y^2)$
             \end{itemize}
         \end{minipage} \\[14pt]
         \begin{minipage}[c]{.333\linewidth}
             \begin{itemize}[leftmargin=2.5em,nosep]
-                \item[(vii)] $e^{xy}$
+                \item[(vii)] $\sin(3y)$
             \end{itemize}
         \end{minipage} &
         \begin{minipage}[c]{.333\linewidth}
             \begin{itemize}[leftmargin=2.5em,nosep]
-                \item[(viii)] $\displaystyle\frac{y}{x^2+y}$
+                \item[(viii)] $e^{xy}$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(ix)] $\displaystyle\frac{y}{x^2+y}$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(x)] $x^2 \cos(xy)$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.333\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(xi)] $\displaystyle\frac{e^{2y}}{\sqrt{x + y^2}}$
             \end{itemize}
         \end{minipage} &
     \end{tabular}
 \end{exercise}
-
-
-The gradient of a tangent at a particular point can be determined if both the $x$ and $y$ coordinates of the point are known.
+The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be determined if both the $x$ and $y$ coordinates of the point are known.
 \begin{example}
-    If $y$ is a function of $x$, evaluate $\frac{dy}{dx}$ for $\cos y + xe^y = 10y$ at $y=0$.
-
-    \vspace{1em}
-    
-    \noindent
-    When $y=0$, $\cos(0) + xe^0 = 10(0)     \Rightarrow x=-1$
-    
-    \vspace{1em}
-    
-    Differentiating with respect to $x$ gives
-    \begin{align*}
-        e^y + xe^y \frac{dy}{dx} - \sin y &= 10\frac{dy}{dx} \\[6pt]
-        \left(xe^y-10\right)\frac{dy}{dx} &= \sin y - e^y \\[6pt]
-        \therefore \frac{dy}{dx} &= \frac{\sin y - e^y}{xe^y - 10} \\[6pt]
-    \end{align*}
-    Thus,
-    $$\left. \frac{dy}{dx} \right|_{(x,y)=(0,-1)} = \frac{0-1}{-1-11} = \frac{1}{11}$$
+    Determine the gradient of the tangent to $x^3-y^3=7$ at $y=1.$ We begin by finding the $x$ coordinate of the point of contact by substituting $y=0$ into the equation of the curve, $x^3-1=7$ which gives $x=2$. Now, differentiating with respect to $x$ yields $3x^2-3y\frac{dy}{dx}=0$ and so $\frac{dy}{dx}=x^2/y$. Therefore, the gradient of the tangent at $(2,1)$ is $\frac{dy}{dx}|_{(x,y)=(2,1)}=2^2/1=4$.
 \end{example}
+\begin{exercise}
+    Find $\frac{dy}{dx}$ for each following curves at the specified point.
+    \par\medskip
+    \noindent
+    \begin{tabular}{@{}c@{}c@{}}
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(i)] $x^2 + y^2 = 25$ at $(3, 4)$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(ii)] $x^3 + y^3 = 9$ at $y = 1$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iii)] $x^2 y + y^2 = 6$ at $(1, 2)$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(iv)] $xy^2 - 2x^2 = 2$ at $y = 2$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(v)] $\sin y + x^2 = 1$ at $(1, 0)$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vi)] $\cos y + xe^y = 10y$ at $y = 0$
+            \end{itemize}
+        \end{minipage} \\[14pt]
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(vii)] $e^{xy} + y^2 = 2$ at $y = 1$
+            \end{itemize}
+        \end{minipage} &
+        \begin{minipage}[c]{.5\linewidth}
+            \begin{itemize}[leftmargin=2.5em,nosep]
+                \item[(viii)] $\ln(x + y) + xy = 0$ at $y = 0$
+            \end{itemize}
+        \end{minipage}
+    \end{tabular}
+\end{exercise}
 
+For a smooth curve, the tangent is:
+\begin{itemize}
+  \item horizontal $\iff \frac{dy}{dx} = 0$ (provided $\frac{dy}{dx}$ is defined),
+  \item vertical $\iff \frac{dy}{dx}$ does not exist (typically $\left|\frac{dy}{dx}\right| \to \infty$). In this course, we set the denominator of the expression equalled to zero.
+\end{itemize}
+
+\begin{exercise}
+    A \textit{folium curve} is defined by $x^3 + y^3 = 3axy$ ($a\in\mathbb{R}, a\ne0$), whose positive loop for $a=2$ is sketched on the right.
+    \medskip
+
+    \noindent
+    \begin{minipage}[t]{0.51\textwidth}
+        \vspace{0pt}
+        \begin{enumerate}[label=(\alph*), leftmargin=2.0em]
+            \item Show by implicit differentiation that
+                  \[
+                      \frac{dy}{dx} = \frac{2y - x^2}{y^2 - 2x}, \quad y^2 \neq 2x.
+                  \]
+            \item Find the exact coordinates $(x,y)$ on the loop (other than the origin) where the tangent is:
+                  \begin{enumerate}[label=(\roman*)]
+                      \item horizontal;
+                      \item vertical.
+                  \end{enumerate}
+        \end{enumerate}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.46\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.56, >=stealth, font=\small]
+            % Axes
+            \draw[<->] (-2.4,0) -- (3.6,0) node[below left, yshift=-2pt] {$x$};
+            \draw[<->] (0,-2.4) -- (0,3.6) node[left] {$y$};
+
+            \begin{scope}
+                \clip (-2.4,-2.4) rectangle (3.6,3.6);
+
+                % Complete closed loop in Q1 using t = tan(theta), theta in [0, 90]
+                \draw[semithick, smooth, domain=0:90, samples=200, variable=\a]
+                    plot ({6*sin(\a)*cos(\a)*cos(\a)/(cos(\a)^3 + sin(\a)^3)},
+                          {6*sin(\a)*sin(\a)*cos(\a)/(cos(\a)^3 + sin(\a)^3)});
+
+                % Lower-left tail (t in (-0.82, 0])
+                \draw[semithick, smooth, domain=-0.82:0, samples=100, variable=\t]
+                    plot ({6*\t/(1+\t*\t*\t)}, {6*\t*\t/(1+\t*\t*\t)});
+
+                % Upper-left tail (t in (-inf, -1.22], via s = 1/t in [-0.82, 0))
+                \draw[semithick, smooth, domain=-0.82:0, samples=100, variable=\s]
+                    plot ({6*\s*\s/(1+\s*\s*\s)}, {6*\s/(1+\s*\s*\s)});
+            \end{scope}
+        \end{tikzpicture}
+    \end{minipage}
+\end{exercise}
+
+\begin{exercise}
+    A curve is defined implicitly by $y^2 = x^2(4 - x^2)$, forming a symmetric figure-eight loop as shown on the right.
+    \medskip
+
+    \noindent
+    \begin{minipage}[t]{0.55\textwidth}
+        \vspace{0pt}
+        \begin{enumerate}[label=(\alph*), leftmargin=2.0em]
+            \item Obtain an expression for $\frac{dy}{dx}$ in terms of $x$ and $y$. State where it is undefined.
+            \item Determine all points $(x,y)$ on the loop (excluding the origin) where the tangent line is:
+                  \begin{enumerate}[label=(\roman*)]
+                      \item parallel to the $x$-axis;
+                      \item parallel to the $y$-axis.
+                  \end{enumerate}
+        \end{enumerate}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.72, >=stealth, font=\small]
+            % Axes
+            \draw[<->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+            \draw[<->] (0,-1.8) -- (0,1.8) node[above] {$y$};
+
+            % Exact closed figure-eight curve: x = 2 cos t, y = 2 cos t sin t
+            \draw[semithick, smooth, domain=0:360, samples=240, variable=\t]
+                plot ({2*cos(\t)}, {2*cos(\t)*sin(\t)});
+        \end{tikzpicture}
+    \end{minipage}
+\end{exercise}
 
 \section{Related Rates}
 \textbf{Motivation. }Suppose we have a scenario where we know two variables are mathematically related in such a certain way, and both vary over time (or, generally speaking, with respect to a common parameter). Differentiating this relationship implicitly permits us to establish the relationship between the rates of change of these variables, known as \textit{related rates}.
@@ -1208,4 +1336,3 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
         \end{center}
     \end{enumerate}
 \end{exercise}
-
