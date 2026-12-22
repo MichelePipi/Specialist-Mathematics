@@ -1,6 +1,8 @@
 *
 !/.gitignore
 !/main.tex
+!/chapters/
+!/chapters/*.tex
 !/README.md
 !/LICENSE
 !/.github/
