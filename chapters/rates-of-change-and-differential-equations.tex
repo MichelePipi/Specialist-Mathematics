@@ -6,6 +6,7 @@ Many physical systems are most naturally described not by the state of a quantit
 \begin{figure}[H]
     \centering
     \begin{tikzpicture}[scale=0.7, >=stealth, font=\small]
+        \draw[step=.5,gray!35,very thin] (-2.5,-2.5) grid (3,3);
         % Parameters
         \def\r{2}
         \def\ang{45}
@@ -170,11 +171,120 @@ The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be dete
     \end{tabular}
 \end{exercise}
 
-For a smooth curve, the tangent is:
+\begin{exercise}
+    Consider the relation defined by $x^2=4-4\cos(2y)$ for $y\in\left[0,\pi/2\right]$ and the graph of $y=\frac{1}{2} \left|x\right|+\frac{\pi}{4}-1$, as shown below.
+    \begin{center}
+  \begin{tikzpicture}[scale=0.9, >=stealth, font=\small]
+    \draw[step=.5,gray!35,very thin] (-3.5,-.5) grid (3.5,2);
+    % Axes
+    \draw[<->] (-3.8,0) -- (3.9,0) node[right] {$x$};
+    \draw[<->] (0,-0.65) -- (0,2.25) node[above] {$y$};
+
+    \draw (-0.08,{pi/2}) -- (0.08,{pi/2}) node[left=4pt] {$\frac{\pi}{2}$};
+
+    % Curve: x^2 = 8 sin^2(y) for 0 <= y <= pi/2
+    \draw[semithick, smooth, domain=0:{pi/2}, samples=100, variable=\y]
+      plot ({2*sqrt(2)*sin(\y r)}, {\y});
+    \draw[semithick, smooth, domain=0:{pi/2}, samples=100, variable=\y]
+      plot ({-2*sqrt(2)*sin(\y r)}, {\y});
+    \fill ({2*sqrt(2)},{pi/2}) circle (1.5pt);
+    \fill ({-2*sqrt(2)},{pi/2}) circle (1.5pt);
+
+    % Tangent absolute value function: y = 0.5|x| + pi/4 - 1
+    \draw[dashed, <->, thick, domain=-3.45:3.45, samples=120, variable=\x]
+      plot ({\x}, {0.5*abs(\x) + pi/4 - 1});
+
+    % Points of tangency
+    \fill (2,{pi/4}) circle (2pt) node[below right, xshift=4pt, yshift=-2pt] {$\left(2,\frac{\pi}{4}\right)$};
+    \fill (-2,{pi/4}) circle (2pt) node[below left, xshift=-4pt, yshift=-2pt] {$\left(-2,\frac{\pi}{4}\right)$};
+  \end{tikzpicture}
+\end{center}
+Show that the graph of $y=\frac{1}{2} \left|x\right|+\frac{\pi}{4}-1$ is tangent to the curve $x^2=4-4\cos(2y)$ at both $\left(-2,\frac{\pi}{4}\right)$ and $\left(2,\frac{\pi}{4}\right)$.
+\end{exercise}
+
+For a continuously differentiable curve, the tangent is:
 \begin{itemize}
   \item horizontal $\iff \frac{dy}{dx} = 0$ (provided $\frac{dy}{dx}$ is defined),
   \item vertical $\iff \frac{dy}{dx}$ does not exist (typically $\left|\frac{dy}{dx}\right| \to \infty$). In this course, we set the denominator of the expression equalled to zero.
 \end{itemize}
+
+\begin{example}
+    Consider the curve with equation $x^2+2y^2-4y=16$, as shown below.
+    \begin{center}
+     \begin{tikzpicture}[scale=0.6, >=stealth, font=\small]
+        \draw[step=1,gray!35,very thin] (-5,-3) grid (5,5);
+        % Axes
+        \draw[<->] (-5.2,0) -- (5.4,0) node[right] {$x$};
+        \draw[<->] (0,-3.0) -- (0,5.0) node[above] {$y$};
+        \node[below left] at (0,0) {$O$};
+    
+        % Ellipse: x^2 + 2y^2 - 4y = 16
+        \draw[semithick, smooth, domain=0:360, samples=240, variable=\t]
+            plot ({3*sqrt(2)*cos(\t)}, {1 + 3*sin(\t)});
+    \end{tikzpicture}   
+    \end{center}
+    It may be shown that $\frac{dy}{dx}=x/2-2y, y\ne1$. Find the exact coordinates $(x,y)$ on the curve where the tangent is:
+    
+    \medskip
+    \noindent
+    \begin{minipage}[t]{0.48\linewidth}
+      (a) horizontal;
+      $$\frac{dy}{dx}=\frac{x}{2-2y}=0\implies x=0$$
+      Substitute $x=0$ into the equation of the curve,
+      \begin{align*}
+          2y^2-4y &= 16 \\
+          y^2-2y-8 &= 0 \\
+          \left(y+2\right)\left(y-4\right) &= 0 \\
+          y &= -2 \text{ or } 4.
+      \end{align*}
+      Hence the tangent is horizontal at $(0,-2)$ and $(0,4)$.
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.48\linewidth}
+      (b) vertical.\\[8pt]
+      $\frac{dy}{dx}$ does not exist when $2-2y=0$ and so $y=1$.\\[8pt]
+      Substitute $y=1$ into the equation of the curve,
+      \begin{align*}
+          x^2+2-4 &= 16 \\
+          x^2 &= 18 \\
+          x &= \pm3\sqrt{2}. \\
+      \end{align*}
+      Hence the tangent is vertical at $(-3\sqrt{2},1)$ and $(3\sqrt{2},1)$.
+    \end{minipage}
+\end{example}
+
+\begin{exercise}
+    A curve is defined implicitly by $y^2 = x^2(4 - x^2)$, forming a symmetric figure-eight loop as shown on the right.
+    \medskip
+
+    \noindent
+    \begin{minipage}[t]{0.55\textwidth}
+        \vspace{0pt}
+        \begin{enumerate}[label=(\alph*), leftmargin=2.0em]
+            \item Obtain an expression for $\frac{dy}{dx}$ in terms of $x$ and $y$. State where it is undefined.
+            \item Determine all points $(x,y)$ on the loop (excluding the origin) where the tangent line is:
+                  \begin{enumerate}[label=(\roman*)]
+                      \item parallel to the $x$-axis;
+                      \item parallel to the $y$-axis.
+                  \end{enumerate}
+        \end{enumerate}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[t]{0.42\textwidth}
+        \vspace{0pt}
+        \centering
+        \begin{tikzpicture}[scale=0.72, >=stealth, font=\small]
+            \draw[step=.5,gray!35,very thin] (-2.5,-1.5) grid (2.5,1.5);
+            % Axes
+            \draw[<->] (-2.6,0) -- (2.8,0) node[right] {$x$};
+            \draw[<->] (0,-1.8) -- (0,1.8) node[above] {$y$};
+
+            % Exact closed figure-eight curve: x = 2 cos t, y = 2 cos t sin t
+            \draw[semithick, smooth, domain=0:360, samples=240, variable=\t]
+                plot ({2*cos(\t)}, {2*cos(\t)*sin(\t)});
+        \end{tikzpicture}
+    \end{minipage}
+\end{exercise}
 
 \begin{exercise}
     A \textit{folium curve} is defined by $x^3 + y^3 = 3axy$ ($a\in\mathbb{R}, a\ne0$), whose positive loop for $a=2$ is sketched on the right.
@@ -200,6 +310,7 @@ For a smooth curve, the tangent is:
         \vspace{0pt}
         \centering
         \begin{tikzpicture}[scale=0.56, >=stealth, font=\small]
+            \draw[step=.5,gray!35,very thin] (-2,-2) grid (3.5,3.5);
             % Axes
             \draw[<->] (-2.4,0) -- (3.6,0) node[below left, yshift=-2pt] {$x$};
             \draw[<->] (0,-2.4) -- (0,3.6) node[left] {$y$};
@@ -220,38 +331,6 @@ For a smooth curve, the tangent is:
                 \draw[semithick, smooth, domain=-0.82:0, samples=100, variable=\s]
                     plot ({6*\s*\s/(1+\s*\s*\s)}, {6*\s/(1+\s*\s*\s)});
             \end{scope}
-        \end{tikzpicture}
-    \end{minipage}
-\end{exercise}
-
-\begin{exercise}
-    A curve is defined implicitly by $y^2 = x^2(4 - x^2)$, forming a symmetric figure-eight loop as shown on the right.
-    \medskip
-
-    \noindent
-    \begin{minipage}[t]{0.55\textwidth}
-        \vspace{0pt}
-        \begin{enumerate}[label=(\alph*), leftmargin=2.0em]
-            \item Obtain an expression for $\frac{dy}{dx}$ in terms of $x$ and $y$. State where it is undefined.
-            \item Determine all points $(x,y)$ on the loop (excluding the origin) where the tangent line is:
-                  \begin{enumerate}[label=(\roman*)]
-                      \item parallel to the $x$-axis;
-                      \item parallel to the $y$-axis.
-                  \end{enumerate}
-        \end{enumerate}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{0.42\textwidth}
-        \vspace{0pt}
-        \centering
-        \begin{tikzpicture}[scale=0.72, >=stealth, font=\small]
-            % Axes
-            \draw[<->] (-2.6,0) -- (2.8,0) node[right] {$x$};
-            \draw[<->] (0,-1.8) -- (0,1.8) node[above] {$y$};
-
-            % Exact closed figure-eight curve: x = 2 cos t, y = 2 cos t sin t
-            \draw[semithick, smooth, domain=0:360, samples=240, variable=\t]
-                plot ({2*cos(\t)}, {2*cos(\t)*sin(\t)});
         \end{tikzpicture}
     \end{minipage}
 \end{exercise}
@@ -826,44 +905,46 @@ First-order differential equations may be used to model scenarios involving how 
 \begin{tikzpicture}
   \begin{axis}[
     name=plot,
-    width=9.8cm,
-    height=6.8cm,
+    width=7.5cm,
+    height=5.2cm,
     axis x line=center,
     axis y line*=left,
     x axis line style={
-      draw={rgb,255:red,26;green,26;blue,26},
+      draw=black!75,
       line width=0.6pt,
-      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+      -{Stealth[length=2mm]}
     },
     y axis line style={
-      draw={rgb,255:red,26;green,26;blue,26},
+      draw=black!75,
       line width=0.6pt,
-      {Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}-{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+      {Stealth[length=2mm]}-{Stealth[length=2mm]}
     },
     xmin=0, xmax=34,
     ymin=-24, ymax=104,
     xtick={10,20,30},
     ytick={0,20,90},
     tick style={draw=none},
-    tick label style={text={rgb,255:red,26;green,26;blue,26}, font=\small},
+    tick label style={text=black!75, font=\small},
     xticklabel style={yshift=-3pt},
     yticklabel style={xshift=-4pt},
+    grid=major,
+    major grid style={draw=gray!25, line width=0.3pt},
     clip=false,
   ]
 
     % Horizontal axis label directly to the right of the +x arrow
     \node[
-      text={rgb,255:red,26;green,26;blue,26},
+      text=black!75,
       font=\small,
       anchor=west,
       xshift=5pt
     ] at (axis cs:34,0) {time (mins)};
 
     % Room temperature reference line (20 °C), dashed
-    \draw[draw={rgb,255:red,156;green,163;blue,175}, line width=0.7pt, dashed]
+    \draw[draw=black!75, line width=0.7pt, dashed]
       (axis cs:0,20) -- (axis cs:30,20);
     \node[
-      text={rgb,255:red,156;green,163;blue,175},
+      text=black!75,
       font=\small,
       anchor=west,
       xshift=4pt,
@@ -875,13 +956,13 @@ First-order differential equations may be used to model scenarios involving how 
     % Shaded region below room temp (20 °C) and under the cooling line (t = 20 to 30)
     \addplot[
       draw=none,
-      fill={rgb,255:red,194;green,106;blue,90},
+      fill=gray!35,
       fill opacity=0.35
     ] coordinates {(20,20) (30,20) (30,-15)} -- cycle;
 
     % Main cooling line: T(t) = 90 - 3.5*t
     \addplot[
-      color={rgb,255:red,230;green,184;blue,0},
+      color=black!75,
       line width=1.4pt,
       domain=0:30,
       samples=2
@@ -889,8 +970,8 @@ First-order differential equations may be used to model scenarios involving how 
 
     % Slope label near top
     \node[
-      text={rgb,255:red,230;green,184;blue,0},
-      font=\bfseries\small,
+      text=black!75,
+      font=\small,
       anchor=west,
       xshift=5pt,
       yshift=2pt
@@ -901,19 +982,19 @@ First-order differential equations may be used to model scenarios involving how 
       only marks,
       mark=*,
       mark size=2.2pt,
-      color={rgb,255:red,220;green,38;blue,38}
+      color=black!75
     ] coordinates {(0,90)};
     \addplot[
       only marks,
       mark=*,
       mark size=2.2pt,
-      color={rgb,255:red,37;green,99;blue,235}
+      color=black!75
     ] coordinates {(30,-15)};
 
     % End temperature label (blue), offset cleanly from marker and shading
     \node[
-      text={rgb,255:red,37;green,99;blue,235},
-      font=\bfseries\small,
+      text=black!75,
+      font=\small,
       anchor=north east,
       xshift=-6pt,
       yshift=-5pt,
@@ -928,7 +1009,7 @@ First-order differential equations may be used to model scenarios involving how 
   \node[
     rotate=90,
     anchor=south,
-    text={rgb,255:red,26;green,26;blue,26},
+    text=black!75,
     font=\small
   ] at ([xshift=-26pt]plot.west) {Tea temperature ($^\circ\text{C}$)};
 \end{tikzpicture}
@@ -962,43 +1043,45 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
 \begin{tikzpicture}
   \begin{axis}[
     name=plot,
-    width=9.8cm,
-    height=6.8cm,
+    width=7.5cm,
+    height=5.2cm,
     axis lines*=left,
     x axis line style={
-      draw={rgb,255:red,26;green,26;blue,26},
+      draw=black!75,
       line width=0.6pt,
-      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+      -{Stealth[length=2mm]}
     },
     y axis line style={
-      draw={rgb,255:red,26;green,26;blue,26},
+      draw=black!75,
       line width=0.6pt,
-      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+      -{Stealth[length=2mm]}
     },
     xmin=0, xmax=88,
     ymin=0, ymax=104,
     xtick={0,20,40,60,80},
     ytick={0,20,90},
     tick style={draw=none},
-    tick label style={text={rgb,255:red,26;green,26;blue,26}, font=\small},
+    tick label style={text=black!75, font=\small},
     xticklabel style={yshift=-3pt},
     yticklabel style={xshift=-4pt},
+    grid=major,
+    major grid style={draw=gray!25, line width=0.3pt},
     clip=false,
   ]
 
     % Horizontal axis label directly to the right of the +x arrow
     \node[
-      text={rgb,255:red,26;green,26;blue,26},
+      text=black!75,
       font=\small,
       anchor=west,
       xshift=5pt
     ] at (axis cs:88,0) {time (mins)};
 
     % Room temperature asymptote / reference line (20 °C), continuous
-    \draw[draw={rgb,255:red,140;green,150;blue,165}, line width=0.75pt, dashed]
+    \draw[draw=black!75, line width=0.75pt, dashed]
       (axis cs:0,20) -- (axis cs:80,20);
     \node[
-      text={rgb,255:red,120;green,130;blue,145},
+      text=black!75,
       font=\small,
       anchor=west,
       xshift=4pt,
@@ -1008,14 +1091,14 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
 
     % Previous linear model (clipped to y >= 0), muted rust/terracotta
     \addplot[
-      color={rgb,255:red,180;green,95;blue,85},
+      color=black!75,
       line width=1.15pt,
       dashed,
       domain=0:25.714,
       samples=2
     ] {90 - 3.5*x};
     \node[
-      text={rgb,255:red,165;green,80;blue,70},
+      text=black!75,
       font=\small,
       anchor=west,
       xshift=4pt,
@@ -1025,17 +1108,17 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
 
     % Exponential cooling curve: T(t) = 20 + 70*exp(-0.05*t)
     \addplot[
-      color={rgb,255:red,230;green,184;blue,0},
+      color=black!75,
       line width=1.4pt,
       domain=0:80,
       samples=160,
-      -{Straight Barb[length=4.5pt,width=4.5pt,line width=0.6pt]}
+      -{Stealth[length=2mm]}
     ] {20 + 70*exp(-0.05*x)};
 
     % Model equation label near top
     \node[
-      text={rgb,255:red,220;green,170;blue,0},
-      font=\bfseries\small,
+      text=black!75,
+      font=\small,
       anchor=west,
       xshift=6pt,
       yshift=2pt
@@ -1046,7 +1129,7 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
       only marks,
       mark=*,
       mark size=2.2pt,
-      color={rgb,255:red,230;green,184;blue,0}
+      color=black!75
     ] coordinates {(0,90)};
 
     % Highlighted point (11.192, 60) labeled as (11.2, 60)
@@ -1054,10 +1137,10 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
       only marks,
       mark=*,
       mark size=2.2pt,
-      color={rgb,255:red,220;green,38;blue,38}
+      color=black!75
     ] coordinates {(11.192,60)};
     \node[
-      text={rgb,255:red,26;green,26;blue,26},
+      text=black!75,
       font=\small,
       anchor=south west,
       xshift=5pt,
@@ -1072,7 +1155,7 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
   \node[
     rotate=90,
     anchor=south,
-    text={rgb,255:red,26;green,26;blue,26},
+    text=black!75,
     font=\small
   ] at ([xshift=-26pt]plot.west) {Tea temperature ($^\circ\text{C}$)};
 \end{tikzpicture}
@@ -1114,6 +1197,7 @@ The graph below represents a solution to the above differential equation, which 
         logistic(\t) = P / (1 + exp(-r*(\t - t0)));
       }
     ]
+    \draw[step=.5,gray!35,very thin] (-1,-.5) grid (7,4);
     % Horizontal asymptote at y = P
     \draw[dashed, black] (0, {P}) -- (6.8, {P});
 

@@ -299,6 +299,17 @@ Provide a proof by induction of the following theorem.
 
 \challengeexercise\label{ex:challenge-general-leibniz}%
 If $f$ and $g$ are $n$-times differentiable (that is, they may be differentiated $n$ times) such that the product $fg$ is also $n$-times differentiable, prove that the $n$th derivative of $fg$ is given by \[(fg)^{(n)}=\sum_{k=0}^{n}\binom{n}{k} f^{(n-k)}g^{(k)}.\]This identity is the General Leibniz rule for the product of two functions. \textit{Hint. The identity $ \binom{m}{k}+\binom{m}{k-1}=\binom{m+1}{k}$ may be useful in the inductive step.}
+
+\challengeexercise\label{ex:challenge-polynomial-roots}%
+Consider the following theorem from calculus.
+\begin{theorem}[Rolle's theorem]
+    \label{thm:rolle}
+    Let $a,b\in\R$ with $a<b$, and suppose that $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$. If $f(a)=f(b)$, then there exists some $c\in(a,b)$ such that $f'(c)=0$.
+\end{theorem}
+\noindent Geometrically, if the graph of $f$ begins and ends at the same height, and is continuous and differentiable as above, then there must be at least one point strictly between the two endpoints at which the tangent to the graph is horizontal.
+
+Using Rolle's theorem and induction, prove that a real polynomial of degree $n$ has at most $n$ distinct real roots, for all $n\in\Z^+$.
+
 % ============================================================
 % NEXT CHAPTER
 % ============================================================
