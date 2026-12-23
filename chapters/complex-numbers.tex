@@ -428,7 +428,19 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
             \draw[thick,fill=white] (0,0) circle (2pt) node[below left] {$O$};
         \end{tikzpicture}
     \end{center}
-    The shaded region represents the set and extends indefinitely outwards. Note that we may also determine an explicit equation describing this region. First, the region lies entirely inside the first quadrant, as both boundary arguments are between $0$ and $\pi/2$. 
+    The shaded region represents the set and extends indefinitely outwards. We may also express the region as the solution set of a system of linear inequalities in $x$ and $y$, where $z=x+iy$ and $x,y\in\R$. Since the region lies entirely in the first quadrant, we take $x>0$. In this case,
+    \[
+        \frac{\pi}{6}\leq\arctan\left(\frac{y}{x}\right)<\frac{\pi}{3}.
+    \]
+    As the tangent function is strictly increasing on $(-\pi/2,\pi/2)$, taking the tangent of each part of the inequality gives
+    \[
+        \frac{1}{\sqrt{3}}\leq\frac{y}{x}<\sqrt{3}.
+    \]
+    Multiplying through by $x>0$ preserves the inequalities. Hence the required set is
+    \[
+        \left\{x+iy:x,y\in\R,\ x>0,\ \frac{x}{\sqrt{3}}\leq y<\sqrt{3}x\right\}.
+    \]
+    The lower boundary is included and the upper boundary is excluded, as in the diagram. The restriction $x>0$ ensures that we select the region in the first quadrant.
 \end{example}
 
 %  VECTORS in 3 dimensions
