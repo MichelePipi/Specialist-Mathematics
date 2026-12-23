@@ -73,6 +73,10 @@ Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{uni
     \label{def:unit-vector}
 \end{definition}
 
+\begin{exercise}
+    Determine the value(s) of $k\in\R$ such that $\langle \sqrt{2}/2,0,k/2\rangle$ is a unit vector. 
+\end{exercise}
+
 \begin{example}
     \label{example:displacement-and-magnitude-3d}
     Let $A=(1,-2,3)$ and $B=(3,1,2)$. Then the vector $\overrightarrow{AB}$ is given by
@@ -98,5 +102,315 @@ Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{uni
         \item Explain why $\overrightarrow{PQ}$ and $\overrightarrow{QP}$ have the same magnitude (without computing it), but are not equal.
     \end{alphlist}
 \end{exercise}
+\begin{exercise}
+    Let $\mathbf{a}=\langle a,b,c\rangle$, $a,b,c\in\R$. Show that $\bold{v}=\frac{1}{\abs{\bold{a}}}\bold{a}$ is a unit vector. We say that $\bold{v}$ is the\footnote{This vector is unique.} unit vector \emph{in the direction} of $\bold{a}$.
+\end{exercise}
+% Weekly batch 01 -- Complex numbers in polar form (23 December 2026).
+% Manuscript: Specialist Mathematics Rev 1.
+% Suggested insertion: after the exercise on the conjugate in polar form
+% (following Proposition \ref{prop:cis-identities}) and before
+% Theorem \ref{thm:de-moivre}, in chapters/complex-numbers.tex.
+% This is an input-ready fragment using the book's main.tex preamble.
+% Copy the three examples and five exercises into the chapter; the
+% separately marked solutions may be moved to an answer section.
+% All angles are in radians; the book uses -pi < arg z <= pi.
+
+% -------------------------- WORKED EXAMPLES --------------------------
+
+\begin{example}[Reconstructing a complex number]
+    \label{example:polar-b01-reconstruct}
+    Let $z=a+bi$ have modulus $5$. Suppose that $a,b\neq 0$,
+    $\tan(\arg z)=-2$ and $b>0$. Determine $z$ in Cartesian form
+    and in polar form using its principal argument.
+
+    Since $\tan(\arg z)=b/a=-2$, we have $b=-2a$.
+    As $b>0$, it follows that $a<0$. Thus $z$ lies in the
+    second quadrant. Using the modulus, we have
+    \begin{align*}
+        5^2&=a^2+b^2=a^2+(-2a)^2=5a^2,\\
+        a^2&=5.
+    \end{align*}
+    We must take $a=-\sqrt{5}$ (rather than $\sqrt{5}$),
+    and hence $b=2\sqrt{5}$. Therefore
+    \[
+        z=-\sqrt{5}+2\sqrt{5}i.
+    \]
+    The reference angle is $\alpha=\tan^{-1}(2)$. As the ray
+    lies in the second quadrant, its principal argument is
+    $\pi-\alpha$. In particular, the principal argument is not
+    the calculator value $\tan^{-1}(-2)=-\alpha$, which points
+    into the fourth quadrant.
+
+    Thus, in polar form,
+    \[
+        z=5\cis\bigl(\pi-\tan^{-1}(2)\bigr).
+    \]
+    We have used the condition $b>0$ to select a direction:
+    without it, the opposite point would satisfy the same modulus
+    and tangent conditions. We can check our result using
+    $a^2+b^2=5+20=25$ and $b/a=-2$.
+\end{example}
+
+\begin{example}[A negative coefficient]
+    \label{example:polar-b01-negative-coefficient}
+    Express $z=-4\cis(17\pi/6)$ in polar form with its modulus
+    as the coefficient and its principal argument as the angle.
+
+    Although the given expression represents a complex number,
+    $-4$ cannot be its modulus. Multiplying by $-1$ changes the
+    direction by half a revolution, without changing the distance
+    from the origin. Since $-1=\cis\pi$, we have
+    \begin{align*}
+        z&=4\cis\pi\cdot\cis\frac{17\pi}{6}\\
+         &=4\cis\frac{23\pi}{6}
+          \quad\{\text{Proposition \ref{prop:cis-identities}(1)}\}.
+    \end{align*}
+    The angle $23\pi/6$ is an argument, but is not the principal
+    argument. Subtracting two complete revolutions gives
+    \[
+        \frac{23\pi}{6}-4\pi=-\frac{\pi}{6}.
+    \]
+    As this lies in $(-\pi,\pi]$, the required form is
+    \[
+        z=4\cis\left(-\frac{\pi}{6}\right).
+    \]
+    Notice that changing the sign of the coefficient without
+    also changing the angle would give a different number.
+    To check our result, we can expand the original expression:
+    \[
+        -4\left(-\frac{\sqrt{3}}{2}+\frac12 i\right)
+        =2\sqrt{3}-2i,
+    \]
+    which is also the Cartesian form of our answer.
+\end{example}
+
+\begin{example}[Adding arguments]
+    \label{example:polar-b01-product-argument}
+    Let $z=2\cis(2\pi/3)$ and $w=3\cis(5\pi/6)$.
+    Determine $|zw|$ and $\arg(zw)$. Is
+    $\arg(zw)=\arg z+\arg w$?
+
+    Multiplying by $w$ multiplies the modulus by $3$ and
+    rotates the ray representing $z$ anticlockwise through
+    $5\pi/6$. By the multiplication identity for $\cis$,
+    \begin{align*}
+        zw&=6\cis\left(\frac{2\pi}{3}+\frac{5\pi}{6}\right)\\
+          &=6\cis\frac{3\pi}{2}
+          \quad\{\text{Proposition \ref{prop:cis-identities}(1)}\}\\
+          &=6\cis\left(-\frac{\pi}{2}\right).
+    \end{align*}
+    Thus $|zw|=6$ and $\arg(zw)=-\pi/2$.
+    The sum of the two principal arguments is $3\pi/2$.
+    Whilst this is an argument of $zw$, it is not its
+    principal argument. We subtract $2\pi$ to obtain the
+    principal argument.
+
+    We can check the direction by multiplying in Cartesian form:
+    \begin{align*}
+        zw&=(-1+\sqrt{3}i)
+        \left(-\frac{3\sqrt{3}}{2}+\frac32 i\right)\\
+          &=\frac{3\sqrt{3}}{2}-\frac32 i
+            -\frac92 i-\frac{3\sqrt{3}}{2}\\
+          &=-6i.
+    \end{align*}
+    The point lies on the negative imaginary axis, as expected.
+\end{example}
+
+% -------------------------- EXERCISES -------------------------------
+
+\Needspace{10\baselineskip}
+\section*{Exercises on polar form}
+
+\begin{exercise}
+    \label{ex:polar-b01-modulus-components}
+    A student claims that the modulus of $z=a+bi$ is
+    $|a|+|b|$.
+    \begin{alphlist}
+        \item Use $z=3-4i$ to show that the claim is false.
+        \item Determine all complex numbers $z$ for which
+        $|z|=|a|+|b|$. Justify your answer and describe
+        these points in the Argand diagram.
+    \end{alphlist}
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:polar-b01-arctan-rule}
+    Let $z=a+bi$, where $a,b\neq 0$. A student uses the
+    following rule to determine the principal argument of $z$:
+    \[
+        t=\tan^{-1}(b/a),\qquad
+        \theta=
+        \begin{cases}
+            t, & a>0,\\
+            t+\pi, & a<0.
+        \end{cases}
+    \]
+    In which quadrant does the rule fail to give the principal
+    argument? Explain why it fails, and correct the rule so that
+    it works in all four quadrants.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:polar-b01-axis-zero}
+    Consider the following three statements.
+    \begin{alphlist}
+        \item The expression $4\cis(-\pi)$ is invalid because
+        $-\pi$ is not a principal argument.
+        \item As $0=0\cis\pi$, we have $\arg 0=\pi$.
+        \item The argument of $-3i$ is undefined because the
+        quotient of its imaginary part by its real part is
+        undefined.
+    \end{alphlist}
+    Explain the error in each statement. Give the modulus and
+    principal argument of the complex number in each case,
+    where defined.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:polar-b01-conjugate-boundary}
+    Suppose $z\neq 0$. A student claims that
+    $\arg\bar{z}=-\arg z$ for every such complex number.
+    Determine precisely those $z$ for which the claim fails,
+    and give a correct rule for $\arg\bar{z}$ in terms of $\arg z$.
+    Justify your answer.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:polar-b01-unknown-multiplier}
+    Let $z=2\cis(-5\pi/6)$. We multiply $z$ by a complex
+    number $w$ to obtain a number of modulus $6$ and principal
+    argument $\pi/2$.
+    \begin{alphlist}
+        \item Find $w$ in polar form using its principal argument.
+        \item A student subtracts the original argument from
+        the final argument and concludes that $\arg w=4\pi/3$.
+        Explain the error.
+        \item Verify your answer by multiplying $z$ and $w$
+        in Cartesian form.
+    \end{alphlist}
+\end{exercise}
+
+% ----------------------- EXERCISE SOLUTIONS -------------------------
+% The following section may be moved to a separate solutions chapter.
+% References will follow the exercise counter in the manuscript.
+
+\clearpage
+\section*{Solutions to the exercises on polar form}
+
+\noindent\textbf{Exercise \ref{ex:polar-b01-modulus-components}.}
+\begin{alphlist}
+    \item For $z=3-4i$,
+    \[
+        |z|=\sqrt{3^2+(-4)^2}=5,
+        \qquad |3|+|-4|=7.
+    \]
+    Hence the two expressions are not equal.
+    \item Both $\sqrt{a^2+b^2}$ and $|a|+|b|$ are
+    nonnegative, so equality holds if and only if their
+    squares are equal. That is,
+    \begin{align*}
+        a^2+b^2&=(|a|+|b|)^2\\
+                &=a^2+2|a||b|+b^2.
+    \end{align*}
+    Therefore $|a||b|=0$, which holds if and only if
+    $a=0$ or $b=0$. The points lie on either axis, including the origin.
+    The sum measures a horizontal and vertical journey,
+    rather than the straight-line distance.
+\end{alphlist}
+
+\medskip
+\noindent\textbf{Exercise \ref{ex:polar-b01-arctan-rule}.}
+The inverse tangent returns $t\in(-\pi/2,\pi/2)$. For
+$a>0$, this gives the correct direction (quadrant I or IV).
+In quadrant II, $a<0$, $b>0$ and $t<0$, so $t+\pi$
+lies in $(\pi/2,\pi)$, as required.
+
+In quadrant III, $a<0$, $b<0$ and $t>0$. The angle
+$t+\pi\in(\pi,3\pi/2)$ has the correct direction, but
+is outside the principal interval. Subtracting $2\pi$ gives
+$t-\pi\in(-\pi,-\pi/2)$. The corrected rule is
+\[
+    \arg z=
+    \begin{cases}
+        t, & a>0,\\
+        t+\pi, & a<0,\ b>0,\\
+        t-\pi, & a<0,\ b<0.
+    \end{cases}
+\]
+For points on either axis, read the angle directly.
+
+\medskip
+\noindent\textbf{Exercise \ref{ex:polar-b01-axis-zero}.}
+\begin{alphlist}
+    \item Since $\cis(-\pi)=\cis\pi=-1$, the expression
+    $4\cis(-\pi)$ is valid and represents $-4$.
+    The modulus is $4$, and its principal argument is $\pi$,
+    not $-\pi$, because the interval $(-\pi,\pi]$ excludes $-\pi$.
+    An argument need not be a principal argument.
+    \item The modulus of $0$ is $0$. The expression
+    $0\cis\theta$ equals $0$ for any real angle $\theta$.
+    The origin determines no direction, so $\arg 0$ is undefined.
+    \item The quotient $-3/0$ is undefined, but the point
+    representing $-3i$ lies on the negative imaginary axis.
+    Its modulus is $3$ and its principal argument is $-\pi/2$.
+    A failed calculation does not make the argument undefined.
+\end{alphlist}
+
+\medskip
+\noindent\textbf{Exercise \ref{ex:polar-b01-conjugate-boundary}.}
+Let $\theta=\arg z$, so $-\pi<\theta\leq\pi$.
+Writing $z=r(\cos\theta+i\sin\theta)$ and taking the
+conjugate gives
+\begin{align*}
+    \bar z&=r(\cos\theta-i\sin\theta)\\
+          &=r\cis(-\theta).
+\end{align*}
+If $-\pi<\theta<\pi$, then $-\pi<-\theta<\pi$, so
+$-\theta$ is already the principal argument of $\bar z$.
+
+If $\theta=\pi$, then $z$ is negative real and $\bar z=z$.
+The angle $-\theta=-\pi$ is an argument but not the
+principal argument. Hence
+\[
+    \arg\bar z=
+    \begin{cases}
+        -\arg z, & -\pi<\arg z<\pi,\\
+        \pi,     & \arg z=\pi.
+    \end{cases}
+\]
+The claim fails precisely for the negative real numbers.
+
+\medskip
+\noindent\textbf{Exercise \ref{ex:polar-b01-unknown-multiplier}.}
+\begin{alphlist}
+    \item Since $zw=6\cis(\pi/2)$ and $z\neq0$, we have
+    \begin{align*}
+        w&=\frac{6\cis(\pi/2)}{2\cis(-5\pi/6)}\\
+         &=3\cis\left(\frac{\pi}{2}+\frac{5\pi}{6}\right)
+         \quad\{\text{Proposition \ref{prop:cis-identities}(2)}\}\\
+         &=3\cis\frac{4\pi}{3}
+          =3\cis\left(-\frac{2\pi}{3}\right).
+    \end{align*}
+    The modulus of $w$ is $3$ and its principal argument
+    is $-2\pi/3$.
+    \item The student's calculation gives an argument of $w$,
+    but $4\pi/3>\pi$. Subtracting $2\pi$ gives the principal
+    argument, $-2\pi/3$.
+    \item Expanding the polar forms,
+    \[
+        z=-\sqrt{3}-i,\qquad
+        w=-\frac32-\frac{3\sqrt{3}}{2}i.
+    \]
+    Their product is
+    \begin{align*}
+        zw&=(-\sqrt{3}-i)
+              \left(-\frac32-\frac{3\sqrt{3}}2 i\right)\\
+          &=\frac{3\sqrt{3}}2+\frac92 i
+             +\frac32 i-\frac{3\sqrt{3}}2\\
+          &=6i.
+    \end{align*}
+    This has modulus $6$ and principal argument $\pi/2$,
+    as required.
+\end{alphlist}
 
 %  Integration 
