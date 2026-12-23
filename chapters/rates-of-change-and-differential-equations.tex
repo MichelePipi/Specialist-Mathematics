@@ -202,11 +202,12 @@ The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be dete
 Show that the graph of $y=\frac{1}{2} \left|x\right|+\frac{\pi}{4}-1$ is tangent to the curve $x^2=4-4\cos(2y)$ at both $\left(-2,\frac{\pi}{4}\right)$ and $\left(2,\frac{\pi}{4}\right)$.
 \end{exercise}
 
-For a continuously differentiable curve, the tangent is:
+Suppose that implicit differentiation of a continuously differentiable equation gives $A(x,y)+B(x,y)\frac{dy}{dx}=0$. At a point on the curve:
 \begin{itemize}
-  \item horizontal $\iff \frac{dy}{dx} = 0$ (provided $\frac{dy}{dx}$ is defined),
-  \item vertical $\iff \frac{dy}{dx}$ does not exist (typically $\left|\frac{dy}{dx}\right| \to \infty$). In this course, we set the denominator of the expression equalled to zero.
+  \item if $A(x,y)=0$ and $B(x,y)\ne0$, then $\frac{dy}{dx}=0$ and the tangent is horizontal;
+  \item if $B(x,y)=0$ and $A(x,y)\ne0$, then we can instead differentiate with respect to $y$ to obtain $\frac{dx}{dy}=-\frac{B(x,y)}{A(x,y)}=0$. The tangent is vertical.
 \end{itemize}
+If both $A(x,y)$ and $B(x,y)$ are zero, this test does not determine the tangent. An undefined $\frac{dy}{dx}$ alone is not enough to conclude that the tangent is vertical.
 
 \begin{example}
     Consider the curve with equation $x^2+2y^2-4y=16$, as shown below.
@@ -223,7 +224,7 @@ For a continuously differentiable curve, the tangent is:
             plot ({3*sqrt(2)*cos(\t)}, {1 + 3*sin(\t)});
     \end{tikzpicture}   
     \end{center}
-    It may be shown that $\frac{dy}{dx}=x/2-2y, y\ne1$. Find the exact coordinates $(x,y)$ on the curve where the tangent is:
+    It may be shown that $\frac{dy}{dx}=\frac{x}{2-2y}$ for $y\ne1$. Find the exact coordinates $(x,y)$ on the curve where the tangent is:
     
     \medskip
     \noindent
@@ -242,7 +243,7 @@ For a continuously differentiable curve, the tangent is:
     \hfill
     \begin{minipage}[t]{0.48\linewidth}
       (b) vertical.\\[8pt]
-      $\frac{dy}{dx}$ does not exist when $2-2y=0$ and so $y=1$.\\[8pt]
+      For a vertical tangent, we require $2-2y=0$ and $x\ne0$. Thus $y=1$.\\[8pt]
       Substitute $y=1$ into the equation of the curve,
       \begin{align*}
           x^2+2-4 &= 16 \\
@@ -274,14 +275,14 @@ For a continuously differentiable curve, the tangent is:
         \vspace{0pt}
         \centering
         \begin{tikzpicture}[scale=0.72, >=stealth, font=\small]
-            \draw[step=.5,gray!35,very thin] (-2.5,-1.5) grid (2.5,1.5);
+            \draw[step=.5,gray!35,very thin] (-2.5,-2) grid (2.5,2);
             % Axes
             \draw[<->] (-2.6,0) -- (2.8,0) node[right] {$x$};
-            \draw[<->] (0,-1.8) -- (0,1.8) node[above] {$y$};
+            \draw[<->] (0,-2.4) -- (0,2.4) node[above] {$y$};
 
-            % Exact closed figure-eight curve: x = 2 cos t, y = 2 cos t sin t
+            % Exact closed figure-eight curve: x = 2 cos t, y = 4 cos t sin t
             \draw[semithick, smooth, domain=0:360, samples=240, variable=\t]
-                plot ({2*cos(\t)}, {2*cos(\t)*sin(\t)});
+                plot ({2*cos(\t)}, {4*cos(\t)*sin(\t)});
         \end{tikzpicture}
     \end{minipage}
 \end{exercise}
