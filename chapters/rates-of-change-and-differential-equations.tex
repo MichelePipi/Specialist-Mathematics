@@ -488,8 +488,65 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
+    A $10$ m long wooden plank is leaning against a vertical fence on a flat ground. The bottom of the plank starts to slide away from the fence. At the instant when the bottom is $6$ m from the fence, it is sliding away at $4$ ms$^{-1}$. At what speed is the top of the plank sliding down the fence at this instant? \textit{Note that the length of the wooden plank is constant.}
+\end{exercise}
+
+\begin{exercise}
     A weather ballon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
     $$h=240\left(1-e^{-0.25t}\right).$$
+    The figure below illustrates the scenario.
+    \begin{center}
+    \begin{tikzpicture}[
+    >=Stealth,
+    scale=0.9,
+    line cap=round,
+    line join=round,
+    station/.style={draw=black!80, fill=black!8, rounded corners=1pt, minimum width=0.54cm, minimum height=0.24cm}
+]
+    % Coordinates
+    \coordinate (T) at (0,0);       % Tracking station
+    \coordinate (B) at (4.9,0);     % Launch point on ground
+    \coordinate (P) at (4.9,3.2);   % Balloon position
+
+    % Ground line
+    \draw[thick, draw=black!85] (-0.8,0) -- (5.75,0)
+        node[right, font=\small, text=black!85] {Ground};
+
+    % Vertical ascent path (height h m)
+    \draw[dashed, thin, draw=black!55] (B) -- (P)
+        node[midway, right=4pt, font=\small, text=black!85] {$h\text{ m}$};
+
+    % Horizontal length label (no arrows)
+    \node[below=5pt, font=\small, text=black!85] at (2.45,0) {$120\text{ m}$};
+
+    % Right-angle marker at B
+    \draw[thin, draw=black!75] (4.9,0.26) -- (4.64,0.26) -- (4.64,0);
+
+    % Angle of elevation theta at T
+    \draw[->, thin, draw=black!85] (1.05,0) arc[start angle=0, end angle=33.15, radius=1.05cm];
+    \node[font=\small] at (1.28,0.32) {$\theta$};
+
+    % Line of sight from T to the outer edge of the balloon (drawn before the balloon fill)
+    \draw[semithick, draw=black!85] (T) -- ([xshift=-0.20cm, yshift=0.04cm]P);
+
+    % Compact weather balloon at P
+    \begin{scope}[shift={(P)}, scale=0.65]
+        \draw[thick, draw=black!85, fill=black!10] (0,0.28) ellipse (0.32 and 0.38);
+        \draw[semithick, draw=black!85, fill=black!15] (-0.09,-0.09) -- (0.09,-0.09) -- (0.06,-0.19) -- (-0.06,-0.19) -- cycle;
+        \draw[thin, draw=black!65] (0,-0.19) -- (0,-0.45);
+        \node[above=0.52cm, font=\small, text=black!85] at (0,0) {Balloon};
+    \end{scope}
+
+    % Tracking station at T
+    \node[station] at (T) {};
+    \fill[black!85] (T) circle (1.2pt);
+    \node[below=5pt, font=\small, text=black!85] at (0,0) {$T$};
+
+    % Launch point B
+    \fill[black!85] (B) circle (1.5pt);
+    \node[below=5pt, font=\small, text=black!85] at (B) {$B$};
+    \end{tikzpicture}
+    \end{center}
     \begin{enumerate}
         \item[(a)] Find the exact height $h$ of the balloon when $t=4\ln2$ minutes.
         \item[(b)] \begin{enumerate}
@@ -501,7 +558,13 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
-    
+    Suppose liquid flows out the vertex of a cone with base radius $R$ and height $H$ into a rectangular tray of horizontal cross-sectional area $A$. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
+    \begin{enumerate}
+        \item[(a)] Show that the total volume in the system is $V=\frac{1}{3}\pi\frac{R^2}{H^2}h^3+Ay$.
+        \item[(b)] Hence show that $\frac{dh}{dt}=-\frac{AH^2}{\pi R^2h^2}\frac{dy}{dt}$.
+        \item[(c)]
+        \item[(d)]
+    \end{enumerate}
 \end{exercise}
 
 \newpage
