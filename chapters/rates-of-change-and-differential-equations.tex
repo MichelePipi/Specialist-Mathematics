@@ -172,7 +172,7 @@ The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be dete
 \end{exercise}
 
 \begin{exercise}
-    Consider the relation defined by $x^2=4-4\cos(2y)$ for $y\in\left[0,\pi/2\right]$ and the graph of $y=\frac{1}{2} \left|x\right|+\frac{\pi}{4}-1$, as shown below.
+    Consider the curve defined by $x^2=4-4\cos(2y)$ for $y\in\left[0,\pi/2\right]$ and the graph of $y=\frac{1}{2} \left|x\right|+\frac{\pi}{4}-1$, as shown below.
     \begin{center}
   \begin{tikzpicture}[scale=0.9, >=stealth, font=\small]
     \draw[step=.5,gray!35,very thin] (-3.5,-.5) grid (3.5,2);
@@ -212,7 +212,7 @@ If both $A(x,y)$ and $B(x,y)$ are zero, this test does not determine the tangent
 \begin{example}
     Consider the curve with equation $x^2+2y^2-4y=16$, as shown below.
     \begin{center}
-     \begin{tikzpicture}[scale=0.6, >=stealth, font=\small]
+     \begin{tikzpicture}[scale=0.5, >=stealth, font=\small]
         \draw[step=1,gray!35,very thin] (-5,-3) grid (5,5);
         % Axes
         \draw[<->] (-5.2,0) -- (5.4,0) node[right] {$x$};
@@ -255,7 +255,7 @@ If both $A(x,y)$ and $B(x,y)$ are zero, this test does not determine the tangent
 \end{example}
 
 \begin{exercise}
-    A curve is defined implicitly by $y^2 = x^2(4 - x^2)$, forming a symmetric figure-eight loop as shown on the right.
+    A relation is defined implicitly by $y^2 = x^2(4 - x^2)$, forming a symmetric figure-eight loop as shown on the right.
     \medskip
 
     \noindent
@@ -345,7 +345,7 @@ To approach such problems, we generally apply the following procedure:
 
 \begin{itemize}
     \item Construct an equation relating the variables from the given scenario.
-    \item Differentiate with respect to time $t$.
+    \item Differentiate with respect to time $t$ (or common parameter).
     \item Substitute the known values and rates at the \textit{particular} point of interest.
     \item Solve for the required rate of change at that instant.
 \end{itemize}
@@ -460,9 +460,7 @@ To approach such problems, we generally apply the following procedure:
 
     \end{tikzpicture}
     \end{center}
-
     It is important to note that $x$ is the distance from the centre of the wheel to the piston, and the piston is restricted to movement only along this axis.
-
     \begin{enumerate}[label=(\alph*)]
         \item Show that $\frac{dx}{dt} = \left(\frac{Rx\sin\theta}{R\cos\theta-x}\right)\frac{d\theta}{dt}$.
 
@@ -481,22 +479,32 @@ To approach such problems, we generally apply the following procedure:
         
         \item Suppose $R=3$ cm and $L=5$ cm, and the wheel rotates at a constant angular velocity of 15 rad/s. It is known that if the speed of the piston exceeds 40 cm/s, then the engine goes into \textit{overload} mode which is unhealthy for its operational lifespan. At the instant when $\theta=\frac{\pi}{2}$ rad, determine whether the engine is in \textit{overload} mode.
 
-        It is clear we are given $R=3$cm, $L=5$cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine \textit{is} in \textit{overload} mode.
+        It is clear we are given $R=3$cm, $L=5$cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine is in \textit{overload} mode.
     \end{enumerate}
 \end{example}
 
 \begin{exercise}
-    
+    A sphere has radius $r$ mm and surface area $S$ mm$^2$. The radius of the sphere is increasing at $2$ mm per second. At what rate is the surface area increasing when the radius is $5$ mm given that $S=4\pi r^2$?
+\end{exercise}
+
+\begin{exercise}
+    A weather ballon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
+    $$h=240\left(1-e^{-0.25t}\right).$$
+    \begin{enumerate}
+        \item[(a)] Find the exact height $h$ of the balloon when $t=4\ln2$ minutes.
+        \item[(b)] \begin{enumerate}
+            \item[(i)] Show that $\theta=\arctan\left(\frac{h}{120}\right)$.
+            \item[(ii)] Hence show that $\frac{d\theta}{dt}=\left(\frac{120}{14400+h^2}\right)\frac{dh}{dt}$.
+        \end{enumerate}
+        \item[(c)] Hence find the rate at which the angle $\theta$ is changing when $t=4\ln2$ minutes. Give the answer correct to three significant figures. 
+    \end{enumerate}
 \end{exercise}
 
 \begin{exercise}
     
 \end{exercise}
 
-\begin{exercise}
-    
-\end{exercise}
-
+\newpage
 \section{Differential Equations}
 We begin our journey exploring differential equations by familiarising ourselves with basic definitions and classifications.
 \subsection{Definitions and classifications}
