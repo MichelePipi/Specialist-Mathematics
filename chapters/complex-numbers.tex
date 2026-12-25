@@ -447,6 +447,23 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
 \end{exercise}
 \section{Solving polynomials with complex numbers}
 The fundamental theorem of algebra states that 
+\moreexercises
+\moreexercise\label{ex:complex-numbers-nested-square-roots}
+In this exercise, whenever we write $\sqrt{z}$, we mean the square root of $z$ with positive real part; that is, the solution $w$ of $w^2=z$ for which $\Re(w)>0$. Let $z_0=i$ and define
+\[
+    z_n=\sqrt{z_{n-1}},\quad n\in\Z^+.
+\]
+Thus, for example, $z_2=\sqrt{\sqrt{i}}$.
+\begin{itemize}
+    \item[(a)] Using De Moivre's theorem, determine both solutions of $w^2=i$ in polar form. Hence, determine $z_1$.
+    \item[(b)] Determine $z_2$ and $z_3$ in polar form.
+    \item[(c)] Conjecture an expression in polar form for
+    \[
+        z_n=\underbrace{\sqrt{\sqrt{\dots\sqrt{i}}}}_{n\text{ square roots}}
+    \]
+    in terms of $n$, and prove your conjecture by induction.
+    \item[(d)] Sketch $z_0,z_1,z_2$ and $z_3$ on an Argand diagram. Which complex number does $z_n$ approach as $n$ increases without bound? Justify your answer.
+\end{itemize}
 \challengeexercises[\footnote{Challenge exercises incorporate the techniques that you have learnt in this chapter to a highly unfamiliar context. You are not required to complete them; they are merely for those interested. They are \emph{not} assessable.}] 
 \challengeexercise Let $f:\C\,\backslash\,\{-i\}\to\C$, $f(z)=(z-i)/(z+i)$. 
 \begin{itemize}
@@ -460,7 +477,11 @@ The fundamental theorem of algebra states that
     \item[(c)] Show that the polynomial $T_n$ has degree $n$ for all $n\in\Z^{+}$. \textit{Hint. Induction.}
     \item[(d)] Determine every root of $T_n(x)=0$ in terms of $n$. Hence, explain why they all lie in the open interval $(-1,1)$. 
 \end{itemize}
-\challengeexercise Let $n\geq 3$ be an integer, and let $z_0,z_1,\dots, z_{n-1}$ be the $n$th roots of unity, arranged in anticlockwise order on the Argand diagram below. When connected together (the blue chords), the roots form a polygon. 
+\challengeexercise Let $n\geq 3$ be an integer, and let $z_0,z_1,\dots,z_{n-1}$ be the $n$th roots of unity, that is, the complex numbers satisfying $z^n=1$. These are given by
+\[
+    z_k=\cis\left(\frac{2\pi k}{n}\right),\quad k=0,1,\dots,n-1.
+\]
+The roots are arranged in anticlockwise order in the schematic Argand diagram below (not to scale). When consecutive roots are connected (the blue chords), they form a regular polygon. 
 \begin{figure}[H]
     \label{fig:challenge-exercise-3-complex}
     \centering 
