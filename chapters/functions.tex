@@ -4,7 +4,7 @@
     A \emph{function} $f$ consists of three things:
     \begin{enumerate}
         \item a set $A$, called the \emph{domain} of $f$, 
-        \item a set $B$, called the \emph{target} or \emph{codomain} of $f$ (note that we will assume a codomain of $\R$ for all of our functions).        
+        \item a set $B$, called the \emph{target} or \emph{codomain} of $f$ (unless otherwise stated, we will assume that the codomain is $\R$).        
         \item a \emph{rule} that assigns to each element $x$ of $A$ a unique element of $B$. In our work, we will only consider explicit equations as our rule.
     \end{enumerate}
     We write $f:A\to B$ to indicate that $f$ is a function with domain $A$, to codomain $B$. We say that $f$ is a function from $A$ to $B$.
@@ -126,5 +126,5 @@ It is important to check whether the outputs of the first function lie in the do
 \end{exercise} 
 \begin{definition}
     \label{def:injective}
-    Let $f:\R\to\R$ be a function. We say that $f$ is \emph{one-to-one} (or injective) if, $f(a)=f(b)$ if and only if $a=b$, for $a,b\in\R$. 
+    Let $f:A\to B$ be a function. We say that $f$ is \emph{one-to-one} (or injective) if $f(a)=f(b)$ if and only if $a=b$, for all $a,b\in A$. 
 \end{definition}
