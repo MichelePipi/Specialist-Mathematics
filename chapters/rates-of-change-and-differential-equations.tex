@@ -503,6 +503,104 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
+    Consider a wind turbine which consists of three $12$ m blades with a centre hub $O$ positioned $18$ m directly above the ground $A$. The blades rotate anticlockwise at $1.5$ revolutions per minute. Let $B$ denote the tip of a blade, $s$ be the distance between $A$ and $B$, and $\phi$ be $\angle AOB$.
+    \begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.42\linewidth}
+        \centering
+        \begin{tikzpicture}[
+            baseline={(0,0)},
+            scale=0.15,
+            ground/.style={thick, black},
+            tower/.style={draw=black!55, fill=black!6, line width=0.7pt},
+            blade/.style={draw=black!75, fill=black!18, line width=0.7pt, line join=round}
+        ]
+            % Hub centre and point B (330 deg / -30 deg)
+            \coordinate (C) at (0,18);
+            \coordinate (B) at ({12*cos(-30)}, {18 + 12*sin(-30)});
+
+            % Ground (ends cleanly before the right diagram)
+            \draw[ground] (-14,0) -- (14,0);
+
+            % Tapered tower and compact nacelle
+            \draw[tower] (-1.0,0) -- (1.0,0) -- (0.55,17.3) -- (-0.55,17.3) -- cycle;
+            \draw[tower, rounded corners=1pt] (-1.9,17.1) rectangle (1.9,18.9);
+
+            % Three symmetric tapered blades (120 deg apart)
+            \foreach \angle in {90, 210, 330} {
+                \begin{scope}[shift={(C)}, rotate=\angle]
+                    \draw[blade] (0.55,-0.72) -- (11.6,-0.18) -- (12.0,0) -- (11.6,0.18) -- (0.55,0.72) -- cycle;
+                \end{scope}
+            }
+
+            % Hub spinner cap in front of the blades
+            \draw[draw=black!85, fill=black!75, line width=0.6pt] (C) circle (0.7);
+
+            % Point B and label
+            \fill (B) circle (5.5pt);
+            \node[right=5pt] at (B) {$B$};
+        \end{tikzpicture}
+    \end{minipage}\hspace{0.10\linewidth}%
+    \begin{minipage}[b]{0.42\linewidth}
+        \centering
+        \begin{tikzpicture}[
+            >=Latex,
+            baseline={(0,0)},
+            scale=0.15,
+            ground/.style={thick, black},
+            tower/.style={draw=black!55, fill=black!6, line width=0.7pt},
+            rotor/.style={draw=black!25, line width=0.6pt},
+            guide/.style={draw=black!45, line width=0.75pt, densely dashed, line cap=round}
+        ]
+            % Coordinates: A = (0,0), O = (0,18), B at 330 deg (-30 deg from horizontal)
+            \coordinate (A) at (0,0);
+            \coordinate (O) at (0,18);
+            \coordinate (B) at ({12*cos(-30)}, {18 + 12*sin(-30)});
+
+            % Ground (separate baseline for the right diagram)
+            \draw[ground] (-14,0) -- (14,0);
+
+            % Simplified tapered tower and compact nacelle
+            \draw[tower] (-1.0,0) -- (1.0,0) -- (0.55,17.3) -- (-0.55,17.3) -- cycle;
+            \draw[tower, rounded corners=1pt] (-1.9,17.1) rectangle (1.9,18.9);
+
+            % Subtle rotor path
+            \draw[rotor] (O) circle (12);
+
+            % Reference vertical line AO
+            \draw[guide] (A) -- (O);
+
+            % Dashed grey blade segment OB
+            \draw[guide] (O) -- (B);
+
+            % Dashed grey distance segment s (AB)
+            \draw[guide] (A) -- (B) node[pos=0.55, below right=4pt, black] {\large $s$};
+
+            % Angle phi (from downward vertical -90 deg anticlockwise to -30 deg, i.e., 60 deg)
+            \draw[draw=black!85, line width=0.75pt] (O) ++(-90:4.2) arc[start angle=-90, end angle=-30, radius=4.2];
+            \node at ({5.6*cos(-60)}, {18 + 5.6*sin(-60)}) {$\phi$};
+
+            % Points and labels
+            \fill (A) circle (5.5pt);
+            \node[below=6pt] at (A) {$A$};
+
+            \fill (O) circle (5.5pt);
+            \node[above left=6pt] at (O) {$O$};
+
+            \fill (B) circle (5.5pt);
+            \node[right=5pt] at (B) {$B$};
+        \end{tikzpicture}
+    \end{minipage}
+    \end{figure}
+    \begin{enumerate}
+        \item[(a)] Use the cosine rule to show that $s^2=468-432\cos\phi$.
+        \item[(b)] Hence show that $\frac{ds}{dt}=\frac{216\sin\phi}{s}\frac{d\phi}{dt}$.
+        \item[(c)] State the exact value of $\frac{d\phi}{dt}$ in radians per minute.
+        \item[(d)] Find the exact rate at which the distance $AB$ is changing when $B$ is $24$ m above the ground.
+    \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
     A weather ballon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
     $$h=240\left(1-e^{-0.25t}\right).$$
     The figure below illustrates the scenario.

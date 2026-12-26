@@ -1,7 +1,9 @@
 \chapter{Real Polynomials}
 \section{Arithmetic with polynomials}
 \begin{definition}
-    A \emph{real polynomial} is a function $P(x)$ in the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where each coefficient $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+    A \emph{real polynomial} is a polynomial of the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where the coefficients $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+    
+    We may evaluate the same polynomial expression at a complex number $z$ when discussing its complex roots.
 \end{definition}
 \begin{definition}
     Let $f(x)=ax^2+bx+c$ be a quadratic polynomial, with $a\neq 0$. The discriminant of $f(x)$, denoted $\Delta$, is defined \[\Delta=b^2-4ac.\] If $\Delta>0$, then $f(x)=0$ has exactly two real solutions. If $\Delta=0$, then $f(x)=0$ has exactly one repeated real solution. If $\Delta<0$, then $f(x)=0$ has exactly two non-real complex solutions.
@@ -53,19 +55,8 @@ Definition \ref{def:factor-theorem} allows us to factorise polynomials far more 
 \end{exercise}
 \begin{exercise}
     \label{ex:conjugate-root}
-    Let $P:\R\to\R$ be a real polynomial with degree $2$ (i.e, a quadratic), and suppose that $a+bi$ is a root of the equation $P(z)=0$. Show that $a-bi$, the complex conjugate of $a+bi$, is also a root. 
+    Let $P(z)$ be a real polynomial of degree $2$ (i.e., a quadratic), and suppose that $a+bi$ is a root of the equation $P(z)=0$, where $a,b\in\R$. Show that $a-bi$, the complex conjugate of $a+bi$, is also a root.
 \end{exercise}
-\begin{proposition}
-    Let $P:\R\to\R$, $P(x)=ax^2+bx+c$ be a polynomial with roots $x_1$ and $x_2$. Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$. 
-    \label{prop:vieta}
-    \begin{proof}
-        Since $x_1$ and $x_2$ are both roots of $P(x)=0$, the factor theorem implies that: \[ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)+ax_1x_2.\] Equating coefficients immediately yields $b=-a(x_1+x_2)$ and $c=ax_1x_2$. 
-    \end{proof}
-\end{proposition}
-Exercise \ref{ex:conjugate-root} implies that you may determine a quadratic factor of a polynomial, provided a complex root. 
-\begin{example}
-    Let $G:\R\to\R$ be a real cubic polynomial, such that $-3-i$ is a root of the equation $G(z)=0$. By Exercise \ref{ex:conjugate-root}, $-3+i$ is also a root.
-\end{example}
 \begin{theorem}[Remainder theorem]\label{thm:remainder}
     Let $P(x)$ be a polynomial and $k\in\C$. When $P(x)$ is divided by $x-k$ until a constant remainder $R$ is obtained, then $R=P(k)$. 
     \begin{proof}
@@ -82,11 +73,71 @@ Let $P(x)$ be a polynomial and $k\in\C$. Then $k$ is a zero of $P(x)$ if and onl
 \end{proof}
     \label{thm:factor}
 \end{theorem}
+\begin{proposition}
+    Let $P(x)=ax^2+bx+c$ be a real quadratic polynomial, where $a\neq 0$, with roots $x_1$ and $x_2$ (including multiplicity). Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
+    \label{prop:vieta}
+    \begin{proof}
+        If $x_1\neq x_2$, the factor theorem implies that $P(x)=(x-x_1)Q(x)$ for some linear polynomial $Q(x)$. Since $P(x_2)=0$ and $x_2-x_1\neq 0$, we have $Q(x_2)=0$. Thus, by the factor theorem and by comparing leading coefficients, $P(x)=a(x-x_1)(x-x_2)$.
+        
+        If $x_1=x_2$, then the discriminant satisfies $b^2-4ac=0$, and the quadratic formula gives $x_1=-\frac{b}{2a}$. Completing the square yields
+        \[
+            P(x)=a\left(x+\frac{b}{2a}\right)^2=a(x-x_1)^2.
+        \]
+        In both cases, we have
+        \[
+            ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2.
+        \]
+        Equating coefficients yields $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
+    \end{proof}
+\end{proposition}
 \begin{theorem}[Complex conjugate root theorem]
+    \label{thm:real-polynomials-conjugate-root}
     Let $P(x)=a_nx^n+\dots+a_1x+a_0$ be a polynomial, where all $a_n,\dots,a_0\in\R$. If $\zeta\in\C$ is a root of $P$, then its complex conjugate $\bar{\zeta}$ is too (see Definition \ref{def:conjugate}).
     \begin{proof}
 By the definition of a root, we have $P(\zeta)=0$, that is: \[P(\zeta)=a_n\zeta^n+\dots+a_1\zeta+a_0=0.\]It remains to be shown that $P(\bar{\zeta})=0$. We may write $P(\zeta)$ as \[P(\zeta)=\sum_{r=0}^{n}a_r\zeta^r=0.\] Now, \[P(\bar{\zeta})=\sum_{r=0}^{n}a_r(\bar\zeta)^r=\sum_{r=0}^na_r\bar{\zeta ^r}=\sum_{r=0}^n\overline{a_r\zeta^r}=\overline{\sum_{r=0}^na_r\zeta^r}.\] Then, since $\sum_{r=0}^na_r\zeta^r=0$, we have $P(\bar{\zeta})=\bar{0}=0$, so $\bar{\zeta}$ is a root of $P$.
     \end{proof}
 \end{theorem}
+Theorem \ref{thm:real-polynomials-conjugate-root} allows us to determine a real quadratic factor of a real polynomial when we know one non-real root. If $a+bi$ is a root, where $a,b\in\R$ and $b\neq 0$, then $a-bi$ is a distinct root, and the factor theorem gives the quadratic factor
+\[
+    \bigl(x-(a+bi)\bigr)\bigl(x-(a-bi)\bigr)=(x-a)^2+b^2.
+\]
+\begin{example}
+    Let $G(z)$ be a real cubic polynomial such that $-3-i$ is a root of the equation $G(z)=0$. By Theorem \ref{thm:real-polynomials-conjugate-root}, $-3+i$ is also a root. Hence $G(z)$ has a monic quadratic factor with roots $-3-i$ and $-3+i$. By Proposition \ref{prop:vieta}, this factor is
+    \begin{align*}
+        z^2-\bigl((-3-i)+(-3+i)\bigr)z+(-3-i)(-3+i)
+        &=z^2+6z+10.
+    \end{align*}
+    Thus $z^2+6z+10$ is a factor of $G(z)$. Letting the third root be $\alpha$, the factor theorem implies $G(z)=a(z-\alpha)(z^2+6z+10)$, where $a\neq 0$. This is in fact \emph{every} polynomial with roots $-3\pm i$ and $\alpha$. 
+\end{example} 
+\begin{exercise}
+    (a) Determine \emph{every} quadratic with roots $\pm i$. (b) Determine \emph{all} quartic polynomials with roots $3\pm \sqrt{2}i$ and $-(1+i)$. 
+\end{exercise}
+Consider the equation $ax=2x$. When $x\neq 0$, it is clear that $a$ must be equal to $2$. Further, if $ax^2+bx=2x^2+x$, when we must have $a=2$ and $b=1$ when $x\neq 0$. In general, when we are considering a polynomial, we may apply this technique of \emph{equating coefficients} to determine unknown coefficients, which we will illustrate in the following example. 
+\begin{example}
+    Say $F:\C\to\C$, $F(z)=4z^3+10z^2-z+15=(z+3)(az^2+bz+c)$. Expanding the right-side, we have \begin{align*}
+        4z^3+10z^2-z+15&=(z+3)(az^2+bz+c)\\&=az^3+bz^2+cz+3az^2+3bz+3c\\&= az^3+(3a+b)z^2+(3b+c)z+3c.
+    \end{align*}
+    Equating coefficients, we obtain simultaneous equations for each of our unknowns: \[
+    \begin{cases}
+        a=4,\\3a+b=10,\\3b+c=-1,\\3c=15.
+    \end{cases}
+    \]
+    The first and last conditions give $a=4$ and $c=5$. Substituting $a$ into $3a+b$, we have $b=10-3a=-2$. Hence, $a=4$, $b=-2$, and $c=5$. 
+\end{example}
+\begin{exercise}
+    % \label{}
+    Say the equation $2x^2+4x+5=ax^2+(2b-6)x+c$ holds for all $x\in\C$. Determine the constants $a$, $b$, and $c$. 
+\end{exercise}
+\begin{exercise}
+    If each of the following equations hold for all $z\in\C$, determine the value of the unknowns in each equation.
+    \begin{itemize}
+        \item[(i)] $z^4+4=(z^2+az+2)(z^2+bz+2)$. 
+        \item[(ii)] $z^4+z^3+z^2-9z-10=(z^2+az+5)(z^2+bz-2)$.
+        \item[(iii)] $2z^4+5z^3+4z^2+7z+6=(z^2+az+2)(2z^2+bz+3)$. 
+    \end{itemize}
+\end{exercise} 
+\begin{example}
+    Let's consider a more complicated example: if $(z-1)$ is a factor of $P:\C\to\C$, $P(z)=z^3+az^2-6z+4$, how may we determine $a$. How may we then express $P$ as the product of three real factors? First, the definition of a factor implies $P(z)=(z-1)(az^2+bz+c)$, for some $a,b,c\in\R$. Since the coefficient of $z^3$ in $P(z)$ is $1$, we must have $a=1$. Similarly, the constant term in $P(z)$ is $4$, so we must have $-1\times c=4$, that is, $c=-4$. 
+\end{example}
 
 %  FUNCTIONS 
