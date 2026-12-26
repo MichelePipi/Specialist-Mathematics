@@ -1,7 +1,7 @@
 \chapter{Real Polynomials}
 \section{Arithmetic with polynomials}
 \begin{definition}
-    A \emph{polynomial function} is a function $P(x)$ in the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where each coefficient $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+    A \emph{real polynomial} is a function $P(x)$ in the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where each coefficient $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
 \end{definition}
 \begin{definition}
     Let $f(x)=ax^2+bx+c$ be a quadratic polynomial, with $a\neq 0$. The discriminant of $f(x)$, denoted $\Delta$, is defined \[\Delta=b^2-4ac.\] If $\Delta>0$, then $f(x)=0$ has exactly two real solutions. If $\Delta=0$, then $f(x)=0$ has exactly one repeated real solution. If $\Delta<0$, then $f(x)=0$ has exactly two non-real complex solutions.
@@ -12,6 +12,9 @@
 Note that standard arithmetic with polynomials applies to the coefficients of each term, which we will illustrate in the following example.
 \begin{example}
     Take the functions $P(x)=x^4+2\sqrt{2}x^2+9x$ and $Q(x)=4x^2-x-1$. Then: \begin{align*}P(x)+Q(x)&=(x^4+2\sqrt{2}x^2+9x)+(4x^2-x-1)\\&=x^4+(2\sqrt{2}+4)x^2+(9-1)x-1\\&=x^4+(2\sqrt{2}+4)x^2+8x-1.\end{align*}
+    Furthermore, \begin{align*}
+        P(x)&Q(x)= (x^4+2\sqrt{2}x^2+9x)(4x^2-x-1)\\&= 4x^6-x^5-x^4+8\sqrt{2}x^4-2\sqrt{2}x^3-2\sqrt{2}x^2\\&+36x^3-9x^2-9x\\&=4x^6-x^5+(8\sqrt{2}-1)x^4+(36-2\sqrt{2})x^3-(9+2\sqrt{2})x^2-9x.
+    \end{align*}
 \end{example}
 \begin{exercise}
     Let $P(x)$ and $G(x)$ be non-zero polynomials of degree $n$ and $m$ respectively. Prove that the degree of the  product $P(x)G(x)$ is $n+m$. 
@@ -48,6 +51,21 @@ Definition \ref{def:factor-theorem} allows us to factorise polynomials far more 
         \end{array}
     \]
 \end{exercise}
+\begin{exercise}
+    \label{ex:conjugate-root}
+    Let $P:\R\to\R$ be a real polynomial with degree $2$ (i.e, a quadratic), and suppose that $a+bi$ is a root of the equation $P(z)=0$. Show that $a-bi$, the complex conjugate of $a+bi$, is also a root. 
+\end{exercise}
+\begin{proposition}
+    Let $P:\R\to\R$, $P(x)=ax^2+bx+c$ be a polynomial with roots $x_1$ and $x_2$. Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$. 
+    \label{prop:vieta}
+    \begin{proof}
+        Since $x_1$ and $x_2$ are both roots of $P(x)=0$, the factor theorem implies that: \[ax^2+bx+c=a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)+ax_1x_2.\] Equating coefficients immediately yields $b=-a(x_1+x_2)$ and $c=ax_1x_2$. 
+    \end{proof}
+\end{proposition}
+Exercise \ref{ex:conjugate-root} implies that you may determine a quadratic factor of a polynomial, provided a complex root. 
+\begin{example}
+    Let $G:\R\to\R$ be a real cubic polynomial, such that $-3-i$ is a root of the equation $G(z)=0$. By Exercise \ref{ex:conjugate-root}, $-3+i$ is also a root.
+\end{example}
 \begin{theorem}[Remainder theorem]\label{thm:remainder}
     Let $P(x)$ be a polynomial and $k\in\C$. When $P(x)$ is divided by $x-k$ until a constant remainder $R$ is obtained, then $R=P(k)$. 
     \begin{proof}

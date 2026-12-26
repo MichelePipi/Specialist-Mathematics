@@ -492,13 +492,24 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
+    An engineer is investigating the drag force $F_D$ of a wing type by performing a wind tunnel test, modelled by the simplified equation:
+    $$F_D=0.04\rho v^2$$
+    where $\rho$ is air density and $v$ is airspeed. At a particular instant, the air density $p$ is $1.2$ kg/m$^3$ and the airspeed $v$ is $50$ m/s. Further research reveals that at this exact moment:
+    \begin{itemize}
+        \item The air density is decreasing at a rate of $0.05$ kg/m$^3$ per second.
+        \item The airspeed is increasing at a rate of 3 m/s$^2$.
+    \end{itemize}
+    At what rate is the drag force $F_D$ changing at this instant, and is the drag force increasing or decreasing?
+\end{exercise}
+
+\begin{exercise}
     A weather ballon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
     $$h=240\left(1-e^{-0.25t}\right).$$
     The figure below illustrates the scenario.
     \begin{center}
     \begin{tikzpicture}[
     >=Stealth,
-    scale=0.9,
+    scale=0.84,
     line cap=round,
     line join=round,
     station/.style={draw=black!80, fill=black!8, rounded corners=1pt, minimum width=0.54cm, minimum height=0.24cm}
@@ -558,12 +569,13 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
-    Suppose liquid flows out of the vertex of an inverted cone with base radius $6$ cm and height $12$ cm into an initially empty rectangular tray of horizontal cross-sectional area $20\pi$ cm$^{2}$ at a constant rate of $12\pi$ cm$^3$s$^{-1}$. Assume that all liquid leaving the cone is collected in the tray without loss or overflow. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
+    Suppose liquid flows out of the vertex of an initially full inverted cone with base radius $6$ cm and height $12$ cm into an initially empty rectangular tray of horizontal cross-sectional area $20\pi$ cm$^{2}$ at a constant rate of $12\pi$ cm$^3$s$^{-1}$. Assume that all liquid leaving the cone is collected in the tray without loss or overflow. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
     \begin{enumerate}
         \item[(a)] Show that the total volume in the system is $V=\frac{1}{12}\pi h^3+20\pi y$. \textit{Hint. Similar triangles}.
         \item[(b)] Hence show that $\frac{dh}{dt}=-\frac{80}{h^2}\frac{dy}{dt}$.
-        \item[(c)] 
-        \item[(d)] 
+        \item[(c)] Let the volume in the rectangular tray be $V_{tray}$. Using the chain rule $\frac{dV_{tray}}{dt}=\frac{dV_{tray}}{dy}\frac{dy}{dt}$ to find $\frac{dh}{dt}$ only in terms of $h$.
+        \item[(d)] Determine how long it takes for the depth of the liquid in the cone to drop to $6$ cm.
+        \item[(e)] Hence show that the height of the liquid in the rectangular tray at this instant is $6.3$ cm.
     \end{enumerate}
 \end{exercise}
 
