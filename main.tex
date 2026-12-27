@@ -279,8 +279,9 @@
   \noindent\textbf{\theexercise.}\enspace\ignorespaces
 }
 
-\newcommand{\challengeexercises}[1][]{%
-  \section*{Challenge exercises#1}%
+\newcommand{\challengeexercises}{%
+  \section*{Challenge exercises\protect\footnotemark}%
+  \footnotetext{Challenge exercises incorporate the techniques that you have learnt in this chapter to a highly unfamiliar context. You are not required to complete them; they are merely for those interested. They are \emph{not} assessable.}%
   \addcontentsline{toc}{section}{Challenge exercises}%
   \markright{Challenge exercises}%
 }

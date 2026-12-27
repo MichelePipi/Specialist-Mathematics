@@ -1,26 +1,5 @@
 \chapter{Induction}
 
-\section{Sets of numbers}
-We begin by recalling the standard sets of numbers: the integers $\Z$, the positive integers $\Z^{+}$, the natural numbers $\N=\{1,2,\dots\}$, the rationals $\Q$, and the real numbers $\R$. Further, the definition of an interval is integral to sets, as well as later study in functions. 
-\begin{definition}
-    An interval of $\R$ is a subset of $\R$ of one of the following types, where $a\leq b\in\R$. 
-     \begin{align*}
-        (a,b) &= \{x : a < x < b\}\\
-        [a,b] &= \{x : a \leq x \leq b\}\\
-        (a,b] &= \{x : a < x \leq b\}\\
-        [a,b) &= \{x : a \leq x < b\}\\
-        (a,\infty) &= \{x : x > a\}\\
-        (-\infty,a) &= \{x : x < a\}\\
-        [a,\infty) &= \{x : x \geq a\}\\
-        (-\infty,a] &= \{x : x \leq a\}\\
-        (-\infty,\infty) &= \R
-    \end{align*} 
-\end{definition}
-To avoid listing every element of a set, we typically use a general description of its members; for instance, we may define the set of real numbers $x$ between $0$ and $1$ (inclusive) by $A=\{x\,|\,0\leq x\leq 1,x\in\R\}$ (note that this is simply the closed interval $[0,1]$).
-\begin{exercise}
-    State the set of real numbers between $-10$ and $10$ inclusive in interval notation. State the set of \emph{integers} between $-10$ and $10$ inclusive in any form. 
-\end{exercise}
-
 \section{Proof techniques}
 Before we introduce the Principle of Induction, it is worthwhile to take some time examining basic techniques of proving mathematical statements. 
 
@@ -61,8 +40,9 @@ An example of why we cannot just consider the first few cases of a statement ari
 \begin{exercise}
     Prove that $1+3+5+\dots+(2n-1)=n^2$ for $n\in\Z^{+}$.
 \end{exercise}
+\section{Sums, products and divisibility}
 \begin{definition}
-    Let $n\in\N$. The \emph{factorial} of $n$, denoted by $n!$, is defined as
+    Let $n\in\Z^+$. The \emph{factorial} of $n$, denoted by $n!$, is defined as
     \[
         n! = \prod_{k=1}^{n} k.
     \]
@@ -71,7 +51,40 @@ An example of why we cannot just consider the first few cases of a statement ari
 \begin{exercise}
     Prove that $1\cdot 1!+2\cdot 2!+...+n\cdot n!=(n+1)!-1$ for $n\in\Z^+$.
 \end{exercise}
-\section{Proving divisibility, sums, and products}
+\begin{exercise}
+    \label{ex:induction-conjecture-cubes}
+    Calculate $1^3$, $1^3+2^3$, $1^3+2^3+3^3$ and $1^3+2^3+3^3+4^3$. Use these values to conjecture a formula for $\displaystyle\sum_{i=1}^{n}i^3$ in terms of $n$, and prove your conjecture by induction for all $n\in\Z^+$.
+\end{exercise}
+\begin{exercise}
+    \begin{itemize}
+        \item[(a)] Prove by induction that \[1+\frac{1}{x}+\frac{1}{x^2}+\dots+\frac{1}{x^n}=\frac{x^{n+1}-1}{x^n(x-1)},\,\, n\in \Z^{+},x\neq 0, x\neq 1.\]
+        \item[(b)] Hence, show that \[1+\frac{1}{11}+\frac{1}{11^2}+\dots+\frac{1}{11^n}<1.1,\,\, n\in\Z^{+}.\]
+    \end{itemize}
+\end{exercise}
+
+When we extend a sum by one term, we add the next term. For a product, we multiply by the next factor.
+\begin{example}
+    \label{example:induction-product-consecutive-ratios}
+    We will prove by induction that
+    \[
+        \prod_{j=1}^{n}\frac{j+1}{j}=n+1
+    \]
+    for all $n\in\Z^+$.
+    \begin{proof}
+        When $n=1$, the left-hand side is $\frac{2}{1}=2=1+1$, as required.
+
+        Suppose the result holds for some $k\in\Z^+$. Then
+        \begin{align*}
+            \prod_{j=1}^{k+1}\frac{j+1}{j}
+            &=\left(\prod_{j=1}^{k}\frac{j+1}{j}\right)\frac{k+2}{k+1}\\
+            &=(k+1)\frac{k+2}{k+1}\quad\{\text{inductive hypothesis}\}\\
+            &=k+2.
+        \end{align*}
+        Hence the result holds for $k+1$ and so, by induction, for all $n\in\Z^+$.
+    \end{proof}
+\end{example}
+
+We now turn to proofs of divisibility.
 \begin{definition}[Divisibility]
     An integer $m$ is divisible by an integer $n$ if there exists an integer $x$ such that $m=xn$. 
     \label{def:divisibility}
@@ -103,28 +116,28 @@ Note that all the above proof required was substituting the inductive hypothesis
 \begin{exercise}
      Prove that $3\times 5^{2n+1}+2^{3n+1}$ is divisible by 17 for all $n\in\Z^+$. 
 \end{exercise}
-\begin{exercise}
-    \label{ex:induction-conjecture-cubes}
-    Calculate $1^3$, $1^3+2^3$, $1^3+2^3+3^3$ and $1^3+2^3+3^3+4^3$. Use these values to conjecture a formula for $\displaystyle\sum_{i=1}^{n}i^3$ in terms of $n$, and prove your conjecture by induction for all $n\in\Z^+$.
-\end{exercise}
-\begin{exercise}
-    \begin{itemize}
-        \item[(a)] Prove by induction that \[1+\frac{1}{x}+\frac{1}{x^2}+\dots+\frac{1}{x^n}=\frac{x^{n+1}-1}{x^n(x-1)},\,\, n\in \Z^{+},x\neq 0, x\neq 1.\](b) Hence, show that \[1+\frac{1}{11}+\frac{1}{11^2}+\dots+\frac{1}{11^n}<1.1,\,\, n\in\Z^{+}.\]
-    \end{itemize}
-\end{exercise}
-\section{Proofs of matrices}
+
+\section{Proofs involving matrix powers}
 \begin{remark}
+    \label{rem:induction-matrix-multiplication}
+    To find the entry in row $i$ and column $j$ of $AB$, we multiply corresponding entries of row $i$ of $A$ and column $j$ of $B$, then add the products.
+
     Let $A=\begin{bmatrix}
         a_1 & b_1
         \\c_1 & d_1
     \end{bmatrix}$
     and $B=\begin{bmatrix}
-        a_2 & b_2\\c_2 & d_2.
-    \end{bmatrix}$ Then the product of $A$ and $B$, $AB$, is: \[AB=\begin{bmatrix}
+        a_2 & b_2\\c_2 & d_2
+    \end{bmatrix}$. Then \[AB=\begin{bmatrix}
         a_1a_2+b_1c_2 & a_1b_2+b_1d_2 \\c_1a_2+d_1c_2&c_1b_2+d_1d_2
     \end{bmatrix}.\]
     Furthermore, the \emph{determinant} of $A$, denoted $\det{A}$ or $|A|$, is: \[\det{A}=a_1d_1-b_1c_1.\]
 \end{remark}
+For instance, if $M=\begin{bmatrix}2&3\\0&1\end{bmatrix}$, the entry in the first row and second column of $MM$ is $2\cdot 3+3\cdot 1=9$. Thus
+\[
+    M^2=MM=\begin{bmatrix}4&9\\0&1\end{bmatrix}.
+\]
+In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we know $M^k$.
 \begin{example}
     Let $M=\begin{bmatrix}
         2 &3\\0 & 1
@@ -299,7 +312,7 @@ for all $n\in\Z^+$.
     \item[(ii)] Hence, show that $z^3=r^3(\cos3\theta+i\sin3\theta)$. 
     \item[(iii)] Let $n\in\Z^+$. Use induction to prove that $z^n=r^n\operatorname{cis} n\theta$.
 \end{itemize}
-\challengeexercises[\footnote{Challenge exercises incorporate the techniques that you have learnt in this chapter to a highly unfamiliar context. You are not required to complete them; they are merely for those interested.}] 
+\challengeexercises 
 \challengeexercise\label{ex:challenge-well-ordering}
 Provide a proof by induction of the following theorem. 
 \begin{theorem}

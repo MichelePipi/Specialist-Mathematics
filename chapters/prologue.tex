@@ -1,6 +1,24 @@
 \chapter{Prologue}
-Unfortunately, a litany of notational quirks in mathematics are not emphasised enough for students to grasp. Namely, the summation notation $\sum_{i=1}^{n}$ is quite misunderstood by students. In this section, we will closely examine such notation and learn how to understand, interpret, and write clear mathematics. 
+\section{Sets of numbers}
+We begin by recalling some familiar sets of numbers. We write
+\begin{align*}
+    \N &= \{0,1,2,3,\dots\} &&\text{for the natural numbers,}\\
+    \Z^+ &= \{1,2,3,\dots\} &&\text{for the positive integers,}\\
+    \Z &= \{\dots,-2,-1,0,1,2,\dots\} &&\text{for the integers.}
+\end{align*}
+We denote the set of rational numbers by $\Q$ and the set of real numbers by $\R$. We write $x\in A$ to mean that $x$ is an element of the set $A$.
+
+How might we describe the set of all real numbers between $0$ and $1$ inclusive? We cannot list them all. Instead, we use \emph{set-builder notation} and write
+\[
+    A=\{x\in\R : 0\leq x\leq 1\}.
+\]
+We read the colon as \emph{such that}. That is, $A$ is the set of all real numbers $x$ such that $0\leq x\leq 1$. If we restrict $x$ to the integers, we obtain
+\[
+    \{x\in\Z : 0\leq x\leq 1\}=\{0,1\}.
+\]
+
 \section{Sums and Products}
+Unfortunately, a litany of notational quirks in mathematics are not emphasised enough for students to grasp. Namely, the summation notation $\sum_{i=1}^{n}$ is quite misunderstood by students. In this section, we will closely examine such notation and learn how to understand, interpret, and write clear mathematics. 
 Suppose we wish to add the first $100$ positive integers. We could write
 \[
     1+2+3+\dots+100.
