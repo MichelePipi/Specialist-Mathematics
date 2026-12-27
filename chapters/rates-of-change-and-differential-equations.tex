@@ -503,7 +503,7 @@ To approach such problems, we generally apply the following procedure:
 \end{exercise}
 
 \begin{exercise}
-    Consider a wind turbine which consists of three $12$ m blades with a centre hub $O$ positioned $18$ m directly above the ground $A$. The blades rotate anticlockwise at $1.5$ revolutions per minute. Let $B$ denote the tip of a blade, $s$ be the distance between $A$ and $B$, and $\phi$ be $\angle AOB$.
+    Consider a wind turbine which consists of three $12$ m blades with a centre hub $O$ positioned $18$ m directly above the ground $A$. The blades rotate anticlockwise at $1.5$ revolutions per minute. Let $B$ denote the tip of a blade, $s$ be the distance between $A$ and $B$, and $\phi$ be the angle measured anticlockwise from the ray $OA$ to the ray $OB$, in radians. We allow $\phi$ to increase continuously as the blades rotate.
     \begin{figure}[H]
     \centering
     \begin{minipage}[b]{0.42\linewidth}
@@ -596,7 +596,7 @@ To approach such problems, we generally apply the following procedure:
         \item[(a)] Use the cosine rule to show that $s^2=468-432\cos\phi$.
         \item[(b)] Hence show that $\frac{ds}{dt}=\frac{216\sin\phi}{s}\frac{d\phi}{dt}$.
         \item[(c)] State the exact value of $\frac{d\phi}{dt}$ in radians per minute.
-        \item[(d)] Find the exact rate at which the distance $AB$ is changing when $B$ is $24$ m above the ground.
+        \item[(d)] Find the exact rate at which the distance $AB$ is changing when $B$ is $24$ m above the ground, (i) as $B$ is rising and (ii) as $B$ is falling.
     \end{enumerate}
 \end{exercise}
 
@@ -663,17 +663,6 @@ To approach such problems, we generally apply the following procedure:
             \item[(ii)] Hence show that $\frac{d\theta}{dt}=\left(\frac{120}{14400+h^2}\right)\frac{dh}{dt}$.
         \end{enumerate}
         \item[(c)] Hence find the rate at which the angle $\theta$ is changing when $t=4\ln2$ minutes. Give the answer correct to three significant figures. 
-    \end{enumerate}
-\end{exercise}
-
-\begin{exercise}
-    Suppose liquid flows out of the vertex of an initially full inverted cone with base radius $6$ cm and height $12$ cm into an initially empty rectangular tray of horizontal cross-sectional area $20\pi$ cm$^{2}$ at a constant rate of $12\pi$ cm$^3$s$^{-1}$. Assume that all liquid leaving the cone is collected in the tray without loss or overflow. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
-    \begin{enumerate}
-        \item[(a)] Show that the total volume in the system is $V=\frac{1}{12}\pi h^3+20\pi y$. \textit{Hint. Similar triangles}.
-        \item[(b)] Hence show that $\frac{dh}{dt}=-\frac{80}{h^2}\frac{dy}{dt}$.
-        \item[(c)] Let the volume in the rectangular tray be $V_{tray}$. Using the chain rule $\frac{dV_{tray}}{dt}=\frac{dV_{tray}}{dy}\frac{dy}{dt}$ to find $\frac{dh}{dt}$ only in terms of $h$.
-        \item[(d)] Determine how long it takes for the depth of the liquid in the cone to drop to $6$ cm.
-        \item[(e)] Hence show that the height of the liquid in the rectangular tray at this instant is $6.3$ cm.
     \end{enumerate}
 \end{exercise}
 
@@ -1355,7 +1344,14 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
     Super advanced chain rule example 
 \end{example}
 \begin{exercise}
-    
+    Suppose liquid flows out of the vertex of an initially full inverted cone with base radius $6$ cm and height $12$ cm into an initially empty rectangular tray of horizontal cross-sectional area $20\pi$ cm$^{2}$ at a constant rate of $12\pi$ cm$^3$s$^{-1}$. Assume that all liquid leaving the cone is collected in the tray without loss or overflow. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
+    \begin{enumerate}
+        \item[(a)] Show that the total volume in the system is $V=\frac{1}{12}\pi h^3+20\pi y$. \textit{Hint. Similar triangles}.
+        \item[(b)] Hence show that $\frac{dh}{dt}=-\frac{80}{h^2}\frac{dy}{dt}$.
+        \item[(c)] Let the volume in the rectangular tray be $V_{tray}$. Using the chain rule $\frac{dV_{tray}}{dt}=\frac{dV_{tray}}{dy}\frac{dy}{dt}$ to find $\frac{dh}{dt}$ only in terms of $h$.
+        \item[(d)] Determine how long it takes for the depth of the liquid in the cone to drop to $6$ cm.
+        \item[(e)] Hence show that the height of the liquid in the rectangular tray at this instant is $6.3$ cm.
+    \end{enumerate}
 \end{exercise}
 
 \section{Logistic Differential Equation}
