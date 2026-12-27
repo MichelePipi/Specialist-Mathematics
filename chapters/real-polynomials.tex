@@ -1,7 +1,7 @@
 \chapter{Real Polynomials}
 \section{Arithmetic with polynomials}
 \begin{definition}
-    A \emph{real polynomial} is an expression of the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where $n\in\N$ and the coefficients $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+    A \emph{real polynomial} is an expression of the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where $n$ is a non-negative integer and the coefficients $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
 
     If all the coefficients are zero, we obtain the \emph{zero polynomial}. We leave its degree undefined.
     
@@ -198,12 +198,60 @@ Let $P(x)$ be a polynomial and $k\in\C$. Then $k$ is a zero of $P(x)$ if and onl
 \end{theorem}
 \begin{definition}
     \label{def:root-multiplicity}
-    A root $\alpha$ of a non-zero polynomial $P(x)$ has \emph{multiplicity} $m$ if $m$ is the greatest positive integer for which $(x-\alpha)^m$ is a factor of $P(x)$.
+    Let $\alpha$ be a root of a non-zero polynomial $P(x)$. If
+    \[
+        P(x)=(x-\alpha)^mQ(x),
+    \]
+    where $m\in\Z^+$ and $Q(x)$ is a polynomial with $Q(\alpha)\neq 0$, then $\alpha$ occurs exactly $m$ times as a root of $P(x)$. If $m>1$, we call $\alpha$ a \emph{repeated root}.
 \end{definition}
-For instance, $(x-2)^2(x+1)$ has roots $2$ and $-1$ of multiplicities $2$ and $1$ respectively. Counting multiplicity, we list the roots as $2,2,-1$.
+For instance, the roots of $(x-2)^2(x+1)$ are $2,2,-1$. Thus $2$ is a repeated root.
+
+How does this affect the graph of $y=P(x)$? Suppose $P(x)$ is a real polynomial and $a$ is a real zero occurring exactly $m$ times. Then $P(x)=(x-a)^mQ(x)$, where $Q(a)\neq 0$. Since $Q$ is continuous, $Q(x)$ has the same sign as $Q(a)$ for all $x$ sufficiently close to $a$. Hence, as we pass through $a$,
+\begin{itemize}
+    \item if $m$ is odd, $(x-a)^m$ changes sign, so the graph crosses the $x$-axis at $(a,0)$,
+    \item if $m$ is even, $(x-a)^m$ is positive on both sides of $a$, so the graph touches the $x$-axis at $(a,0)$ without crossing it.
+\end{itemize}
+
+\begin{example}
+    \label{example:polynomial-graph-root-multiplicity}
+    Let $P(x)=(x+1)(x-1)^2$. The factor $x+1$ occurs once, so the graph crosses the $x$-axis at $(-1,0)$. The factor $x-1$ occurs twice, so the graph touches the $x$-axis at $(1,0)$. Since $x+1$ is positive near $x=1$, the graph touches the axis from above.
+
+    Further, $P(0)=1$, so the $y$-intercept is $(0,1)$. These intercepts are shown in Figure~\ref{fig:polynomial-graph-root-multiplicity}.
+
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[x=1.45cm,y=.44cm,>=stealth,font=\small]
+            \draw[step=1,gray!30,very thin] (-1.65,-4.2) grid (2.35,5.3);
+            \draw[->] (-1.75,0)--(2.45,0) node[right] {$x$};
+            \draw[->] (0,-4.35)--(0,5.5) node[above] {$y$};
+            \draw[thick,domain=-1.6:2.25,samples=100]
+                plot (\x,{(\x+1)*(\x-1)^2});
+            \foreach \a in {-1,1,2}
+                \draw (\a,.12)--(\a,-.12) node[below] {$\a$};
+            \draw (.045,1)--(-.045,1) node[left] {$1$};
+            \node[below left] at (0,0) {$O$};
+            \node at (1.53,3.65) {$y=P(x)$};
+            \fill (-1,0) circle[radius=1.5pt];
+            \fill (1,0) circle[radius=1.5pt];
+            \fill (0,1) circle[radius=1.5pt];
+        \end{tikzpicture}
+        \caption{The graph crosses the $x$-axis at $x=-1$ and touches it at $x=1$.}
+        \label{fig:polynomial-graph-root-multiplicity}
+    \end{figure}
+\end{example}
+
+\begin{exercise}
+    \label{ex:polynomial-graph-root-multiplicity}
+    Let $Q(x)=-(x+2)^2(x-1)(x-2)$.
+    \begin{itemize}
+        \item[(a)] Find the $x$- and $y$-intercepts of the graph of $y=Q(x)$. State how many times each zero occurs as a root, using the factors of $Q(x)$.
+        \item[(b)] Use the factors to predict where the graph crosses the $x$-axis and where it touches it. At any point where the graph touches the axis, say whether it lies above or below the axis nearby.
+        \item[(c)] Use graphing technology to plot $y=Q(x)$ and check your predictions.
+    \end{itemize}
+\end{exercise}
 
 \begin{proposition}
-    Let $P(x)=ax^2+bx+c$ be a real quadratic polynomial, where $a\neq 0$, with roots $x_1$ and $x_2$ (counting multiplicity). Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
+    Let $P(x)=ax^2+bx+c$ be a real quadratic polynomial, where $a\neq 0$, with roots $x_1$ and $x_2$ (where $x_1=x_2$ for a repeated root). Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
     \label{prop:vieta}
     \begin{proof}
         If $x_1\neq x_2$, the factor theorem implies that $P(x)=(x-x_1)Q(x)$ for some linear polynomial $Q(x)$. Since $P(x_2)=0$ and $x_2-x_1\neq 0$, we have $Q(x_2)=0$. Thus, by the factor theorem and by comparing leading coefficients, $P(x)=a(x-x_1)(x-x_2)$.
@@ -322,12 +370,12 @@ We have arrived at the most aesthetically titled theorem so far, the fundamental
 \end{theorem}
 Note that this may not seem very useful to us yet. However, the fundamental theorem of algebra allows us to prove the following important corollary.
 \begin{corollary}
-    Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, including multiplicity.
+    Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs.
     \begin{proof}
         We prove by induction. Let $P:\C\to\C$, $P(z)=az+b$, $a\neq 0$ be a polynomial of degree $1$. Then $P$ has exactly one root, $z=-b/a$. 
 
-        Now suppose that every polynomial of degree $n$ has exactly $n$ complex roots, counted with multiplicity, and let $P:\C\to\C$ be a polynomial of degree $n+1$. By the fundamental theorem of algebra, there is $\alpha\in\C$ such that $P(\alpha)=0$. By the factor theorem, there is a polynomial $Q$ of degree $n$ such that \[P(z)=(z-\alpha)Q(z).\]
-        By our inductive hypothesis, $Q$ has exactly $n$ roots (counting multiplicity). Multiplying by the linear factor $(z-\alpha)$ contributes exactly one additional root, $\alpha$, even if $\alpha$ is a root of $Q$. Hence $P$ has exactly $n+1$ roots when counting multiplicity. By induction, every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counted with multiplicity. 
+        Now suppose that every polynomial of degree $n$ has exactly $n$ complex roots, counted in this way, and let $P:\C\to\C$ be a polynomial of degree $n+1$. By the fundamental theorem of algebra, there is $\alpha\in\C$ such that $P(\alpha)=0$. By the factor theorem, there is a polynomial $Q$ of degree $n$ such that \[P(z)=(z-\alpha)Q(z).\]
+        By our inductive hypothesis, $Q$ has exactly $n$ roots, counting each root as many times as its corresponding linear factor occurs. Multiplying by the linear factor $(z-\alpha)$ contributes exactly one additional root, $\alpha$, even if $\alpha$ is a root of $Q$. Hence $P$ has exactly $n+1$ roots when counted in this way. By induction, every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. 
     \end{proof}
     \label{col:roots}
 \end{corollary}
@@ -338,13 +386,120 @@ We summarise our results for non-constant real polynomials below.
     \[
         P(x)=a_n\prod_{j=1}^{n}(x-z_j),
     \]
-    where $z_1,\dots,z_n$ are the complex roots of $P(x)$, counted with multiplicity. 
+    where $z_1,\dots,z_n$ are the complex roots of $P(x)$, each listed as many times as its corresponding linear factor occurs. 
     \item[(iii)] Every non-constant real polynomial can be written as a non-zero real constant times a product of monic real factors, each either linear or an irreducible quadratic.
-    \item[(iv)] Every real polynomial of degree $n$ has exactly $n$ complex roots, including multiplicity. 
+    \item[(iv)] Every non-constant real polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. 
     \item[(v)] If $x+yi$, $x,y\in\R$ and $y\neq 0$ is a zero of a real polynomial, then its complex conjugate $x-yi$ is too (Theorem \ref{thm:real-polynomials-conjugate-root}). 
 \end{itemize}
+\begin{example}
+    Say $P:\C\to\C$ is a real cubic polynomial, such that $3$ and $3-i$ are zeros, and $P(0)=2$. First, the complex conjugate root theorem implies $3+i$ is also a zero. Then, the zeros $3\pm i$ have sum $6$ and product $10$. Hence, $(z^2-6z+10)$ is a factor of $P(z)$. Since $3$ is a zero, $(z-3)$ is also a factor of $P(z)$. Hence, since $P$ is a cubic, \[P(z)=a(z-3)(z^2-6z+10)\] for some $a\in\R$. We now employ the constraint $P(0)=2$: \[
+    a(-3)(10)=2\implies a=-1/15.
+    \]
+    Thus $P(z)=-\frac{1}{15}(z-3)(z^2-6z+10).$
+\end{example}
+\begin{example}
+    Suppose $2-2i$ is a zero of the real cubic polynomial $P:\C\to\C$ given by
+    \[
+        P(x)=ax^3-9x^2+ax+56,
+    \]
+    where $a\in\R$. Let us determine $a$ and the other two zeros of $P$.
+
+    By the complex conjugate root theorem (Theorem \ref{thm:real-polynomials-conjugate-root}), $2+2i$ is also a zero of $P$. These two zeros have sum $4$ and product $8$, so $x^2-4x+8$ is a factor of $P(x)$. Since $P$ is a cubic, the quotient must be linear. We may therefore write
+    \begin{align*}
+        ax^3-9x^2+ax+56
+        &=(Ax+B)(x^2-4x+8)\\
+        &=Ax^3+(-4A+B)x^2+(8A-4B)x+8B,
+    \end{align*}
+    for some $A,B\in\R$. Equating coefficients of corresponding powers of $x$, we obtain
+    \[
+        \begin{cases}
+            A=a,\\
+            -4A+B=-9,\\
+            8A-4B=a,\\
+            8B=56.
+        \end{cases}
+    \]
+    From the constant terms, $B=7$. Substituting $A=a$ and $B=7$ into the second equation gives $-4a+7=-9$, so $a=4$. These values also satisfy the third equation, since $8(4)-4(7)=4=a$. Hence
+    \[
+        P(x)=(4x+7)(x^2-4x+8).
+    \]
+    The linear factor vanishes when $x=-\frac{7}{4}$. Thus $a=4$, and the other two zeros of $P$ are $2+2i$ and $-\frac{7}{4}$.
+\end{example}
+\begin{example}
+    \label{ex:cubic-purely-imaginary-zero}
+    Suppose the real cubic polynomial $P:\C\to\C$ given by
+    \[
+        P(x)=3x^3+ax^2+15x-35,
+    \]
+    where $a\in\R$, has a purely imaginary zero. Let us determine $a$ and all three zeros of $P$.
+
+    Although we do not know the value of the purely imaginary zero, we may write it as $bi$ for some $b\in\R$. Since $P(0)\neq 0$, we have $b\neq 0$. By the complex conjugate root theorem, $-bi$ is also a zero of $P$. Thus $P(x)$ has the quadratic factor
+    \[
+        (x-bi)(x+bi)=x^2+b^2.
+    \]
+    Since $P$ is a cubic with leading coefficient $3$, dividing by this monic quadratic factor gives a linear quotient of the form $3x+c$, where $c\in\R$. Hence
+    \begin{align*}
+        3x^3+ax^2+15x-35
+        &=(3x+c)(x^2+b^2)\\
+        &=3x^3+cx^2+3b^2x+cb^2.
+    \end{align*}
+    Equating coefficients of $x^2$, $x$, and the constant terms, respectively, gives
+    \[
+        \begin{cases}
+            c=a,\\
+            3b^2=15,\\
+            cb^2=-35.
+        \end{cases}
+    \]
+    The second equation gives $b^2=5$. Substituting this into the third equation yields $5c=-35$, so $c=-7$ and hence $a=-7$. It follows that
+    \[
+        P(x)=(3x-7)(x^2+5).
+    \]
+    Thus $a=-7$, and the three zeros are $\frac{7}{3}$, $i\sqrt{5}$ and $-i\sqrt{5}$.
+\end{example}
+\begin{exercise}
+    \label{ex:cubic-zeros-and-remainder}
+    A real cubic polynomial $P$ has zeros $3$ and $-2+i$. The remainder when $P(x)$ is divided by $x-1$ is $-40$. Determine $P(x)$ in expanded form.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:quartic-conjugate-factor-coefficients}
+    The polynomial $P(z)=z^4-5z^3+az^2+bz-20$, where $a,b\in\R$, has a zero at $1+2i$. Find the monic quadratic factor associated with this zero and its conjugate. Hence determine $a$, $b$ and the remaining zeros.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:quartic-purely-imaginary-zero}
+    The polynomial $Q(z)=z^4-3z^3+az^2-12z+8$, where $a\in\R$, has a purely imaginary zero. Write this zero as $bi$, where $b>0$. Use the coefficients of $z^3$ and $z$ to determine $b$. Hence find $a$ and factorise $Q(z)$ fully into linear factors over $\C$.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:polynomial-two-conjugate-pairs}
+    Two zeros of a real polynomial are $1+i$ and $-2+i$. Explain why the polynomial cannot be a cubic. Then find the monic real polynomial of least degree with these zeros, giving your answer in expanded form.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:quartic-purely-imaginary-pairs}
+    The polynomial $T(z)=z^4+az^2+36$, where $a\in\R$, has zeros at $bi$ and $2bi$ for some $b>0$. Determine $a$ and $b$, and list all four zeros.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:quartic-reconstruct-quadratic-factors}
+    A monic real quartic $U$ has a zero at $1+i$. Its coefficient of $z^3$ is $2$, and its constant term is $26$.
+    \begin{itemize}
+        \item[(a)] Write $U(z)$ as a product of two monic real quadratic factors, and determine both factors.
+        \item[(b)] Find all the zeros of $U$.
+    \end{itemize}
+\end{exercise}
+
 \newpage 
 \challengeexercises 
+\challengeexercise\label{ex:even-polynomial-conjugate-zeros}
+A real polynomial $R$ satisfies $R(-x)=R(x)$ for every $x\in\C$. It has a zero at $2+i$, and $R(0)=50$.
+\begin{itemize}
+    \item[(a)] Identify three other zeros that $R$ must have. Justify your answer.
+    \item[(b)] Determine the least possible degree of $R$, and find the polynomial of that degree in expanded form.
+\end{itemize} 
+
 \challengeexercise 
 Let $P:\C\to\C$ be a polynomial with complex coefficients, satisfying \[P(z^2)=P(z)^2\] for every $z\in\C$. 
 \begin{itemize}
@@ -352,12 +507,11 @@ Let $P:\C\to\C$ be a polynomial with complex coefficients, satisfying \[P(z^2)=P
     \item[(b)] Under the same assumption, prove that for every positive integer $m$, the equation \[z^{2^m}=\alpha\] has exactly $2^m$ distinct solutions, and that each is a zero of $P$. 
     \item[(c)] Hence, prove that the only polynomials satisfying $P(z^2)=P(z)^2$ are $P(z)=0$ and $P(z)=z^n$, where $n$ is a non-negative integer. 
 \end{itemize}
-\challengeexercise Let $a\in\R$ and consider the polynomial $P_a:\C\to\C$, defined by \[P(z)=z^4-2az^3+(a^2+1)z^2-2az+1.\]
+\challengeexercise Let $a\in\R$ and consider the polynomial $P_a:\C\to\C$, defined by \[P_a(z)=z^4-2az^3+(a^2+1)z^2-2az+1.\]
 \begin{itemize} 
     \item[(a)] Suppose $\zeta$ is a zero of $P_a$. Show that $1/\zeta$ is also a zero.
-    \item[(b)] By considering the expression $P_a/z^2$, show that \[P_a(z)=(z^2-(a-1)z+1)(z^2-(a+1)z+1).\]
+    \item[(b)] By considering the expression $P_a(z)/z^2$, show that \[P_a(z)=(z^2-(a-1)z+1)(z^2-(a+1)z+1).\]
     \item[(c)] Determine the number of distinct real zeros of $P_a$ for all $a\in\R$. 
     \item[(d)] Show that the product of each non-real zero $\zeta$ of $P_a$ and its complex conjugate is $1$.
 \end{itemize}
-\newpage 
 %  FUNCTIONS 

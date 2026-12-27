@@ -1,14 +1,44 @@
 \chapter{Functions}
+\section{Intervals}
+We can write the set $\{x\in\R : 0\leq x\leq 1\}$ more briefly as $[0,1]$. This is an example of \emph{interval notation}.
+\begin{definition}
+    \label{def:real-interval}
+    An \emph{interval} of $\R$ is a set of one of the following forms, where $a,b\in\R$ and $a\leq b$.
+    \begin{align*}
+        (a,b) &= \{x\in\R : a < x < b\}\\
+        [a,b] &= \{x\in\R : a \leq x \leq b\}\\
+        (a,b] &= \{x\in\R : a < x \leq b\}\\
+        [a,b) &= \{x\in\R : a \leq x < b\}\\
+        (a,\infty) &= \{x\in\R : x > a\}\\
+        (-\infty,a) &= \{x\in\R : x < a\}\\
+        [a,\infty) &= \{x\in\R : x \geq a\}\\
+        (-\infty,a] &= \{x\in\R : x \leq a\}\\
+        (-\infty,\infty) &= \R
+    \end{align*}
+\end{definition}
+A square bracket includes the endpoint and a round bracket excludes it. For instance, $(0,1]$ contains $1$ but does not contain $0$. We always use round brackets at $-\infty$ and $\infty$ since neither is a real number.
+\begin{exercise}
+    \label{ex:real-interval-integers}
+    State the set of real numbers between $-10$ and $10$ inclusive in interval notation. State the set of \emph{integers} between $-10$ and $10$ inclusive in any form. 
+\end{exercise}
+
+\section{Relations and functions}
+\begin{definition}
+    \label{def:relation}
+    A \emph{relation} from a set $A$ to a set $B$ is a set of ordered pairs $(x,y)$, where $x\in A$ and $y\in B$.
+\end{definition}
+A relation may pair an element of $A$ with several elements of $B$, or with none at all. For a function, each element of $A$ must be paired with exactly one element of $B$.
 \begin{definition}
     \label{def:function}
     A \emph{function} $f$ consists of three things:
     \begin{enumerate}
         \item a set $A$, called the \emph{domain} of $f$, 
-        \item a set $B$, called the \emph{target} or \emph{codomain} of $f$ (unless otherwise stated, we will assume that the codomain is $\R$).        
-        \item a \emph{rule} that assigns to each element $x$ of $A$ a unique element of $B$. In our work, we will only consider explicit equations as our rule.
+        \item a set $B$, called the \emph{target} or \emph{codomain} of $f$ (unless otherwise stated, we will assume that the codomain is $\R$),
+        \item a \emph{rule} that assigns to each element $x$ of $A$ a unique element of $B$.
     \end{enumerate}
-    We write $f:A\to B$ to indicate that $f$ is a function with domain $A$, to codomain $B$. We say that $f$ is a function from $A$ to $B$.
+    We write $f:A\to B$ to indicate that $f$ is a function from $A$ to $B$.
 \end{definition}
+For instance, consider the function $g:\R\to\R$ defined by $g(x)=x^2$. Each $x\in\R$ has exactly one image, namely $x^2$. On the other hand, $y^2=x$ defines a relation that is not a function of $x$. When $x=1$, both $y=1$ and $y=-1$ satisfy the equation.
 \begin{example}
     Consider the function $f:[-2,2]\to\R$ defined by $f(x)=x^2$. 
     The graph of $f$ is shown in Figure~\ref{fig:function-example}.

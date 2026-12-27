@@ -351,23 +351,23 @@ To approach such problems, we generally apply the following procedure:
 \end{itemize}
 
 \begin{example}
-    A square has side length $x$ cm and area $A$ cm$^2$. The side length of the square is increasing at 3 cm per second.
+    A square has side length $x$ and area $A$. The side length of the square is increasing at $3$ cm per second.
 
     \begin{enumerate}[label=(\alph*)]
         \item State the relationship between $x$ and $A$.
         $$A=x^2$$
         \item Differentiate the relationship with respect to time $t$.
         $$\frac{dA}{dt} = 2x\frac{dx}{dt}$$
-        \item At what rate is the area increasing when the side length is 8cm?
+        \item At what rate is the area increasing when the side length is $8$ cm?
         
         \vspace{0.3em}
         
-        We are already given that $\frac{dx}{dt}=3$ cm$^2$. We are required to find $\frac{dA}{dt}$ at the \textit{particular} instant when $x=8$ cm so substituting all the known values gives $\frac{dA}{dt} = 2\cdot8\cdot3=48$ cm$^2$ per second.
+        We are already given that $\frac{dx}{dt}=3$ cm/s. We are required to find $\frac{dA}{dt}$ at the \textit{particular} instant when $x=8$ cm so substituting all the known values gives $\frac{dA}{dt} = 2\cdot8\cdot3=48$ cm$^2$ per second.
     \end{enumerate}
 \end{example}
 
 \begin{example}
-    Water is poured into a fish tank at a constant rate of 4 cm$^3$s$^{-1}$. The volume, $V$ cm$^3$, of water in the fish tank is given by $V=9\pi h^2 - \frac{2\pi}{3}h^3$ where $h$ is the height of the water in cm and $0\le h\le 6$.
+    Water is poured into a fish tank at a constant rate of 4 cm$^3$ s$^{-1}$. The volume $V$ of water in the fish tank is given by $$V=9\pi h^2 - \frac{2\pi}{3}h^3$$ where $h$ is the height of the water in cm and $0\le h\le 6$.
     
     \begin{enumerate}[label=(\alph*)]
         \item Find $h$ when the volume of water is $72\pi$ cm$^3$.
@@ -479,12 +479,14 @@ To approach such problems, we generally apply the following procedure:
         
         \item Suppose $R=3$ cm and $L=5$ cm, and the wheel rotates at a constant angular velocity of 15 rad/s. It is known that if the speed of the piston exceeds 40 cm/s, then the engine goes into \textit{overload} mode which is unhealthy for its operational lifespan. At the instant when $\theta=\frac{\pi}{2}$ rad, determine whether the engine is in \textit{overload} mode.
 
-        It is clear we are given $R=3$cm, $L=5$cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine is in \textit{overload} mode.
+        It is clear we are given $R=3$ cm, $L=5$ cm, and $\frac{d\theta}{dt}=15$ rad/s. We are required to find $\abs{\frac{dx}{dt}}$ at the instant when $\theta=\frac{\pi}{2}$ and determine if $\abs{\frac{dx}{dt}}>40$ cm/s. We begin by determining $x$ at this instant, thus $5^2=3^2+x^2-2\cdot 3x\cos\frac{\pi}{2}$ and so $x^2=16\Rightarrow x=4$ cm $(x>0)$. Substituting the known values, we get $\frac{dx}{dt}=\left(\frac{3\cdot 4\sin\frac{\pi}{2}}{3\cos\frac{\pi}{2} - 4} \right)\cdot15=-45$cm/s. Since $\abs{\frac{dx}{dt}}=45>40$ cm/s, the engine is in \textit{overload} mode.
     \end{enumerate}
 \end{example}
 
 \begin{exercise}
-    A sphere has radius $r$ mm and surface area $S$ mm$^2$. The radius of the sphere is increasing at $2$ mm per second. At what rate is the surface area increasing when the radius is $5$ mm given that $S=4\pi r^2$?
+    A sphere has radius $r$ and surface area $S$. The radius of the sphere is increasing at $2$ mm per second. Given that 
+    $$S=4\pi r^2,$$
+    find the rate at which the surface area increasing when the radius is $5$ mm.
 \end{exercise}
 
 \begin{exercise}
@@ -500,6 +502,59 @@ To approach such problems, we generally apply the following procedure:
         \item The airspeed is increasing at a rate of 3 m/s$^2$.
     \end{itemize}
     At what rate is the drag force $F_D$ changing at this instant, and is the drag force increasing or decreasing?
+\end{exercise}
+
+\begin{exercise}
+    A water trough has a triangular cross-section that is $4$ m long, $1.5$ m wide across the top, and $1$ m deep. Water is pumped into the trough at a constant rate of $0.3$ m$^3$ min$^{-1}$. Let $w$ be the width of the water surface and $h$ be the depth of the water at time $t$ (seconds). The cross-section of the trough is as shown.
+    
+    \begin{center}
+    \begin{tikzpicture}[
+    >=Latex,
+    trough/.style={gray!70!black, line width=1pt},
+    water/.style={draw=gray!70!black, dashed, fill=gray!15, line width=0.8pt},
+    dim/.style={<->, gray!70!black, line width=0.75pt},
+    endcap/.style={gray!70!black, line width=0.75pt}
+  ]
+
+  % Cross-section coordinates
+  \coordinate (B) at (0,0);
+  \coordinate (TL) at (-1.8,2.4);
+  \coordinate (TR) at (1.8,2.4);
+  \coordinate (WL) at (-1.08,1.44);
+  \coordinate (WR) at (1.08,1.44);
+
+  % Water triangle (dashed top edge)
+  \fill[gray!15] (B) -- (WL) -- (WR) -- cycle;
+  \draw[water] (WL) -- (WR);
+
+  % Trough outline
+  \draw[trough] (B) -- (TL) -- (TR) -- cycle;
+
+  % Split overall width (0.75 m + 0.75 m) above trough with end caps
+  \draw[dim] (-1.8,2.75) -- (0,2.75) node[midway, above=2pt, text=black] {$0.75\,\mathrm{m}$};
+  \draw[dim] (0,2.75) -- (1.8,2.75) node[midway, above=2pt, text=black] {$0.75\,\mathrm{m}$};
+  \draw[endcap] (-1.8,2.63) -- (-1.8,2.87);
+  \draw[endcap] (0,2.63) -- (0,2.87);
+  \draw[endcap] (1.8,2.63) -- (1.8,2.87);
+
+  % Overall height (1 m) outside left with short end caps
+  \draw[dim] (-2.25,0) -- (-2.25,2.4) node[midway, left=2pt, text=black] {$1\,\mathrm{m}$};
+  \draw[endcap] (-2.37,0) -- (-2.13,0);
+  \draw[endcap] (-2.37,2.4) -- (-2.13,2.4);
+
+  % Water width (w) above water surface with short end caps
+  \draw[dim] (-1.08,1.72) -- (1.08,1.72) node[midway, above=2pt, text=black] {$w$};
+  \draw[endcap] (-1.08,1.61) -- (-1.08,1.83);
+  \draw[endcap] (1.08,1.61) -- (1.08,1.83);
+
+  % Water depth (h) closer to the triangle with short end caps
+  \draw[dim] (1.42,0) -- (1.42,1.44) node[midway, right=2pt, text=black] {$h$};
+  \draw[endcap] (1.30,0) -- (1.54,0);
+  \draw[endcap] (1.30,1.44) -- (1.54,1.44);
+
+\end{tikzpicture}
+\end{center}
+How fast is the water level rising when the depth of the water is (a) $0.4$ m and (b) $0.8$ m?
 \end{exercise}
 
 \begin{exercise}
@@ -599,11 +654,11 @@ To approach such problems, we generally apply the following procedure:
         \item[(d)] Find the exact rate at which the distance $AB$ is changing when $B$ is $24$ m above the ground, (i) as $B$ is rising and (ii) as $B$ is falling.
     \end{enumerate}
 \end{exercise}
-
+    
 \begin{exercise}
-    A weather ballon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
+    A weather balloon is released from point $B$ on flat   ground and rises vertically into the air. A tracking station at point $T$ is located $120$ m from $B$ along the horizontal ground. As the ballon ascends, a laser tracker at $T$ tilts upwards to follow it, making an angle $\theta$ with the ground $TB$. The height $h$ (in metres) of the balloon above $B$ after $t$ minutes $(t\ge0)$ is modelled by
     $$h=240\left(1-e^{-0.25t}\right).$$
-    The figure below illustrates the scenario.
+    The diagram below illustrates the scenario.
     \begin{center}
     \begin{tikzpicture}[
     >=Stealth,
@@ -669,7 +724,7 @@ To approach such problems, we generally apply the following procedure:
 \newpage
 \section{Differential Equations}
 We begin our journey exploring differential equations by familiarising ourselves with basic definitions and classifications.
-\subsection{Definitions and classifications}
+\subsection{Definitions and Classifications}
 \begin{enumerate}
     \item[(1)] A \textbf{differential equation} is an equation that relates an unknown function (called the dependent variable) to one or more of its derivatives.
     \item[(2)] An \textbf{ordinary differential equation (ODE)} is a differential equation that contains derivatives with respect to one independent variable (e.g. time).
@@ -680,18 +735,18 @@ $$\frac{dy}{dx}=x^3+2x^2, \qquad \frac{dy}{dx}=y, \qquad \frac{dy}{dx}=\frac{x}{
 \subsection{Solutions to Differential Equations}
 A \textbf{solution} to a differential equation is a function defined on some interval that satisfies the differential equation.
 \begin{example}
-    Verify that $y=4e^{3x}$ is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$
+    Verify that $y=4e^{3x}$ is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$ gives
     $$\frac{dy}{dx}=12e^{3x}.$$
-    Substituting into the differential equation
+    Substituting into the differential equation,
     $$\text{LHS}=12e^{3x}-3\cdot4e^{3x}=12e^{3x}-12e^{3x}=0=\text{RHS}$$
     which is true. So we say that $y=4e^{3x}$ is a solution to the differential equation.
     \label{ex:particular}
 \end{example}
     It may also be shown that $y=2e^{3x}, y=9e^{3x}, y=17e^{3x}$ or even $y=100e^{3x}$ are all solutions to the differential equation in the above example, which are left as exercises to the reader. This poses the question: how many solutions to the differential equation are there? Infinitely many!
 \begin{example}
-    Verify that $y=ce^{3x}$ (for some constant $c\in\mathbb{R}$) is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$
+    Verify that $y=ce^{3x}$ (for some constant $c\in\mathbb{R}$) is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$ gives
     $$\frac{dy}{dx}=3ce^{3x}.$$
-    Substituting into the differential equation
+    Substituting into the differential equation,
     $$\text{LHS}=3ce^{3x}-3ce^{3x}=0=\text{RHS}$$
     which is true. So we say $y=ce^{3x}$ is a solution to the differential equation.
     \label{ex:general}
@@ -711,7 +766,7 @@ The arbitrary constant $c$ implies that there are infinitely many solutions sinc
 For each of the above, state whether it is a general or particular solution.
 \end{exercise}
 \subsection{Solving Different Forms of Differential Equations}
-Now that we can identify, define, and classify differential equations, what do we actually do with them? We solve them! We have already established the meaning of a solution, and so now we will explore the process behind finding those solutions analytically. It is important to understand that equations of the form
+Now that we can identify, define, and classify differential equations, what do we actually do with them? We solve them! We have already established the meaning of a solution, and so now we will explore the analytical process behind finding those solutions. It is important to understand that equations of the form
 $$\frac{dy}{dx}=f(x)$$
 are indeed differential equations which may be solved by $$y=\int f(x)\,dx.$$ More obviously, another form that differential equations may exist in is
 $$\frac{dy}{dx}=g(y)$$ which may be solved by $$\int \frac{1}{g(y)}\,dy = \int\,dx.$$
@@ -781,8 +836,12 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     \begin{enumerate}[label=(\alph*)]
         \item $\frac{dy}{dx}=\frac{x}{y^2}, \quad x,y\ne0$
         \item $\frac{dy}{dx}=y\cos x, \quad x\in\left(0,\frac{\pi}{2}\right), y\ne0$
+        \item $\frac{dy}{dx}=\frac{e^{2x}}{y}, \quad y\ne0$
+        \item $x\frac{dy}{dx}=4y, \quad x>0, y\ne0$
         \item $\frac{dy}{dx}=9x^3e^y, \quad x\ne0$
         \item $y\frac{dy}{dx}=\sec^2x, \quad y\ne0$
+        \item $\frac{dy}{dx}=\frac{\sin x}{\cos y}, \quad y\in\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$
+        \item $\sqrt{x}\frac{dy}{dx}=\frac{1}{y^3}, \quad x>0, y\ne0$
         \item $-3x^2+\frac{dy}{dx}=3x^2y^2, \quad x\ne0$
         \item $(x+1)\frac{dy}{dx}=y(1-x), \quad y>0, x>-1$
     \end{enumerate}
@@ -793,7 +852,11 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     \begin{enumerate}[label=(\alph*)]
         \item $\frac{dy}{dx}=-ky$ for some constant $k$ given that $y(0)=12$
         \item $\frac{dy}{dx}=\frac{\sqrt{y}}{2}$ given that $y(8)=25$.
+        \item $\frac{dy}{dx}=\frac{3x^2}{2y}$ given that $y(1)=4$
+        \item $\frac{dy}{dx}=2xy^2$ given that $y(0)=\frac{1}{3}$
         \item $x\frac{dy}{dx}=-\cos^2y$ given that $y(e^2)=-\frac{\pi}{4}$
+        \item $\frac{dy}{dx}=e^{x-y}$ given that $y(0)=\ln 3$
+        \item $\frac{dy}{dx}=\frac{y\ln x}{x}$ given that $y(1)=5$
         \item $\left(x^2-4x+3\right)\frac{dy}{dx}=(7-x)y^2$ given that $y(2)=\frac{1}{3}$ by first showing that $\frac{7-x}{x^2-4x+3}=-\frac{3}{x-1}+\frac{2}{x-3}$
         \item $1+\frac{dy}{dx}=-y^2$ given that $y(0)=3$ (\textit{Hint:} use the antiderivative of $\frac{1}{1+y^2}$)
         \item $\frac{dy}{dx}=e^xy^2+2ye^x+2e^x$ given that the solution $y(x)$ passes through the origin (\textit{Hint:} show that $y^2+2y+2$ can be written in the form $a+(y+b)^2$ for some constants $a,b$)
@@ -804,7 +867,6 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     A \textbf{slope field} for the differential equation $\frac{dy}{dx}=f(x,y)$ where $f$ is defined on domain $D\subseteq \mathbb{R}^2$ is a graphical representation in the $xy$-plane consisting of short line segments centred at selected grid points $(x_i,y_j)\in D$ each drawn with slope
     $$m_{i,j}=f(x_i,y_j).$$
 \end{definition}
-\newpage
 \begin{example}
     We wish to construct the slope field for $\frac{dy}{dx}=y$ on the grid of points $(x,y)$ where $x$ and $y$ range from $-3$ to 3 in steps of 0.5. To do so, we must calculate the slope at each \textit{desired} point. Since the gradient $\frac{dy}{dx}$ only depends on $y$, we do not need to consider the $x$-coordinates.
     \begin{table}[h]
@@ -812,11 +874,11 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
         \begin{tabular}{c|c}
            $y$  & $\frac{dy}{dx}=y$ \\[4pt]
         \hline
-           3 & 3 \\
-           2.5 & 2.5 \\
-           2 & 2 \\
+           $-3$ & $-3$ \\
+           $-2.5$ & $-2.5$ \\
+           $-2$ & $-2$ \\
            $\vdots$ & $\vdots$ \\
-           $-3$ & $-3$
+           $3$ & $3$
         \end{tabular}
         \label{tab:dy/dx=y}
     \end{table}
@@ -824,66 +886,123 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     \noindent
     Let's take the point $(1,2)$, for instance, and visualise this on the graph. $\frac{dy}{dx}|_{(x,y)=(1,2)}=2$ which means the gradient of the line segment at this point is 2.
     \begin{center}
-  \begin{tikzpicture}[scale=1]
-  % axes
-  \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
-  \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
-
-  % optional tick marks for clarity
-  \foreach \k in {-3,-2,-1,1,2,3} {
-    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\k$};
-    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
-  }
-
-  % slope field: at each point (i,j) the slope is j
-  \foreach \i in {-3,-2.5,...,3} {
-    \foreach \j in {-3,-2.5,...,3} {
-      \draw[blue!70, thick, rotate around={atan(\j):(\i,\j)}]
-        (\i-0.2,\j) -- (\i+0.2,\j);
+  \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = y
+        slopeY(\yval) = \yval;
     }
-  }
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-3.5, 0) -- (3.5, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -3.5) -- (0, 3.5) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
 
-  % highlight the segment at (1, 2) with gradient m = 2
-  \draw[red!80!black, very thick, rotate around={atan(2):(1,2)}]
-    (1-0.25, 2) -- (1+0.25, 2);
-  \fill[red!80!black] (1,2) circle (2pt);
-  \node[above left, red!80!black, font=\small] at (1,2) {$(1,2)$};
-  \end{tikzpicture}
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-3,-2.5,...,3} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \x in {-3,-2,-1,1,2,3} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-3,-2.5,...,3} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-3,-2,-1,1,2,3} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-3,-2.5,...,3} {
+        \foreach \j in {-3,-2.5,...,3} {
+            \pgfmathsetmacro{\m}{slopeY(\j)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
+        }
+    }
+
+    % Highlighted red segment, dot, and label at (1, 2)
+    \pgfmathsetmacro{\angRed}{atan(slopeY(2))}
+    \draw[red!80!black, very thick]
+        ({1 - 0.22*cos(\angRed)}, {2 - 0.22*sin(\angRed)}) --
+        ({1 + 0.22*cos(\angRed)}, {2 + 0.22*sin(\angRed)});
+    \fill[red!80!black] (1, 2) circle (2pt);
+    \node[above left, red!80!black, font=\small] at (1, 2) {$(1,2)$};
+\end{tikzpicture}
 \end{center}
 \end{example}
 Slope fields show the behaviour of the differential equation without the need to solve algebraically. Any solution $y(x)$ to the differential equation is a smooth curve that follows the direction of the line segments, remaining tangent to them at every point along its path. We have already established that a differential equation has infinitely many particular solutions; accordingly, its solution curves form a family of functions that satisfy the slope field. Specifying an initial condition, such as $y(x_0)=y_0$, yields a particular solution curve passing through $(x_0,y_0)$.
 \begin{example}
     The slope field for $\frac{dy}{dx}=y$ is shown below. Sketch the solution curve which passes through $(1,2)$.
     \begin{center}
-  \begin{tikzpicture}[scale=1]
-  % axes
-  \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
-  \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
-
-  % integer tick marks
-  \foreach \k in {-3,-2,-1,1,2,3} {
-    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\k$};
-    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
-  }
-
-  % slope field: at each point (i,j) the slope is j
-  \foreach \i in {-3,-2.5,...,3} {
-    \foreach \j in {-3,-2.5,...,3} {
-      \draw[blue!70, thick, rotate around={atan(\j):(\i,\j)}]
-        (\i-0.2,\j) -- (\i+0.2,\j);
+  \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = y
+        slopeY(\yval) = \yval;
     }
-  }
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-3.5, 0) -- (3.5, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -3.5) -- (0, 3.5) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
 
-  % particular solution y = 2e^(x-1) passing through (1,2)
-  % cropped at y = 3.3 (where x = 1 + ln(1.65) ≈ 1.50) so it stays inside the field
-  \draw[red!80!black, semithick, <->, domain=-3:1.5, samples=100, smooth]
-    plot (\x, {2*exp(\x - 1)});
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-3,-2.5,...,3} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \x in {-3,-2,-1,1,2,3} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
 
-  % mark and label the initial condition (1,2)
-  \fill[red!80!black] (1,2) circle (2.2pt);
-  \node[above left, red!80!black, font=\small] at (1,2) {$(1,2)$};
-  \end{tikzpicture}
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-3,-2.5,...,3} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-3,-2,-1,1,2,3} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-3,-2.5,...,3} {
+        \foreach \j in {-3,-2.5,...,3} {
+            \pgfmathsetmacro{\m}{slopeY(\j)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
+        }
+    }
+
+    % Particular solution y = 2e^(x-1) passing through (1,2)
+    % Cropped at y = 3.3 (where x = 1 + ln(1.65) ≈ 1.50) so it stays inside the field
+    \draw[red!80!black, semithick, <->, domain=-3:1.5, samples=100, smooth]
+        plot (\x, {2*exp(\x - 1)});
+
+    % Mark and label the initial condition (1,2)
+    \fill[red!80!black] (1, 2) circle (2.2pt);
+    \node[above left, red!80!black, font=\small] at (1, 2) {$(1,2)$};
+\end{tikzpicture}
 \end{center}
+This solution curve is the function $y=2e^{x-1}$ which may be found analytically using the methods presented in Section 8.3.3.
 \end{example}
 It is important to note that the solution curve \textbf{does not touch} any line segments except for the one corresponding to its initial condition (that is, (1,2), in the above example).
 \begin{aside}
@@ -894,169 +1013,292 @@ Although understanding how slope fields are constructed is important, greater em
 \begin{example}
     The slope field for $\frac{dy}{dx}=x^2$ is shown below. Sketch the solution curve which passes through $(0,-1)$.
     \begin{center}
-        \begin{tikzpicture}[scale=1]
-        % axes
-        \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
-        \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
-        
-        % integer tick marks
-        \foreach \k in {-3,-2,-1,1,2,3} {
-          \draw (\k, 0.08) -- (\k, -0.08) node[below,       font=\footnotesize] {$\k$};
-          \draw (0.08, \k) -- (-0.08, \k) node[left,    font=\footnotesize] {$\k$};
+        \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = x^2
+        slopeX(\xval) = (\xval)^2;
+    }
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-3.5, 0) -- (3.5, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -3.5) -- (0, 3.5) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-3,-2.5,...,3} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \x in {-3,-2,-1,1,2,3} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-3,-2.5,...,3} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-3,-2,-1,1,2,3} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-3,-2.5,...,3} {
+        \foreach \j in {-3,-2.5,...,3} {
+            \pgfmathsetmacro{\m}{slopeX(\i)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
         }
-        
-        % slope field: at each point (i,j) the slope is i^2
-        \foreach \i in {-3,-2.5,...,3} {
-          \foreach \j in {-3,-2.5,...,3} {
-            \draw[blue!70, thick, rotate around={atan((\i)^2):      (\i,\j)}]
-              (\i-0.2,\j) -- (\i+0.2,\j);
-          }
-        }
-        
-        % particular solution y = x^3/3 - 1 passing through (0,-1)
-        % domain [-1.85, 2.32] keeps y inside [-3.1, 3.16]
-        \draw[
-          red!80!black,
-          semithick,
-          <->,
-          domain=-1.85:2.32,
-          samples=100,
-          smooth,
-          postaction={decorate},
-        ] plot (\x, {(\x)^3 / 3 - 1});
-        
-        % mark and label the initial condition (0,-1)
-        \fill[red!80!black] (0,-1) circle (2pt);
-        \node[below right, red!80!black, font=\small] at (0,-1)     {$(0,-1)$};
-        \end{tikzpicture}
+    }
+
+    % Particular solution y = x^3/3 - 1 passing through (0,-1)
+    % Domain [-1.85, 2.32] keeps y inside [-3.1, 3.16]
+    \draw[
+        red!80!black,
+        semithick,
+        <->,
+        domain=-1.85:2.32,
+        samples=100,
+        smooth,
+        postaction={decorate},
+    ] plot (\x, {(\x)^3 / 3 - 1});
+
+    % Mark and label the initial condition (0,-1)
+    \fill[red!80!black] (0, -1) circle (2pt);
+    \node[below right, red!80!black, font=\small] at (0, -1) {$(0,-1)$};
+\end{tikzpicture}
     \end{center}
 \end{example}
 \begin{example}
 The slope field for $\frac{dy}{dx}=x^2y-xy$ is shown below. Sketch the solution curve which passes through $(0,1)$.
     \begin{center}
-        \begin{tikzpicture}[scale=1]
-        % axes
-        \draw[<->] (-3.5,0) -- (3.5,0) node[right] {$x$};
-        \draw[<->] (0,-3.5) -- (0,3.5) node[above] {$y$};
-        
-        % integer tick marks
-        \foreach \k in {-3,-2,-1,1,2,3} {
-          \draw (\k, 0.08) -- (\k, -0.08) node[below,       font=\footnotesize] {$\k$};
-          \draw (0.08, \k) -- (-0.08, \k) node[left,    font=\footnotesize] {$\k$};
+        \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = x^2 y - x y = x y (x - 1)
+        slopeXY(\xval,\yval) = (\xval)*(\xval)*(\yval) - (\xval)*(\yval);
+    }
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-3.5, 0) -- (3.5, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -3.5) -- (0, 3.5) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-3,-2.5,...,3} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \x in {-3,-2,-1,1,2,3} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-3,-2.5,...,3} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-3,-2,-1,1,2,3} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-3,-2.5,...,3} {
+        \foreach \j in {-3,-2.5,...,3} {
+            \pgfmathsetmacro{\m}{slopeXY(\i,\j)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
         }
-        
-        % slope field: dy/dx = x^2 y - x y = x y (x - 1)
-        \foreach \i in {-3,-2.5,...,3} {
-          \foreach \j in {-3,-2.5,...,3} {
-            \pgfmathsetmacro{\slope}{(\i)*(\i)*(\j) - (\i)*(\j)}
-            \pgfmathsetmacro{\angle}{atan(\slope)}
-            \draw[blue!70, thick, rotate around={\angle:    (\i,\j)}]
-              (\i-0.2,\j) -- (\i+0.2,\j);
-          }
-        }
-        % particular solution through (0,1)
-        \draw[red!80!black, semithick, <->, domain=-2.8:2.2,    samples=100, smooth]
-          plot (\x, {exp((\x)^3/3 - (\x)^2/2)});
-        \fill[red!80!black] (0,1) circle (2pt);
-        \node[above left, red!80!black, font=\small] at (0,1)         {$(0,1)$};
-        \end{tikzpicture}
+    }
+
+    % Particular solution through (0,1)
+    \draw[red!80!black, semithick, <->, domain=-2.8:2.2, samples=100, smooth]
+        plot (\x, {exp((\x)^3/3 - (\x)^2/2)});
+
+    % Mark and label the initial condition (0,1)
+    \fill[red!80!black] (0, 1) circle (2pt);
+    \node[above left, red!80!black, font=\small] at (0, 1) {$(0,1)$};
+\end{tikzpicture}
     \end{center}
 \end{example}
 \newpage
 \begin{exercise}
     The slope field for $\frac{dy}{dx}=2x-1$ is shown below. Sketch the solution curve which passes through $(0,3).$
     \begin{center}
-  \begin{tikzpicture}[scale=1]
-  % axes
-  \draw[<->] (-2.4,0) -- (4.4,0) node[right] {$x$};
-  \draw[<->] (0,-2.4) -- (0,5.4) node[above] {$y$};
-
-  % tick marks
-  \foreach \k in {-2,-1,1,2,3,4} {
-    \draw (\k, 0.1) -- (\k, -0.1) node[below, font=\footnotesize] {$\k$};
-  }
-  \foreach \k in {-2,-1,1,2,3,4,5} {
-    \draw (0.1, \k) -- (-0.1, \k) node[left, font=\footnotesize] {$\k$};
-  }
-
-  % slope field: dy/dx = 2x - 1 on x in [-2, 4], y in [-2, 6]
-  \foreach \i in {-2,-1.5,...,4} {
-    \foreach \j in {-2,-1.5,...,5} {
-      \pgfmathsetmacro{\slope}{2*(\i) - 1}
-      \pgfmathsetmacro{\angle}{atan(\slope)}
-      \draw[blue!70, thick, rotate around={\angle:(\i,\j)}]
-        (\i-0.18,\j) -- (\i+0.18,\j);
+  \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = 2x - 1
+        slopeX(\xval) = 2*(\xval) - 1;
     }
-  }
-  \end{tikzpicture}
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-2.4, 0) -- (4.4, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -2.4) -- (0, 5.4) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-2,-1.5,...,4} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \x in {-2,-1,1,2,3,4} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-2,-1.5,...,5} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-2,-1,1,2,3,4,5} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-2,-1.5,...,4} {
+        \foreach \j in {-2,-1.5,...,5} {
+            \pgfmathsetmacro{\m}{slopeX(\i)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
+        }
+    }
+\end{tikzpicture}
 \end{center}
 \end{exercise}
 \begin{exercise}
     The slope field for $\frac{dy}{dx}=\frac{y(x-1)}{x+2}$ is shown below. Sketch the solution curve which passes through $(1,1).$
     \begin{center}
-    \begin{tikzpicture}[scale=1]
-    % axes
-    \draw[<->] (-4.4,0) -- (4.4,0) node[right] {$x$};
-    \draw[<->] (0,-2.4) -- (0,4.4) node[above] {$y$};
-    
-    % tick marks
-    \foreach \k in {-4,-3,-2,-1,1,2,3,4} {
-      \draw (\k, 0.08) -- (\k, -0.08) node[below,     font=\footnotesize] {$\k$};
+    \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = y(x - 1)/(x + 2)
+        slopeXY(\xval,\yval) = (\yval)*((\xval) - 1) / ((\xval) + 2);
     }
-    \foreach \k in {-2,-1,1,2,3,4} {
-      \draw (0.08, \k) -- (-0.08, \k) node[left,  font=\footnotesize] {$\k$};
-    }
-    
-    % vertical segments along x = -2 to visually indicate undefined dy/dx
-    \foreach \j in {-2,-1.5,...,4} {
-      \draw[blue!70, thick, rotate around={90:(-2,\j)}]
-        (-2-0.18,\j) -- (-2+0.18,\j);
-    }
-    
-    % slope field: dy/dx = y(x - 1)/(x + 2) on x in [-4, 4],  y in [-2, 4]
-    \foreach \i in {-4,-3.5,...,4} {
-      \foreach \j in {-2,-1.5,...,4} {
-        \pgfmathsetmacro{\denom}{(\i) + 2}
-        \pgfmathparse{abs(\denom) > 0.05 ? 1 : 0}
-        \ifnum\pgfmathresult=1
-          \pgfmathsetmacro{\slope}{(\j)*((\i) - 1) / \denom}
-          \pgfmathsetmacro{\angle}{atan(\slope)}
-          \draw[blue!70, thick, rotate around={\angle:    (\i,\j)}]
-            (\i-0.18,\j) -- (\i+0.18,\j);
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-4.4, 0) -- (4.4, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -2.4) -- (0, 4.4) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % x-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \x in {-4,-3.5,...,4} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
         \fi
-      }
     }
-    \end{tikzpicture}
+    \foreach \x in {-4,-3,-2,-1,1,2,3,4} {
+        \draw[thick] (\x, -0.11) -- (\x, 0.11);
+        \node[below=3pt] at (\x, 0) {$\x$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-2,-1.5,...,4} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-2,-1,1,2,3,4} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Vertical segments along x = -2 to visually indicate undefined dy/dx
+    \foreach \j in {-2,-1.5,...,4} {
+        \draw[black!65, line width=0.55pt]
+            (-2, {\j - 0.16}) -- (-2, {\j + 0.16});
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-4,-3.5,...,4} {
+        \foreach \j in {-2,-1.5,...,4} {
+            \pgfmathsetmacro{\denom}{(\i) + 2}
+            \pgfmathparse{abs(\denom) > 0.05 ? 1 : 0}
+            \ifnum\pgfmathresult=1
+                \pgfmathsetmacro{\m}{slopeXY(\i,\j)}
+                \pgfmathsetmacro{\ang}{atan(\m)}
+                \draw[black!65, line width=0.55pt]
+                    ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                    ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
+            \fi
+        }
+    }
+\end{tikzpicture}
     \end{center}
 \end{exercise}
 \newpage
 \begin{exercise}
     The slope field for $\frac{dy}{dx}=y\cos(x)$ is shown below. Sketch the solution curve which passes through $\left(\frac{\pi}{2},3\right).$
     \begin{center}
-  \begin{tikzpicture}[scale=1]
-  % axes
-  \draw[<->] (-4.4,0) -- (4.4,0) node[right] {$x$};
-  \draw[<->] (0,-2.4) -- (0,3.9) node[above] {$y$};
-
-  % tick marks (using multiples of pi/2 on the x-axis for clean trig alignment)
-  \foreach \k/\lbl in {-3.1416/{-\pi}, -1.5708/{-\frac{\pi}{2}}, 1.5708/{\frac{\pi}{2}}, 3.1416/{\pi}} {
-    \draw (\k, 0.08) -- (\k, -0.08) node[below, font=\footnotesize] {$\lbl$};
-  }
-  \foreach \k in {-2,-1,1,2,3} {
-    \draw (0.08, \k) -- (-0.08, \k) node[left, font=\footnotesize] {$\k$};
-  }
-
-  % slope field: dy/dx = y cos(x) on x in [-4, 4], y in [-2, 3.5]
-  % Note: TikZ's cos() takes degrees by default, so cos(\i r) evaluates in radians
-  \foreach \i in {-4,-3.5,...,4} {
-    \foreach \j in {-2,-1.5,...,3.5} {
-      \pgfmathsetmacro{\slope}{(\j)*cos((\i) r)}
-      \pgfmathsetmacro{\angle}{atan(\slope)}
-      \draw[blue!70, thick, rotate around={\angle:(\i,\j)}]
-        (\i-0.18,\j) -- (\i+0.18,\j);
+  \begin{tikzpicture}[
+    >=stealth,
+    scale=1,
+    declare function={
+        % dy/dx = y cos(x)
+        slopeXY(\xval,\yval) = (\yval)*cos((\xval) r);
     }
-  }
-  \end{tikzpicture}
+]
+    % Axes (stealth arrowheads, thick lines, origin label)
+    \draw[<->, thick] (-4.4, 0) -- (4.4, 0) node[right] {$x$};
+    \draw[<->, thick] (0, -2.4) -- (0, 3.9) node[above] {$y$};
+    \node[below left] at (0, 0) {$0$};
+
+    % x-axis ticks and labels (minor every 0.5, major at multiples of pi/2)
+    \foreach \x in {-4,-3.5,...,4} {
+        \ifdim \x pt = 0pt \else
+            \draw (\x, -0.07) -- (\x, 0.07);
+        \fi
+    }
+    \foreach \k/\lbl in {-3.1416/{-\pi}, -1.5708/{-\frac{\pi}{2}}, 1.5708/{\frac{\pi}{2}}, 3.1416/{\pi}} {
+        \draw[thick] (\k, -0.11) -- (\k, 0.11);
+        \node[below=3pt] at (\k, 0) {$\lbl$};
+    }
+
+    % y-axis ticks and labels (minor every 0.5, major every 1)
+    \foreach \y in {-2,-1.5,...,3.5} {
+        \ifdim \y pt = 0pt \else
+            \draw (-0.07, \y) -- (0.07, \y);
+        \fi
+    }
+    \foreach \y in {-2,-1,1,2,3} {
+        \draw[thick] (-0.11, \y) -- (0.11, \y);
+        \node[left=3pt] at (0, \y) {$\y$};
+    }
+
+    % Slope field segments (grey style: black!65, 0.55pt, trigonometric endpoints)
+    \foreach \i in {-4,-3.5,...,4} {
+        \foreach \j in {-2,-1.5,...,3.5} {
+            \pgfmathsetmacro{\m}{slopeXY(\i,\j)}
+            \pgfmathsetmacro{\ang}{atan(\m)}
+            \draw[black!65, line width=0.55pt]
+                ({\i - 0.16*cos(\ang)}, {\j - 0.16*sin(\ang)}) --
+                ({\i + 0.16*cos(\ang)}, {\j + 0.16*sin(\ang)});
+        }
+    }
+\end{tikzpicture}
 \end{center}
 \end{exercise}
 \section{Modelling}
@@ -1066,12 +1308,12 @@ First-order differential equations may be used to model scenarios involving how 
 \vspace{1em}
 
 \noindent
-\textbf{Motivation. } Imagine someone pours a cup of tea at $90^\circ$C on a desk that is in a room with temperature $20^\circ$C and they wish to drink it once it cools down to $60^\circ$C. How long would they have to wait until they drink the tea? 
+\textbf{Motivation. }Imagine someone pours a cup of tea at $90^\circ$C on a desk that is in a room with temperature $20^\circ$C and they wish to drink it once it cools down to $60^\circ$C. How long would they have to wait until they drink the tea? 
 
 \vspace{1em}
 
 \noindent
-\textit{The incorrect approach. } Suppose a thermometer was initially placed in the tea. The person notices that the tea temperature dropped around $3.5^\circ$C after one minute. Now, if we extrapolated this trend of the tea dropping $3.5^\circ$C every minute, the person would have to wait around 8.57 minutes to reach the desired temperature. Following this trend, however, puts the tea at $-15^\circ$C after 30 minutes. This is an absurd result so we know that this model fails.
+\textit{The incorrect approach. }Suppose a thermometer was initially placed in the tea. The person notices that the tea temperature dropped around $3.5^\circ$C after one minute. Now, if we extrapolated this trend of the tea dropping $3.5^\circ$C every minute, the person would have to wait around 8.57 minutes to reach the desired temperature. Following this trend, however, puts the tea at $-15^\circ$C after 30 minutes. This is an absurd result so we know that this model fails and hence the answer obtained is not reliable.
 \begin{center}
 \begin{tikzpicture}
   \begin{axis}[
@@ -1190,7 +1432,7 @@ The reason that this model fails is that the rate depends on the temperature.
 \vspace{1em}
 
 \noindent
-\textit{The correct approach. } To model this scenario correctly, we must consider \textit{Newton's Law of Cooling} which states that \textit{an object's temperature changes at a rate proportional to the temperature difference between the object and its surroundings.} This may be expressed as
+\textit{The correct approach. }To model this scenario correctly, we must consider \textit{Newton's Law of Cooling} which states that \textit{an object's temperature changes at a rate proportional to the temperature difference between the object and its surroundings.} This may be expressed as
 $$\frac{dT}{dt} \propto \left(T-T_S\right)$$
 which gives the differential equation
 $$\frac{dT}{dt}=-k\left(T-T_S\right)$$
