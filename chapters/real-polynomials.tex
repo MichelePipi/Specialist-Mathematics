@@ -1,12 +1,14 @@
 \chapter{Real Polynomials}
 \section{Arithmetic with polynomials}
 \begin{definition}
-    A \emph{real polynomial} is a polynomial of the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where the coefficients $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+    A \emph{real polynomial} is an expression of the form $P(x)=a_nx^n+\dots+a_1x+a_0$, where $n\in\N$ and the coefficients $a_0,\dots,a_n$ are real. If $a_n\neq 0$, we say that $P(x)$ has \emph{degree} $n$. The polynomial $P(x)$ may also be written as $\displaystyle P(x)=\sum_{r=0}^na_rx^r$.
+
+    If all the coefficients are zero, we obtain the \emph{zero polynomial}. We leave its degree undefined.
     
     We may evaluate the same polynomial expression at a complex number $z$ when discussing its complex roots.
 \end{definition}
 \begin{definition}
-    Let $f(x)=ax^2+bx+c$ be a quadratic polynomial, with $a\neq 0$. The discriminant of $f(x)$, denoted $\Delta$, is defined \[\Delta=b^2-4ac.\] If $\Delta>0$, then $f(x)=0$ has exactly two real solutions. If $\Delta=0$, then $f(x)=0$ has exactly one repeated real solution. If $\Delta<0$, then $f(x)=0$ has exactly two non-real complex solutions.
+    Let $f(x)=ax^2+bx+c$ be a quadratic polynomial, where $a,b,c\in\R$ and $a\neq 0$. The discriminant of $f(x)$, denoted $\Delta$, is defined \[\Delta=b^2-4ac.\] If $\Delta>0$, then $f(x)=0$ has exactly two real solutions. If $\Delta=0$, then $f(x)=0$ has exactly one repeated real solution. If $\Delta<0$, then $f(x)=0$ has exactly two non-real complex solutions.
 \end{definition}
 \begin{exercise}
     (a) Show that $x^2+5x+5=0$ has exactly two real solutions \emph{without} determining them. (b) Show that the solutions to $x^2-10x+50=0$ are non-real \emph{without} determining them. 
@@ -21,15 +23,125 @@ Note that standard arithmetic with polynomials applies to the coefficients of ea
 \begin{exercise}
     Let $P(x)$ and $G(x)$ be non-zero polynomials of degree $n$ and $m$ respectively. Prove that the degree of the  product $P(x)G(x)$ is $n+m$. 
 \end{exercise}
+\section{Polynomial Division}
+Having seen how to add and multiply polynomials, we now consider division. As with integers, we may divide one polynomial by another to obtain a quotient and a remainder. Given a polynomial $P(x)$ and a non-zero polynomial $D(x)$, polynomial division gives
+\[
+    P(x)=D(x)Q(x)+R(x),
+\]
+where $Q(x)$ is the \emph{quotient} and $R(x)$ is the \emph{remainder}. Either $R(x)=0$ or the degree of $R(x)$ is less than that of $D(x)$. The procedure for obtaining these polynomials is called \emph{polynomial long division}.
+
+We arrange the dividend $P(x)$ and divisor $D(x)$ in descending powers of $x$, using zero coefficients for missing powers where necessary. If $P(x)=0$ or its degree is less than that of $D(x)$, the quotient is zero and the remainder is $P(x)$. Otherwise, we divide the leading term of the dividend by the leading term of the divisor to obtain the first term of the quotient. We then multiply the divisor by that term, subtract the resulting polynomial and repeat the process with what remains. We stop when the remainder is zero or has degree less than that of the divisor.
+
+\begin{example}
+    Let us divide $2x^4+x^3-5x^2+4$ by $x^2-2$. The first term of the quotient is $2x^4/x^2=2x^2$. Multiplying the divisor by $2x^2$ and subtracting gives $x^3-x^2+4$. We next divide $x^3$ by $x^2$ to obtain $x$, and repeat the process once more to obtain $-1$.
+    \begingroup
+    \renewcommand{\arraystretch}{1.40}
+    \[
+        \begin{array}{@{}r@{\hspace{8pt}}r@{\;}r@{\;}r@{\;}r@{\;}r@{}}
+            &&&2x^2&+x&-1\\
+            \cline{2-6}
+            \multicolumn{1}{@{}r@{\hspace{4pt}}|@{\hspace{4pt}}}{x^2-2}&2x^4&+x^3&-5x^2&+0x&+4\\
+            &2x^4&&-4x^2&&\\
+            \cline{2-6}
+            &&x^3&-x^2&+0x&+4\\
+            &&x^3&&-2x&\\
+            \cline{3-6}
+            &&&-x^2&+2x&+4\\
+            &&&-x^2&&+2\\
+            \cline{4-6}
+            &&&&2x&+2
+        \end{array}
+    \]
+    \endgroup
+    Since the degree of $2x+2$ is less than that of $x^2-2$, the division is complete. Our quotient is $2x^2+x-1$ and our remainder is $2x+2$. We may check the result by expanding the right-hand side of
+    \[
+        2x^4+x^3-5x^2+4
+        =(x^2-2)(2x^2+x-1)+2x+2.
+    \]
+\end{example}
+
+Polynomial long division works for any non-zero divisor, but division by a monic linear polynomial admits a useful shortcut. A polynomial is \emph{monic} if its leading coefficient is $1$. When the divisor is of the form $x-k$, where $k$ is a constant, we can carry out the division using only the coefficients of the dividend. This abbreviated method is called \emph{synthetic division}. At each step, if the leading term is $bx^{j+1}$, subtracting $bx^j(x-k)$ cancels that term and adds $kb$ to the coefficient of $x^j$. Thus, instead of writing out each subtraction in full, we need only multiply by $k$ and add.
+
+To divide a non-constant polynomial by $x-k$ using synthetic division, we write $k$ to the left of a row containing the coefficients of the dividend in descending powers, including a zero for each missing power. We bring the first coefficient down to the bottom row, multiply it by $k$ and place the product beneath the next coefficient. We add the two entries in that column to obtain the next entry of the bottom row, and repeat to the end. All entries in the bottom row except the last are the coefficients of the quotient in descending powers; the final entry is the constant remainder.
+
+\begin{example}
+    Let us divide $3x^3-2x+5$ by $x+2$. Since $x+2=x-(-2)$, we use $k=-2$. The coefficient of $x^2$ in the dividend is zero, so we include it in the first row. Bringing down $3$, we multiply by $-2$ to obtain $-6$, and add this to $0$ to obtain $-6$. Repeating this process gives
+    \[
+        \begin{array}{r|rrr|r}
+            -2 & 3 & 0 & -2 & 5\\
+               &   & -6 & 12 & -20\\
+            \hline
+               & 3 & -6 & 10 & -15
+        \end{array}
+    \]
+    As we are dividing a cubic by a linear polynomial, the quotient is quadratic. Reading the bottom row, we obtain $Q(x)=3x^2-6x+10$ and $R(x)=-15$. Hence
+    \[
+        3x^3-2x+5=(x+2)(3x^2-6x+10)-15.
+    \]
+\end{example}
+\begin{exercise}
+    Using polynomial long division, determine the quotient and remainder for each of the following divisions.
+    \[
+        \begin{array}{@{}l@{\qquad}l@{}}
+            \text{(i)}\; \dfrac{x^2+5x+7}{x+2}
+            & \text{(ii)}\; \dfrac{2x^3+x^2-8x+7}{2x-3} \\[12pt]
+            \text{(iii)}\; \dfrac{x^3-4x+3}{x^2-1}
+            & \text{(iv)}\; \dfrac{3x^4-2x^2+5}{x^2+2} \\[12pt]
+            \text{(v)}\; \dfrac{2x^4+x^3-4x^2+6x-1}{2x^2-x+1}
+            & \text{(vi)}\; \dfrac{2x-5}{x^2+1}
+        \end{array}
+    \]
+\end{exercise}
+\begin{exercise}
+    Using synthetic division, determine the quotient and remainder for each of the following divisions.
+    \[
+        \begin{array}{@{}l@{\qquad}l@{}}
+            \text{(i)}\; \dfrac{x^2-4x+3}{x-1}
+            & \text{(ii)}\; \dfrac{x^3+2x^2-5x+4}{x+1} \\[12pt]
+            \text{(iii)}\; \dfrac{2x^3-3x^2+7}{x-2}
+            & \text{(iv)}\; \dfrac{x^4-5x^2+4}{x+2} \\[12pt]
+            \text{(v)}\; \dfrac{x^5-3x^3+2x-7}{x-1}
+            & \text{(vi)}\; \dfrac{4x^3+x-3}{x-\frac12}
+        \end{array}
+    \]
+\end{exercise}
+\begin{exercise}
+    For each pair of polynomials $P(x)$ and $D(x)$ below, write $P(x)$ in the form
+    \[
+        P(x)=D(x)Q(x)+R(x),
+    \]
+    where $Q(x)$ is the quotient and $R(x)$ is zero or has degree less than that of $D(x)$.
+    \begin{itemize}
+        \item[(i)] $P(x)=x^3+2x^2+x+3$, $D(x)=x+2$.
+        \item[(ii)] $P(x)=4x^3+4x^2-5x+6$, $D(x)=2x-1$.
+        \item[(iii)] $P(x)=x^4-x^3-x^2+9x-7$, $D(x)=x^2+x-2$.
+        \item[(iv)] $P(x)=3x^4-3x^3+5x^2-x+2$, $D(x)=3x^2-1$.
+    \end{itemize}
+\end{exercise}
+\begin{exercise}
+    Let $P(x)=(x+4)(2x^2-x+3)-7$. Without performing long division, determine the quotient and remainder when $P(x)$ is divided by $x+4$.
+\end{exercise}
+\begin{exercise}
+    Let
+    \[
+        G(x)=(x-2)(x+3)(x^2-4x+1)+5x-6.
+    \]
+    Determine the quotient and remainder when $G(x)$ is divided by $(x-2)(x+3)$. Explain why the remainder has the required degree.
+\end{exercise}
+In particular, if the remainder when we divide by $x-k$ is zero, then the original polynomial is a product of $x-k$ and its quotient. We will now examine this relationship more closely.
+
+\section{Zeroes, roots, and factors}
+Although we are primarily concerned with real polynomials, we may also allow the coefficients to be complex. For instance, $x^2+1=(x-i)(x+i)$. Dividing the real polynomial $x^2+1$ by $x-i$ gives the quotient $x+i$.
+
 \begin{definition}
-    Let $P(x)$ be a polynomial. Then $\alpha\in\C$ is a \emph{zero} of the polynomial $P(x)$ if and only if\footnote{`If and only if' means that two statement are logically equivalent. That is, if the statement `A if and only if B' is true, then $B$ is true if $A$ is true, and $A$ is true if $B$ is true.} $P(\alpha)=0$.
+    Let $P(x)$ be a polynomial. Then $\alpha\in\C$ is a \emph{zero} of the polynomial $P(x)$ if and only if\footnote{`If and only if' means that two statements are logically equivalent. That is, if the statement `A if and only if B' is true, then $B$ is true if $A$ is true, and $A$ is true if $B$ is true.} $P(\alpha)=0$.
 
     The \emph{roots} of a polynomial equation are the solutions to the equation $P(x)=0$. That is, $\alpha$ is a root of $P(x)$ if and only if $P(\alpha)=0$. 
 
-    The linear factor $(x-a)$ is a \emph{factor} of the polynomial $P(x)$ if and only if there exists a polynomial $Q(x)$ such that $P(x)=(x-a)Q(x)$. 
+    The linear polynomial $(x-a)$ is a \emph{factor} of the polynomial $P(x)$ if and only if there exists a polynomial $Q(x)$ such that $P(x)=(x-a)Q(x)$. 
 \label{def:factor-theorem}
 \end{definition}
-Definition \ref{def:factor-theorem} allows us to factorise polynomials far more efficiently if we are able to determine the roots of the equation first.
+By the factor theorem, which we will prove shortly, we can use the roots of $P(x)=0$ to factorise $P(x)$.
 \begin{example}
     Let us find the zeros of $x^2+6x+10$. Note that the discriminant $\Delta=6^2-4(1)(10)<0$, meaning the zeros are non-real complex numbers. By the quadratic formula, the zeros are given by \[x=\frac{-6\pm\sqrt{-4}}{2}=-3\pm i.\] Thus the zeros are $-3+i$ and $-3-i$. 
 \end{example}
@@ -58,23 +170,40 @@ Definition \ref{def:factor-theorem} allows us to factorise polynomials far more 
     Let $P(z)$ be a real polynomial of degree $2$ (i.e., a quadratic), and suppose that $a+bi$ is a root of the equation $P(z)=0$, where $a,b\in\R$. Show that $a-bi$, the complex conjugate of $a+bi$, is also a root.
 \end{exercise}
 \begin{theorem}[Remainder theorem]\label{thm:remainder}
-    Let $P(x)$ be a polynomial and $k\in\C$. When $P(x)$ is divided by $x-k$ until a constant remainder $R$ is obtained, then $R=P(k)$. 
+    Let $P(x)$ be a polynomial and $k\in\C$. When we divide $P(x)$ by $x-k$, the remainder is $P(k)$. 
     \begin{proof}
-        This theorem follows directly from the Euclidean division algorithm for polynomials. By Euclidean division, there is a function $q(x)$ and a remainder $r$ such that $P(x)=(x-k)q(x)+r$. Then the degree of $r$ is less than the degree of $x-k$, so $r$ is a constant. Then $P(k)=(k-k)q(k)+r=r.$
+        By polynomial division, we have $P(x)=(x-k)Q(x)+R(x)$, where $R(x)$ is zero or has degree less than $1$. In either case, the remainder is a constant, say $r$. Substituting $x=k$, we obtain
+        \[
+            P(k)=(k-k)Q(k)+r=r.\qedhere
+        \]
     \end{proof}
 \end{theorem}
+\begin{remark}
+    When applying the remainder theorem, it is useful to recognise that for $k,R\in\C$ the following statements are equivalent:
+    \begin{itemize}
+        \item $P(x)=(x-k)Q(x)+R$ for some polynomial $Q(x)$, for all $x\in\C$.
+        \item $P(k)=R$.
+        \item The remainder when $P(x)$ is divided by $x-k$ is $R$.
+    \end{itemize}
+\end{remark}
 \begin{exercise}
     Determine the remainder when the polynomial $x^4+3x^2+3x+3$ is divided by $x-9$. 
 \end{exercise}
 \begin{theorem}[Factor theorem]
 Let $P(x)$ be a polynomial and $k\in\C$. Then $k$ is a zero of $P(x)$ if and only if $(x-k)$ is a factor of $P(x)$. 
 \begin{proof}
-    By Definition \ref{def:factor-theorem}, $k$ is a zero of $P(x)$ if and only if $P(k)=0$ if and only if $R=0$ (Theorem \ref{thm:remainder}) if and only if there is a polynomial $Q(x)$ such that $P(x)=Q(x)(x-k)$. By the definition of a factor, $P(x)=Q(x)(x-k)$ if and only if $(x-k)$ is a factor of $P(x)$. 
+    By the remainder theorem, the remainder when we divide $P(x)$ by $x-k$ is $P(k)$. Thus $k$ is a zero of $P(x)$ if and only if the remainder is zero, that is, if and only if $x-k$ is a factor of $P(x)$. 
 \end{proof}
     \label{thm:factor}
 \end{theorem}
+\begin{definition}
+    \label{def:root-multiplicity}
+    A root $\alpha$ of a non-zero polynomial $P(x)$ has \emph{multiplicity} $m$ if $m$ is the greatest positive integer for which $(x-\alpha)^m$ is a factor of $P(x)$.
+\end{definition}
+For instance, $(x-2)^2(x+1)$ has roots $2$ and $-1$ of multiplicities $2$ and $1$ respectively. Counting multiplicity, we list the roots as $2,2,-1$.
+
 \begin{proposition}
-    Let $P(x)=ax^2+bx+c$ be a real quadratic polynomial, where $a\neq 0$, with roots $x_1$ and $x_2$ (including multiplicity). Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
+    Let $P(x)=ax^2+bx+c$ be a real quadratic polynomial, where $a\neq 0$, with roots $x_1$ and $x_2$ (counting multiplicity). Then $b=-a(x_1+x_2)$ and $c=ax_1x_2$.
     \label{prop:vieta}
     \begin{proof}
         If $x_1\neq x_2$, the factor theorem implies that $P(x)=(x-x_1)Q(x)$ for some linear polynomial $Q(x)$. Since $P(x_2)=0$ and $x_2-x_1\neq 0$, we have $Q(x_2)=0$. Thus, by the factor theorem and by comparing leading coefficients, $P(x)=a(x-x_1)(x-x_2)$.
@@ -94,7 +223,15 @@ Let $P(x)$ be a polynomial and $k\in\C$. Then $k$ is a zero of $P(x)$ if and onl
     \label{thm:real-polynomials-conjugate-root}
     Let $P(x)=a_nx^n+\dots+a_1x+a_0$ be a polynomial, where all $a_n,\dots,a_0\in\R$. If $\zeta\in\C$ is a root of $P$, then its complex conjugate $\bar{\zeta}$ is too (see Definition \ref{def:conjugate}).
     \begin{proof}
-By the definition of a root, we have $P(\zeta)=0$, that is: \[P(\zeta)=a_n\zeta^n+\dots+a_1\zeta+a_0=0.\]It remains to be shown that $P(\bar{\zeta})=0$. We may write $P(\zeta)$ as \[P(\zeta)=\sum_{r=0}^{n}a_r\zeta^r=0.\] Now, \[P(\bar{\zeta})=\sum_{r=0}^{n}a_r(\bar\zeta)^r=\sum_{r=0}^na_r\bar{\zeta ^r}=\sum_{r=0}^n\overline{a_r\zeta^r}=\overline{\sum_{r=0}^na_r\zeta^r}.\] Then, since $\sum_{r=0}^na_r\zeta^r=0$, we have $P(\bar{\zeta})=\bar{0}=0$, so $\bar{\zeta}$ is a root of $P$.
+Since $\zeta$ is a root, $P(\zeta)=0$. Further, since each coefficient $a_r$ is real, $\overline{a_r}=a_r$. Hence,
+        \begin{align*}
+            P(\bar{\zeta})
+            &=\sum_{r=0}^{n}a_r(\bar{\zeta})^r
+            =\sum_{r=0}^{n}\overline{a_r\zeta^r}\\
+            &=\overline{\sum_{r=0}^{n}a_r\zeta^r}
+            =\overline{P(\zeta)}=0.
+        \end{align*}
+        Thus $\bar{\zeta}$ is also a root of $P$.
     \end{proof}
 \end{theorem}
 Theorem \ref{thm:real-polynomials-conjugate-root} allows us to determine a real quadratic factor of a real polynomial when we know one non-real root. If $a+bi$ is a root, where $a,b\in\R$ and $b\neq 0$, then $a-bi$ is a distinct root, and the factor theorem gives the quadratic factor
@@ -107,12 +244,16 @@ Theorem \ref{thm:real-polynomials-conjugate-root} allows us to determine a real 
         z^2-\bigl((-3-i)+(-3+i)\bigr)z+(-3-i)(-3+i)
         &=z^2+6z+10.
     \end{align*}
-    Thus $z^2+6z+10$ is a factor of $G(z)$. Letting the third root be $\alpha$, the factor theorem implies $G(z)=a(z-\alpha)(z^2+6z+10)$, where $a\neq 0$. This is in fact \emph{every} polynomial with roots $-3\pm i$ and $\alpha$. 
+    Thus $z^2+6z+10$ is a factor of $G(z)$. Since $G(z)$ is a real cubic, dividing by this quadratic leaves a real linear quotient. Hence every real cubic with root $-3-i$ is of the form
+    \[
+        G(z)=a(z-\alpha)(z^2+6z+10),
+    \]
+    where $a,\alpha\in\R$ and $a\neq 0$. The third root is therefore real. 
 \end{example} 
 \begin{exercise}
-    (a) Determine \emph{every} quadratic with roots $\pm i$. (b) Determine \emph{all} quartic polynomials with roots $3\pm \sqrt{2}i$ and $-(1+i)$. 
+    (a) Determine \emph{every} real quadratic polynomial with roots $\pm i$. (b) Determine \emph{all} real quartic polynomials with roots $3\pm \sqrt{2}i$ and $-(1+i)$.
 \end{exercise}
-Consider the equation $ax=2x$. When $x\neq 0$, it is clear that $a$ must be equal to $2$. Further, if $ax^2+bx=2x^2+x$, when we must have $a=2$ and $b=1$ when $x\neq 0$. In general, when we are considering a polynomial, we may apply this technique of \emph{equating coefficients} to determine unknown coefficients, which we will illustrate in the following example. 
+Consider the equation $ax=2x$, which holds for all $x\in\R$. Taking any non-zero value of $x$, we see that $a=2$. Further, suppose that $ax^2+bx=2x^2+x$ for all $x\in\R$. Substituting $x=1$ and $x=-1$ gives $a+b=3$ and $a-b=1$, so we must have $a=2$ and $b=1$. In general, when two polynomial expressions are equal for all values of the variable, the coefficients of corresponding powers must be equal. We call this technique \emph{equating coefficients}, which we will illustrate in the following example.
 \begin{example}
     Say $F:\C\to\C$, $F(z)=4z^3+10z^2-z+15=(z+3)(az^2+bz+c)$. Expanding the right-side, we have \begin{align*}
         4z^3+10z^2-z+15&=(z+3)(az^2+bz+c)\\&=az^3+bz^2+cz+3az^2+3bz+3c\\&= az^3+(3a+b)z^2+(3b+c)z+3c.
@@ -122,14 +263,14 @@ Consider the equation $ax=2x$. When $x\neq 0$, it is clear that $a$ must be equa
         a=4,\\3a+b=10,\\3b+c=-1,\\3c=15.
     \end{cases}
     \]
-    The first and last conditions give $a=4$ and $c=5$. Substituting $a$ into $3a+b$, we have $b=10-3a=-2$. Hence, $a=4$, $b=-2$, and $c=5$. 
+    The first and last conditions give $a=4$ and $c=5$. Substituting $a=4$ into $3a+b=10$ gives $b=-2$. These values also satisfy the remaining equation, since $3b+c=3(-2)+5=-1$. Hence, $a=4$, $b=-2$, and $c=5$. 
 \end{example}
 \begin{exercise}
     % \label{}
     Say the equation $2x^2+4x+5=ax^2+(2b-6)x+c$ holds for all $x\in\C$. Determine the constants $a$, $b$, and $c$. 
 \end{exercise}
 \begin{exercise}
-    If each of the following equations hold for all $z\in\C$, determine the value of the unknowns in each equation.
+    For each equation below, determine all pairs $(a,b)$ for which it holds for all $z\in\C$.
     \begin{itemize}
         \item[(i)] $z^4+4=(z^2+az+2)(z^2+bz+2)$. 
         \item[(ii)] $z^4+z^3+z^2-9z-10=(z^2+az+5)(z^2+bz-2)$.
@@ -137,7 +278,86 @@ Consider the equation $ax=2x$. When $x\neq 0$, it is clear that $a$ must be equa
     \end{itemize}
 \end{exercise} 
 \begin{example}
-    Let's consider a more complicated example: if $(z-1)$ is a factor of $P:\C\to\C$, $P(z)=z^3+az^2-6z+4$, how may we determine $a$. How may we then express $P$ as the product of three real factors? First, the definition of a factor implies $P(z)=(z-1)(az^2+bz+c)$, for some $a,b,c\in\R$. Since the coefficient of $z^3$ in $P(z)$ is $1$, we must have $a=1$. Similarly, the constant term in $P(z)$ is $4$, so we must have $-1\times c=4$, that is, $c=-4$. 
-\end{example}
+    Let us consider a more complicated example. If $(z-1)$ is a factor of the real polynomial $P(z)=z^3+az^2-6z+4$, how may we determine $a$ and factorise $P(z)$ into three real linear factors?
 
+    By the factor theorem, $P(1)=0$. Thus
+    \[
+       P(1)= 1+a-6+4=0,
+    \]
+    so $a=1$. Since $(z-1)$ is a factor and the leading coefficient of $P(z)$ is $1$, we may write
+    \begin{align*}
+        z^3+z^2-6z+4&=(z-1)(z^2+bz+c)\\
+        &=z^3+(b-1)z^2+(c-b)z-c.
+    \end{align*}
+    Equating coefficients of $z^2$ and the constant terms, we obtain $b-1=1$ and $-c=4$. Hence $b=2$ and $c=-4$, which also satisfy $c-b=-6$. We have
+    \[
+        P(z)=(z-1)(z^2+2z-4).
+    \]
+    By the quadratic formula, the roots of $z^2+2z-4=0$ are $-1\pm\sqrt{5}$. Thus the required factorisation is
+    \[
+        P(z)=(z-1)(z+1-\sqrt{5})(z+1+\sqrt{5}).
+    \]
+\end{example}
+\begin{definition}
+    \label{def:irreducible-real-quadratic}
+    A real quadratic polynomial is \emph{irreducible over $\R$} if it cannot be written as a product of two real linear factors. This occurs precisely when its discriminant is negative.
+\end{definition}
+\begin{exercise}
+    \label{ex:factorising-real-polynomials}
+    Factorise each of the following fully over $\R$ into linear and irreducible quadratic factors. 
+    \[
+        \begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+            \text{(i)}\; x^2-7x+12 & \text{(ii)}\; x^2-6x+9 & \text{(iii)}\; 2x^2+x-6 \\[12pt]
+            \text{(iv)}\; x^3-4x & \text{(v)}\; x^3-2x^2-5x+6 & \text{(vi)}\; x^3-x^2-4 \\[12pt]
+            \text{(vii)}\; 2x^3-x^2-8x+4 & \text{(viii)}\; x^4-13x^2+36 & \text{(ix)}\; x^4+3x^2-4 \\[12pt]
+            \text{(x)}\; x^4-x^2-4x-4 & \text{(xi)}\; x^4-2x^3+2x-1 & \text{(xii)}\; x^5-x^4-4x+4
+        \end{array}
+    \]
+\end{exercise}
+\section{Fundamental theorem of algebra}
+We have arrived at the most aesthetically titled theorem so far, the fundamental theorem of algebra. A proof of this theorem is beyond the scope of this course. 
+\begin{theorem}[Fundamental theorem of algebra]
+    \label{thm:fta}
+    Every non-constant single-variable polynomial with \emph{complex coefficients}\footnote{This includes real polynomials, as every real number is a complex number.} has \emph{at least one} complex root.  
+\end{theorem}
+Note that this may not seem very useful to us yet. However, the fundamental theorem of algebra allows us to prove the following important corollary.
+\begin{corollary}
+    Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, including multiplicity.
+    \begin{proof}
+        We prove by induction. Let $P:\C\to\C$, $P(z)=az+b$, $a\neq 0$ be a polynomial of degree $1$. Then $P$ has exactly one root, $z=-b/a$. 
+
+        Now suppose that every polynomial of degree $n$ has exactly $n$ complex roots, counted with multiplicity, and let $P:\C\to\C$ be a polynomial of degree $n+1$. By the fundamental theorem of algebra, there is $\alpha\in\C$ such that $P(\alpha)=0$. By the factor theorem, there is a polynomial $Q$ of degree $n$ such that \[P(z)=(z-\alpha)Q(z).\]
+        By our inductive hypothesis, $Q$ has exactly $n$ roots (counting multiplicity). Multiplying by the linear factor $(z-\alpha)$ contributes exactly one additional root, $\alpha$, even if $\alpha$ is a root of $Q$. Hence $P$ has exactly $n+1$ roots when counting multiplicity. By induction, every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counted with multiplicity. 
+    \end{proof}
+    \label{col:roots}
+\end{corollary}
+We summarise our results for non-constant real polynomials below.  
+\begin{itemize}
+    \item[(i)] Every real polynomial of odd degree has at least one real root.
+    \item[(ii)] Every real polynomial $P(x)$ of degree $n$ with leading coefficient $a_n$ may be written as
+    \[
+        P(x)=a_n\prod_{j=1}^{n}(x-z_j),
+    \]
+    where $z_1,\dots,z_n$ are the complex roots of $P(x)$, counted with multiplicity. 
+    \item[(iii)] Every non-constant real polynomial can be written as a non-zero real constant times a product of monic real factors, each either linear or an irreducible quadratic.
+    \item[(iv)] Every real polynomial of degree $n$ has exactly $n$ complex roots, including multiplicity. 
+    \item[(v)] If $x+yi$, $x,y\in\R$ and $y\neq 0$ is a zero of a real polynomial, then its complex conjugate $x-yi$ is too (Theorem \ref{thm:real-polynomials-conjugate-root}). 
+\end{itemize}
+\newpage 
+\challengeexercises 
+\challengeexercise 
+Let $P:\C\to\C$ be a polynomial with complex coefficients, satisfying \[P(z^2)=P(z)^2\] for every $z\in\C$. 
+\begin{itemize}
+    \item[(a)] Suppose $\alpha\neq 0$ is a zero of $P$. Show that the two square roots of $\alpha$ are distinct non-zero zeroes of $P$. 
+    \item[(b)] Under the same assumption, prove that for every positive integer $m$, the equation \[z^{2^m}=\alpha\] has exactly $2^m$ distinct solutions, and that each is a zero of $P$. 
+    \item[(c)] Hence, prove that the only polynomials satisfying $P(z^2)=P(z)^2$ are $P(z)=0$ and $P(z)=z^n$, where $n$ is a non-negative integer. 
+\end{itemize}
+\challengeexercise Let $a\in\R$ and consider the polynomial $P_a:\C\to\C$, defined by \[P(z)=z^4-2az^3+(a^2+1)z^2-2az+1.\]
+\begin{itemize} 
+    \item[(a)] Suppose $\zeta$ is a zero of $P_a$. Show that $1/\zeta$ is also a zero.
+    \item[(b)] By considering the expression $P_a/z^2$, show that \[P_a(z)=(z^2-(a-1)z+1)(z^2-(a+1)z+1).\]
+    \item[(c)] Determine the number of distinct real zeros of $P_a$ for all $a\in\R$. 
+    \item[(d)] Show that the product of each non-real zero $\zeta$ of $P_a$ and its complex conjugate is $1$.
+\end{itemize}
+\newpage 
 %  FUNCTIONS 
