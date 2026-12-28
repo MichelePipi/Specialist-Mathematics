@@ -119,7 +119,7 @@ To divide a non-constant polynomial by $x-k$ using synthetic division, we write 
     \end{itemize}
 \end{exercise}
 \begin{exercise}
-    Let $P(x)=(x+4)(2x^2-x+3)-7$. Without performing long division, determine the quotient and remainder when $P(x)$ is divided by $x+4$.
+    Let $P(x)=(x+4)(2x^2-x+3)-7$. Determine the quotient and remainder when $P(x)$ is divided by $x+4$.
 \end{exercise}
 \begin{exercise}
     Let
@@ -370,12 +370,12 @@ We have arrived at the most aesthetically titled theorem so far, the fundamental
 \end{theorem}
 Note that this may not seem very useful to us yet. However, the fundamental theorem of algebra allows us to prove the following important corollary.
 \begin{corollary}
-    Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs.
+    Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting repeated roots.
     \begin{proof}
         We prove by induction. Let $P:\C\to\C$, $P(z)=az+b$, $a\neq 0$ be a polynomial of degree $1$. Then $P$ has exactly one root, $z=-b/a$. 
 
         Now suppose that every polynomial of degree $n$ has exactly $n$ complex roots, counted in this way, and let $P:\C\to\C$ be a polynomial of degree $n+1$. By the fundamental theorem of algebra, there is $\alpha\in\C$ such that $P(\alpha)=0$. By the factor theorem, there is a polynomial $Q$ of degree $n$ such that \[P(z)=(z-\alpha)Q(z).\]
-        By our inductive hypothesis, $Q$ has exactly $n$ roots, counting each root as many times as its corresponding linear factor occurs. Multiplying by the linear factor $(z-\alpha)$ contributes exactly one additional root, $\alpha$, even if $\alpha$ is a root of $Q$. Hence $P$ has exactly $n+1$ roots when counted in this way. By induction, every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. 
+        By our inductive hypothesis, $Q$ has exactly $n$ roots, counting each repeated root. Multiplying by the linear factor $(z-\alpha)$ contributes exactly one additional root, $\alpha$, even if $\alpha$ is a root of $Q$. Hence $P$ has exactly $n+1$ roots when counted in this way. By induction, every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. 
     \end{proof}
     \label{col:roots}
 \end{corollary}
@@ -492,7 +492,7 @@ We summarise our results for non-constant real polynomials below.
 \end{exercise}
 \moreexercises
 \moreexercise Let $P:\R\to\R$, $P(x)=x^3+x^2+x+1$ and $G:\R\to\R$, $G(x)=3x^4+2x^3+x^2+3$. Determine $P(x)+G(x)$ and $P(x)G(x)$. 
-\moreexercise (a) Show that there are no real solutions to $z^2+z+1=0$ \emph{without} computing them. (b) Determine whether the solutions to $z^2+3z^2+2=0$ are \emph{purely imaginary} without computing them. \emph{Note. Be careful in your justification.}
+\moreexercise (a) Show that there are no real solutions to $z^2+z+1=0$ \emph{without} computing them. (b) Determine whether the solutions to $z^4+3z^2+2=0$ are \emph{purely imaginary} without computing them. \emph{Note. Be careful in your justification.}
 \newpage 
 \challengeexercises 
 \challengeexercise\label{ex:even-polynomial-conjugate-zeros}

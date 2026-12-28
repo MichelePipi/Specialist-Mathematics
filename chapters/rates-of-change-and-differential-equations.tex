@@ -1,7 +1,7 @@
 \chapter{Rates of Change and Differential Equations}
 Many physical systems are most naturally described not by the state of a quantity alone, but by how rapidly that state evolves. This chapter introduces the \textit{differential equation}; an equation linking a quantity to its rate of change. It will explore the methods for constructing and interpreting its solutions. Before solving these equations, however, we must understand the fundamentals of \textit{implicit differentiation} and \textit{related rates}. We will then investigate different forms of differential equations, including those that are \textit{separable}. The chapter will be concluded by exploring the concept of \textit{slope fields} and applying our knowledge to a range of physical problems.
 
-\section{Implicit Differentiation}
+\section{Implicit differentiation}
 \textbf{Motivation. }Suppose we are attempting to find the slope of the tangent to a circle at some point $(x,y)$ on the circle as illustrated in Figure \ref{fig:circle-tangent}.
 \begin{figure}[H]
     \centering
@@ -336,7 +336,7 @@ If both $A(x,y)$ and $B(x,y)$ are zero, this test does not determine the tangent
     \end{minipage}
 \end{exercise}
 
-\section{Related Rates}
+\section{Related rates}
 \textbf{Motivation. }Suppose we have a scenario where we know two variables are mathematically related in such a certain way, and both vary over time (or, generally speaking, with respect to a common parameter). Differentiating this relationship implicitly permits us to establish the relationship between the rates of change of these variables, known as \textit{related rates}.
 
 \vspace{1em}
@@ -721,10 +721,9 @@ How fast is the water level rising when the depth of the water is (a) $0.4$ m an
     \end{enumerate}
 \end{exercise}
 
-\newpage
-\section{Differential Equations}
+\section{Differential equations}
 We begin our journey exploring differential equations by familiarising ourselves with basic definitions and classifications.
-\subsection{Definitions and Classifications}
+\subsection{Definitions and classifications}
 \begin{enumerate}
     \item[(1)] A \textbf{differential equation} is an equation that relates an unknown function (called the dependent variable) to one or more of its derivatives.
     \item[(2)] An \textbf{ordinary differential equation (ODE)} is a differential equation that contains derivatives with respect to one independent variable (e.g. time).
@@ -732,7 +731,7 @@ We begin our journey exploring differential equations by familiarising ourselves
 \end{enumerate}
 In this course, our focus will remain exclusively on \textit{first-order ordinary differential equations} (simply referred to as differential equations). Some examples using $y$ as the dependent variable and $x$ as the independent variable (in other words, $y$ is a function of $x$ or $y=y(x)$) include:
 $$\frac{dy}{dx}=x^3+2x^2, \qquad \frac{dy}{dx}=y, \qquad \frac{dy}{dx}=\frac{x}{2y}, \qquad \sqrt{4-x^2}\frac{dy}{dx}=1-y.$$
-\subsection{Solutions to Differential Equations}
+\subsection{Solutions to differential equations}
 A \textbf{solution} to a differential equation is a function defined on some interval that satisfies the differential equation.
 \begin{example}
     Verify that $y=4e^{3x}$ is a solution to the differential equation $\frac{dy}{dx}-3y=0$. Differentiating $y$ with respect to $x$ gives
@@ -760,12 +759,15 @@ In the previous two examples, we observed two different types of solutions to di
     Verify that
     \begin{enumerate}
         \item[(a)] $y=2x^3-3x^2+5$ is a solution to $\frac{dy}{dx}=6x(x-1)$
-        \item[(b)] $y=\sqrt{x^2+c}$ is a solution to $\frac{dy}{dx}=\frac{x}{y}$ where $c\in\mathbb{R}$
-        \item[(c)] $y=4e^{x^2-3x}$ is a solution to $\frac{dy}{dx}+3y=2xy$
+        \item[(b)] $y=3\sin\left(2x\right)$ is a solution to $\frac{dy}{dx}=6\cos\left(2x\right)$ where $c\in\mathbb{R}$
+        \item[(c)] $y=\sqrt{x^2+c}$ is a solution to $\frac{dy}{dx}=\frac{x}{y}$ where $c\in\mathbb{R}$
+        \item[(d)] $y=4e^{x^2-3x}$ is a solution to $\frac{dy}{dx}+3y=2xy$
     \end{enumerate}
 For each of the above, state whether it is a general or particular solution.
 \end{exercise}
-\subsection{Solving Different Forms of Differential Equations}
+
+\subsection{Solving differential equations}
+\label{sect:solving-diffeq}
 Now that we can identify, define, and classify differential equations, what do we actually do with them? We solve them! We have already established the meaning of a solution, and so now we will explore the analytical process behind finding those solutions. It is important to understand that equations of the form
 $$\frac{dy}{dx}=f(x)$$
 are indeed differential equations which may be solved by $$y=\int f(x)\,dx.$$ More obviously, another form that differential equations may exist in is
@@ -789,6 +791,7 @@ Table \ref{tab:de-summary} summarises solution methods for several forms of diff
     \hline
     \end{tabular}
 \end{table}
+
 Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ with $g(y)$ and $f(x)$ equal to a nonzero constant, respectively.
 \begin{example}
     Find the general solution to $\frac{dy}{dx}=x^3+2x^2$. We simply integrate to obtain
@@ -861,7 +864,9 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
         \item $\frac{dy}{dx}=e^xy^2+2ye^x+2e^x$ given that the solution $y(x)$ passes through the origin (\textit{Hint:} show that $y^2+2y+2$ can be written in the form $a+(y+b)^2$ for some constants $a,b$)
     \end{enumerate}
 \end{exercise}
-\section{Slope Fields}
+
+\newpage
+\section{Slope fields}
 \begin{definition}
     A \textbf{slope field} for the differential equation $\frac{dy}{dx}=f(x,y)$ where $f$ is defined on domain $D\subseteq \mathbb{R}^2$ is a graphical representation in the $xy$-plane consisting of short line segments centred at selected grid points $(x_i,y_j)\in D$ each drawn with slope
     $$m_{i,j}=f(x_i,y_j).$$
@@ -1001,7 +1006,7 @@ Slope fields show the behaviour of the differential equation without the need to
     \node[above left, red!80!black, font=\small] at (1, 2) {$(1,2)$};
 \end{tikzpicture}
 \end{center}
-This solution curve is the function $y=2e^{x-1}$ which may be found analytically using the methods presented in Section 8.3.3.
+This solution curve is the function $y=2e^{x-1}$ which may be found analytically using the methods presented in Section \ref{sect:solving-diffeq}. 
 \end{example}
 It is important to note that the solution curve \textbf{does not touch} any line segments except for the one corresponding to its initial condition (that is, (1,2), in the above example).
 \begin{aside}
@@ -1595,7 +1600,7 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
     \end{enumerate}
 \end{exercise}
 
-\section{Logistic Differential Equation}
+\section{Logistic differential equation}
 We extend our study from Section~\ref{sec:modelling} (Modelling) to a specific type of problem involving \textbf{logistic growth: }a growth pattern where a population (a relatively large quantity of a certain thing) begins to accelerate, then eventually plateaus as it approaches a limiting value. This behaviour is described by the differential equation
 $$\frac{dy}{dt}=k\left(P-y\right)y$$
 where $y$ denotes the quantity of the population, $P>0$ is the carrying capacity, and $k>0$ controls population growth. Further, logistic growth is characterised by the condition that: 
