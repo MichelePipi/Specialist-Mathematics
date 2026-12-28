@@ -450,13 +450,18 @@ By Corollary~\ref{col:roots}, every polynomial of degree $n\in\Z^+$ has precisel
 \[
     z^n=c
 \]
-the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which occurs $n$ times. When $c\neq 0$, there are $n$ distinct roots.
+the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which occurs $n$ times. When $c\neq 0$, there are $n$ distinct roots. There are two typical methods we use to solve such equations: by factorising, or by employing De Moivre's theorem. 
+\begin{example}
+    Let us solve $z^4=1$ using both factorisation and De Moivre's theorem. First, note that $z^4=1$ is equivalent to $z^4-1$, which is a difference of the squares $z^2$ and $1$. Then, since $z^2-1$ and $z^2+1$ are also differences of two squares (the latter of which being $z^2-i^2$), we have: \[z^4-1=(z^2+1)(z^2-1)=(z+i)(z-i)(z+1)(z-1).\] Hence the solutions are $z=i,-i,1,-1$. 
 
-Indeed, if $\alpha$ is an $n$th root of $c\neq 0$, then
-\[
-    z^n-c=(z-\alpha)\sum_{k=0}^{n-1}z^{n-1-k}\alpha^k.
-\]
-Substituting $z=\alpha$ into the quotient gives $n\alpha^{n-1}\neq 0$. Thus $\alpha$ cannot be a repeated root.
+    Let's now solve for $z$ by expressing $1$ in polar form.  
+\end{example}
+
+% Indeed, if $\alpha$ is an $n$th root of $c\neq 0$, then
+% \[
+%     z^n-c=(z-\alpha)\sum_{k=0}^{n-1}z^{n-1-k}\alpha^k.
+% \]
+% Substituting $z=\alpha$ into the quotient gives $n\alpha^{n-1}\neq 0$. Thus $\alpha$ cannot be a repeated root.
 
 \begin{definition}
     Let $n\in\Z^+$. The $n$th roots of unity are the $n$ distinct solutions to the equation
