@@ -446,9 +446,23 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
     Let $z=\cis\theta$, where $\theta\in\R$, and let $n\in\Z$. (a) Prove that $z+1/z=2\cos\theta$. (b) Prove that $z^n+1/z^n=2\cos n\theta$. 
 \end{exercise}
 \section{Roots of complex numbers}
-We have seen in Chapter 4 that every non-constant polynomial of degree $n$ has precisely $n$ roots; we may apply this fact to solving for $z$ in the equation \[z^n=c\]where $c\in\C$. The solutions to this equation are indeed the $n$ $n$th roots of the complex number $c$. 
+By Corollary~\ref{col:roots}, every polynomial of degree $n\in\Z^+$ has precisely $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. For $c\in\C$, we call the solutions to the equation
+\[
+    z^n=c
+\]
+the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which occurs $n$ times. When $c\neq 0$, there are $n$ distinct roots.
+
+Indeed, if $\alpha$ is an $n$th root of $c\neq 0$, then
+\[
+    z^n-c=(z-\alpha)\sum_{k=0}^{n-1}z^{n-1-k}\alpha^k.
+\]
+Substituting $z=\alpha$ into the quotient gives $n\alpha^{n-1}\neq 0$. Thus $\alpha$ cannot be a repeated root.
+
 \begin{definition}
-    The $n$th roots of unity are the $n$ solutions to the equation \[z^n=1.\]
+    Let $n\in\Z^+$. The $n$th roots of unity are the $n$ distinct solutions to the equation
+    \[
+        z^n=1.
+    \]
 \end{definition}
 \moreexercises 
 \moreexercise\label{ex:complex-numbers-nested-square-roots}
