@@ -730,7 +730,7 @@ We begin our journey exploring differential equations by familiarising ourselves
     \item[(2)] An \textbf{ordinary differential equation (ODE)} is a differential equation that contains derivatives with respect to one independent variable (e.g. time).
     \item[(3)] The \textbf{order} of a differential equation refers to the order of the highest derivative in the equation.
 \end{enumerate}
-In this course, our focus will remain exclusively on \textit{first-order ordinary differential equations} (simply referred to as differential equations). Some examples using $y$ as the dependent variable and $x$ as the independent variable (in other words, $y$ is a function of $x$ or $y=f(x)$) include:
+In this course, our focus will remain exclusively on \textit{first-order ordinary differential equations} (simply referred to as differential equations). Some examples using $y$ as the dependent variable and $x$ as the independent variable (in other words, $y$ is a function of $x$ or $y=y(x)$) include:
 $$\frac{dy}{dx}=x^3+2x^2, \qquad \frac{dy}{dx}=y, \qquad \frac{dy}{dx}=\frac{x}{2y}, \qquad \sqrt{4-x^2}\frac{dy}{dx}=1-y.$$
 \subsection{Solutions to Differential Equations}
 A \textbf{solution} to a differential equation is a function defined on some interval that satisfies the differential equation.
@@ -748,13 +748,13 @@ A \textbf{solution} to a differential equation is a function defined on some int
     $$\frac{dy}{dx}=3ce^{3x}.$$
     Substituting into the differential equation,
     $$\text{LHS}=3ce^{3x}-3ce^{3x}=0=\text{RHS}$$
-    which is true. So we say $y=ce^{3x}$ is a solution to the differential equation.
+    which is true. So we say $y=ce^{3x}$ is a solution to the differential equation. The arbitrary constant $c$ implies that there are infinitely many solutions since the value of $c$ can be any real number. 
     \label{ex:general}
 \end{example}
-The arbitrary constant $c$ implies that there are infinitely many solutions since the value of $c$ can be any real number. We observed two different types of solutions in the previous two examples. Differential equations may have
+In the previous two examples, we observed two different types of solutions to differential equations:
 \begin{enumerate}
-    \item[(1)] a solution containing an arbitrary constant called a \textbf{general solution} which is what we call a `family of functions' (e.g. $y=x^2+c$), and
-    \item[(2)] a solution containing no arbitrary constants called a \textbf{particular solution} (e.g. $y=x^2+1$). To find the particular solution, we must be provided with the \textbf{initial condition} of the problem. We then apply the initial condition to the general solution.
+    \item[(1)] a solution containing an arbitrary constant called a \textbf{general solution} forming a `family of functions' (e.g. $y=x^2+c$), and
+    \item[(2)] a solution containing no arbitrary constants called a \textbf{particular solution} (e.g. $y=x^2+1$). To find the particular solution, we apply the \textbf{initial condition} of the problem to the general solution.
 \end{enumerate}
 \begin{exercise}
     Verify that
@@ -773,7 +773,7 @@ $$\frac{dy}{dx}=g(y)$$ which may be solved by $$\int \frac{1}{g(y)}\,dy = \int\,
 Other, rather more complex, differential equations take the form $$\frac{dy}{dx}=\frac{f(x)}{g(y)}$$ which are \textit{variable separable} (or just \textit{separable}). These may be solved by, as the name suggests, separating the variables and then solve by integrating both sides. Thus, 
 $$\int g(y) \,dy=\int f(x)\, dx.$$
 Table \ref{tab:de-summary} summarises solution methods for several forms of differential equations.
-\begin{table}[h]
+\begin{table}[H]
     \centering
     \caption{Solving differential equations}
     \label{tab:de-summary}
@@ -789,10 +789,9 @@ Table \ref{tab:de-summary} summarises solution methods for several forms of diff
     \hline
     \end{tabular}
 \end{table}
-
 Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ with $g(y)$ and $f(x)$ equal to a nonzero constant, respectively.
 \begin{example}
-    Find the general solution to $\frac{dy}{dx}=x^3+2x^2$.
+    Find the general solution to $\frac{dy}{dx}=x^3+2x^2$. We simply integrate to obtain
     $$y=\int x^3+2x^2\,dx = \frac{1}{4}x^4+\frac{2}{3}x^3+c$$
 \end{example}
 \begin{example}
@@ -804,7 +803,7 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     $$e^{\ln\abs{y}}=e^{x+c}$$
     $$\abs{y}=e^x \cdot e^c$$
     $$y=\pm e^c \cdot e^x$$
-    $$y=Ae^x \quad \{A=\pm e^c\}$$
+    $$y=Ae^x \rlap{$\quad \{A=\pm e^c\}$}$$
     Including the solution $y=0$ gives $y=Ae^x$ for any $A\in\R$.
 \end{example}
 \begin{example}
@@ -823,7 +822,7 @@ Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}
     $$\ln\abs{1-y}=-\arcsin{\frac{x}{2}}+c$$
     $$1-y=\pm e^c \cdot e^{-\arcsin{\frac{x}{2}}}$$
     $$y=1\mp e^c\cdot e^{-\arcsin{\frac{x}{2}}}$$
-    $$y=1+Ae^{-\arcsin{\frac{x}{2}}} \quad \{A=\mp e^c\}$$
+    $$y=1+Ae^{-\arcsin{\frac{x}{2}}} \rlap{$\quad \{A=\mp e^c\}$}$$
     which is the general solution. Now we use the condition $y(0)=3$,
     $$1+Ae^{-\arcsin{0}}=3$$
     $$1+A=3$$
