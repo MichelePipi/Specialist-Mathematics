@@ -22,8 +22,8 @@ The three coordinate axes are mutually perpendicular and intersect at the origin
         \draw[->] (0,0,0)--(0,2.5,0) node[right] {$y$};
         \draw[dash pattern=on 1.5pt off 1.5pt,<-] (0,0,-1.6)--(0,0,0);
         \draw[->] (0,0,0)--(0,0,2.5) node[above] {$z$};
-        \draw[thick,->,blue!70!black] (0,0,0)--(1.4,-.7,2) node[above left] {$\mathbf{u}$};
-        \draw[thick,->,blue!70!black] (0,0,0)--(-.5,1.6,2) node[above right] {$\mathbf{v}$};
+        \draw[thick,->,blue!70!black] (0,0,0)--(1.4,-.7,2) node[above left] {$\vect{u}$};
+        \draw[thick,->,blue!70!black] (0,0,0)--(-.5,1.6,2) node[above right] {$\vect{v}$};
         \node[below right] at (0,0,0) {$O$};
     \end{tikzpicture}
     \caption{Two vectors in the three-dimensional Cartesian coordinate system.}
@@ -34,9 +34,9 @@ The three coordinate axes are mutually perpendicular and intersect at the origin
     \label{def:vector-in-three-dimensions}
     A \emph{vector} in three-dimensional space describes the location of a point in three-dimensional space. We represent a vector by a directed line segment, with the length of the segment giving its magnitude and the arrow indicating its direction. A vector whose three components are $a$, $b$ and $c$ is written
     \[
-        \mathbf{v}=\langle a,b,c\rangle.
+        \vect{v}=\vcomp{a,b,c}.
     \]
-    We may represent vectors in unit vector form, using the unit vectors $\mathbf{i}=(1,0,0)$, $\mathbf{j}=(0,1,0)$, and $\mathbf{k}=(0,0,1)$. For instance, we may write $\mathbf{v}=\langle a,b,c\rangle=a\mathbf{i}+b\mathbf{j}+c\mathbf{k}$. 
+    We may represent vectors in unit vector form, using the standard unit vectors $\vect{i}=\vcomp{1,0,0}$, $\vect{j}=\vcomp{0,1,0}$, and $\vect{k}=\vcomp{0,0,1}$. For instance, we may write $\vect{v}=\vcomp{a,b,c}=a\vect{i}+b\vect{j}+c\vect{k}$. 
 \end{definition}
 
 Unlike a point, a vector does not have a fixed position in space. Translating a directed line segment without changing its length or direction does not change the vector it represents. Two vectors are equal if and only if their components are equal.
@@ -44,38 +44,38 @@ Unlike a point, a vector does not have a fixed position in space. Translating a 
 Given two points $A=(x_1,y_1,z_1)$ and $B=(x_2,y_2,z_2)$, the vector from $A$ to $B$ is
 \[
     \overrightarrow{AB}
-    =\langle x_2-x_1,y_2-y_1,z_2-z_1\rangle.
+    =\vcomp{x_2-x_1,y_2-y_1,z_2-z_1}.
 \]
 Indeed, this vector represents the shortest path from the point $A$ to the point $B$. Hence, the order in which we subtract the coordinates is important: $\overrightarrow{BA}=-\overrightarrow{AB}$, as $\overrightarrow{BA}$ is the vector moving from point $B$ to point $A$. 
 
 \begin{definition}
     \label{def:position-vector-3d}
-    The \emph{position vector} of a point $P(x,y,z)$ is the vector from the origin to $P$, namely $\overrightarrow{OP}=\langle x,y,z\rangle$.
+    The \emph{position vector} of a point $P(x,y,z)$ is the vector from the origin to $P$, namely $\overrightarrow{OP}=\vcomp{x,y,z}$.
 \end{definition}
 
 \begin{proposition}
     \label{prop:magnitude-vector-3d}
-    Let $\mathbf{v}=\langle a,b,c\rangle$. The magnitude (or length) of $\mathbf{v}$ is
+    Let $\vect{v}=\vcomp{a,b,c}$. The magnitude (or length) of $\vect{v}$ is
     \[
-        \abs{\mathbf{v}}=\sqrt{a^2+b^2+c^2}.
+        \abs{\vect{v}}=\sqrt{a^2+b^2+c^2}.
     \]
 \end{proposition}
 % \begin{proof}
 %     Consider the point $P=(a,b,c)$, and the point $Q=(a,b,0)$ directly above or below which $P$ lies. By Pythagoras' theorem in the $xy$-plane, the length of $OQ$ is $\sqrt{a^2+b^2}$. Since $PQ$ is perpendicular to the $xy$-plane and has length $\abs{c}$, a second application of Pythagoras' theorem gives
 %     \[
-%         \abs{\mathbf{v}}^2=a^2+b^2+c^2.
+%         \abs{\vect{v}}^2=a^2+b^2+c^2.
 %     \]
 %     Taking the non-negative square root gives the desired result. The formula also holds when $P$ or $Q$ coincides with the origin, or when $P=Q$, by direct substitution.
 % \end{proof} 
 
-The vector $\mathbf{0}=\langle0,0,0\rangle$ is called the \emph{zero vector}. It is the only vector with magnitude zero.\footnote{To see why, suppose $\mathbf{v}=\langle x_1,x_2,x_3\rangle$ were another vector with magnitude zero. Then $|\mathbf{v}|^2=x_1^2+x_2^2+x_3^2=0$; but $x_1^2$, $x_2^2$, $x_3^2\geq 0$, so this sum is zero only if $x_1=x_2=x_3=0$, meaning $\mathbf{v}=\mathbf{0}$. }
+The vector $\vect{0}=\vcomp{0,0,0}$ is called the \emph{zero vector}. It is the only vector with magnitude zero.\footnote{To see why, suppose $\vect{v}=\vcomp{x_1,x_2,x_3}$ were another vector with magnitude zero. Then $|\vect{v}|^2=x_1^2+x_2^2+x_3^2=0$; but $x_1^2$, $x_2^2$, $x_3^2\geq 0$, so this sum is zero only if $x_1=x_2=x_3=0$, meaning $\vect{v}=\vect{0}$. }
 \begin{definition}[Unit vectors]
-Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{unit vector}.
+Any vector $\vect{v}\in\R^3$ satisfying $|\vect{v}|=1$ is called a \emph{unit vector}.
     \label{def:unit-vector}
 \end{definition}
 
 \begin{exercise}
-    Determine the value(s) of $k\in\R$ such that $\langle \sqrt{2}/2,0,k/2\rangle$ is a unit vector. 
+    Determine the value(s) of $k\in\R$ such that $\vcomp{\sqrt{2}/2,0,k/2}$ is a unit vector. 
 \end{exercise}
 
 \begin{example}
@@ -83,8 +83,8 @@ Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{uni
     Let $A=(1,-2,3)$ and $B=(3,1,2)$. Then the vector $\overrightarrow{AB}$ is given by
     \[
         \overrightarrow{AB}
-        =\langle3-1,1-(-2),2-3\rangle
-        =\langle2,3,-1\rangle.
+        =\vcomp{3-1,1-(-2),2-3}
+        =\vcomp{2,3,-1}.
     \]
     The distance between the two points is the magnitude of this vector. Applying Proposition \ref{prop:magnitude-vector-3d}, this is
     \[
@@ -104,13 +104,13 @@ Any vector $\mathbf{v}\in\R^3$ satisfying $|\mathbf{v}|=1$ is called a \emph{uni
     \end{alphlist}
 \end{exercise}
 \begin{exercise}
-    Let $\mathbf{a}=\langle a,b,c\rangle$, where $a,b,c\in\R$ and $\mathbf{a}\ne\mathbf{0}$. Show that $\mathbf{v}=\frac{1}{\abs{\mathbf{a}}}\mathbf{a}$ is a unit vector. We say that $\mathbf{v}$ is the\footnote{This vector is unique.} unit vector \emph{in the direction} of $\mathbf{a}$.
+    Let $\vect{a}=\vcomp{a,b,c}$, where $a,b,c\in\R$ and $\vect{a}\ne\vect{0}$. Show that $\vect{v}=\frac{1}{\abs{\vect{a}}}\vect{a}$ is a unit vector. We say that $\vect{v}$ is the\footnote{This vector is unique.} unit vector \emph{in the direction} of $\vect{a}$.
 \end{exercise}
 \begin{definition}[Scalar product of vectors]
     \label{def:scalar-product}
-    Let $\mathbf{v}_1=\langle x_1,y_1,z_1\rangle$, $\mathbf{v}_2=\langle x_2,y_2,z_2\rangle$. We define the \emph{scalar product} of $\mathbf{v}_1$ and $\mathbf{v}_2$, denoted $\mathbf{v}_1\cdot \mathbf{v}_2$, to be \[\mathbf{v}_1\cdot\mathbf{v}_2=x_1x_2+y_1y_2+z_1z_2.\]
+    Let $\vect{v}_1=\vcomp{x_1,y_1,z_1}$, $\vect{v}_2=\vcomp{x_2,y_2,z_2}$. We define the \emph{scalar product} of $\vect{v}_1$ and $\vect{v}_2$, denoted $\vect{v}_1\cdot \vect{v}_2$, to be \[\vect{v}_1\cdot\vect{v}_2=x_1x_2+y_1y_2+z_1z_2.\]
 \end{definition}
 \begin{exercise}
-    If $\mathbf{a}$, $\mathbf{b}$, and $\mathbf{c}$ are vectors, explain why the expression $\mathbf{a}\cdot\mathbf{b}\cdot\mathbf{c}$ is meaningless. 
+    If $\vect{a}$, $\vect{b}$, and $\vect{c}$ are vectors, explain why the expression $\vect{a}\cdot\vect{b}\cdot\vect{c}$ is meaningless. 
 \end{exercise}
 %  Integration 
