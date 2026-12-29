@@ -119,6 +119,15 @@ $$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}.$$
         \end{minipage} &
     \end{tabular}
 \end{exercise}
+\begin{example}
+    Consider $y=\ln x$. We can use implicit differentiation to show that $\frac{dy}{dx}=\frac{1}{x}$.
+    $$y=\ln x \quad\implies\quad e^y=x$$
+    Differentiating both sides with respect to $x$,
+    $$e^y\frac{dy}{dx}=1 \quad\implies\quad \frac{dy}{dx}=\frac{1}{e^y}=\frac{1}{x}.$$
+\end{example}
+\begin{exercise}
+    If $y=\log_a x$ then use implicit differentiation to show that $\frac{dy}{dx}=\frac{1}{x\ln a}$.
+\end{exercise}
 The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be determined if both the $x$ and $y$ coordinates of the point are known.
 \begin{example}
     Determine the gradient of the tangent to $x^3-y^3=7$ at $y=1.$ We begin by finding the $x$ coordinate of the point of contact by substituting $y=0$ into the equation of the curve, $x^3-1=7$ which gives $x=2$. Now, differentiating with respect to $x$ yields $3x^2-3y\frac{dy}{dx}=0$ and so $\frac{dy}{dx}=x^2/y$. Therefore, the gradient of the tangent at $(2,1)$ is $\frac{dy}{dx}|_{(x,y)=(2,1)}=2^2/1=4$.
@@ -212,7 +221,7 @@ If both $A(x,y)$ and $B(x,y)$ are zero, this test does not determine the tangent
 \begin{example}
     Consider the curve with equation $x^2+2y^2-4y=16$, as shown below.
     \begin{center}
-     \begin{tikzpicture}[scale=0.5, >=stealth, font=\small]
+     \begin{tikzpicture}[scale=0.45, >=stealth, font=\small]
         \draw[step=1,gray!35,very thin] (-5,-3) grid (5,5);
         % Axes
         \draw[<->] (-5.2,0) -- (5.4,0) node[right] {$x$};
@@ -770,29 +779,8 @@ For each of the above, state whether it is a general or particular solution.
 \label{sect:solving-diffeq}
 Now that we can identify, define, and classify differential equations, what do we actually do with them? We solve them! We have already established the meaning of a solution, and so now we will explore the analytical process behind finding those solutions. It is important to understand that equations of the form
 $$\frac{dy}{dx}=f(x)$$
-are indeed differential equations which may be solved by $$y=\int f(x)\,dx.$$ More obviously, another form that differential equations may exist in is
-$$\frac{dy}{dx}=g(y)$$ which may be solved by $$\int \frac{1}{g(y)}\,dy = \int\,dx.$$
-Other, rather more complex, differential equations take the form $$\frac{dy}{dx}=\frac{f(x)}{g(y)}$$ which are \textit{variable separable} (or just \textit{separable}). These may be solved by, as the name suggests, separating the variables and then solve by integrating both sides. Thus, 
+are indeed differential equations which may be solved by $$y=\int f(x)\,dx.$$ Other, rather more complex, differential equations take the form $$\frac{dy}{dx}=\frac{f(x)}{g(y)}$$ which are \textit{variable separable} (or just \textit{separable}). These may be solved by, as the name suggests, separating the variables and then solve by integrating both sides. Thus, 
 $$\int g(y) \,dy=\int f(x)\, dx.$$
-Table \ref{tab:de-summary} summarises solution methods for several forms of differential equations.
-\begin{table}[H]
-    \centering
-    \caption{Solving differential equations}
-    \label{tab:de-summary}
-    \begin{tabular}{|c|c|}
-    \hline
-       Differential equation form  & Method for solving \\[4pt]
-    \hline
-        $\frac{dy}{dx}=f(x)$ & $y=\int f(x)\,dx$ \\[4pt]
-    \hline
-        $\frac{dy}{dx}=g(y)$ & $\int \frac{1}{g(y)}\,dy = \int\,dx$ \\[4pt]
-    \hline
-        $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ & $\int g(y) \,dy=\int f(x)\, dx$ \\[4pt]
-    \hline
-    \end{tabular}
-\end{table}
-
-Note that $\frac{dy}{dx}=f(x)$ and $\frac{dy}{dx}=g(y)$ correspond to $\frac{dy}{dx}=\frac{f(x)}{g(y)}$ with $g(y)$ and $f(x)$ equal to a nonzero constant, respectively.
 \begin{example}
     Find the general solution to $\frac{dy}{dx}=x^3+2x^2$. We simply integrate to obtain
     $$y=\int x^3+2x^2\,dx = \frac{1}{4}x^4+\frac{2}{3}x^3+c$$
@@ -1725,7 +1713,7 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
         \begin{center}
         \begin{tikzpicture}[
             >=stealth,
-            scale=0.85,
+            scale=0.83,
             declare function={
                 % dP/dt = 0.25 * P * (1 - P/60)
                 % x-axis: 0 to 24 -> 0 to 10.08 cm (xscale = 0.42 cm/unit)
@@ -1801,7 +1789,7 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
     \begin{center}
             \begin{tikzpicture}[
                 >=stealth,
-                scale=0.85,
+                scale=0.80,
                 declare function={
                     Tval = 12.834;
                     slope(\y) = -0.08 * \y * (Tval - \y) / Tval * (0.6 /            0.082);

@@ -253,6 +253,16 @@ We may check our result by noting that $\cos\theta$ and $\sin\theta$ have the sa
 \begin{exercise}
     If $z=r\cis\theta$ is a complex number, show that the conjugate of $z$ is given by $\bar{z}=r\cis(-\theta)$.
 \end{exercise}
+\Needspace{12\baselineskip}
+\begin{exercise}
+    \label{ex:de-moivre}
+    Let $z=r\cis\theta=r(\cos\theta+i\sin\theta)$, where $r\geq 0$ and $\theta\in\R$. In this exercise, we will prove the positive integer case of Theorem~\ref{thm:de-moivre}.
+    \begin{itemize}
+        \item[(i)] Show that $z^2=r^2(\cos 2\theta+i\sin 2\theta)$.
+        \item[(ii)] Hence, show that $z^3=r^3(\cos 3\theta+i\sin 3\theta)$.
+        \item[(iii)] Use induction to prove that $z^n=r^n\cis(n\theta)$ for all $n\in\Z^+$.
+    \end{itemize}
+\end{exercise}
 \begin{theorem}[de Moivre's Theorem]
     \label{thm:de-moivre}
     Let $z=r\cis\theta$, where $r>0$ and $\theta\in\R$. Then, for all $n\in\Z$,
@@ -280,6 +290,7 @@ We may check our result by noting that $\cos\theta$ and $\sin\theta$ have the sa
         z^8&=\left(2\cis\frac{\pi}{6}\right)^8=2^8\cis \frac{4\pi}{3} =2^8\left(\cos \frac{4\pi}{3}+i\sin \frac{4\pi}{3}\right)\\&= 2^8\left(-\frac{1}{2}-\frac{\sqrt{3}}{2}i\right)=-2^7-2^7 \sqrt{3} i=-128-128\sqrt{3}i.
     \end{align*} 
 \end{example}
+\Needspace{13\baselineskip}
 \begin{exercise}
     Use de Moivre's theorem to express each of the following in Cartesian form.
     \par\medskip
@@ -458,14 +469,22 @@ the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which 
     \]
     Hence the solutions are $z=i,-i,1,-1$.
 
-    Now let us solve for $z$ using polar form. Recall $1=\cis 0$, and so $1=\cis 2k\pi$, where $k$ is an integer (by Proposition \ref{prop:cis-identities}). Hence, we have \[z^4=1\cis 2k\pi\iff z=1^{1/4}\cis \frac{k\pi}{2}\quad (\text{de Moivre's theorem}).\]
+    Now let us solve for $z$ using polar form. Recall $1=\cis 0$, and so $1=\cis(2k\pi)$ for every $k\in\Z$ (by Proposition~\ref{prop:cis-identities}). Writing $z=r\cis\theta$ with $r>0$, de Moivre's theorem gives $z^4=r^4\cis(4\theta)$. Hence $r^4=1$ and $4\theta=2k\pi$ for some $k\in\Z$, so
+    \[
+        z^4=1\iff z=\cis\left(\frac{k\pi}{2}\right)\text{ for some }k\in\Z.
+    \]
+    Every integer $k$ gives a solution, since
+    \[
+        \left(\cis\left(\frac{k\pi}{2}\right)\right)^4=\cis(2k\pi)=1.
+    \]
+    This does not mean that there are infinitely many distinct roots. Increasing $k$ by $4$ increases the argument by $2\pi$, leaving the complex number unchanged. Thus, every integer $k$ gives the same root as exactly one of $k=0,1,2,3$. We choose these four values because they give the arguments $0,\pi/2,\pi$ and $3\pi/2$, all within one full revolution. Hence the four distinct solutions are $1,i,-1,-i$.
 \end{example}
 
 More generally, let $c=r\cis\phi$, where $r>0$. By de Moivre's theorem, the numbers
 \[
     r^{1/n}\cis\left(\frac{\phi+2k\pi}{n}\right),\quad k=0,1,\ldots,n-1,
 \]
-are all $n$th roots of $c$. Their arguments differ by non-zero multiples of $2\pi/n$ of magnitude less than $2\pi$, so these $n$ roots are distinct. By Corollary~\ref{col:roots}, there are no further roots.
+are all $n$th roots of $c$. As in the example, increasing $k$ by $n$ increases the argument by $2\pi$, so it gives the same root. We therefore choose $k=0,1,\ldots,n-1$. The arguments of any two of these roots differ by a non-zero multiple of $2\pi/n$ of magnitude less than $2\pi$, so the roots are distinct. By Corollary~\ref{col:roots}, there are no further roots.
 
 \begin{definition}
     Let $n\in\Z^+$. The $n$th roots of unity are the $n$ distinct solutions to the equation
@@ -490,7 +509,6 @@ Thus, for example, $z_2=\sqrt{\sqrt{i}}$.
     in terms of $n$, and prove your conjecture by induction.
     \item[(d)] Sketch $z_0,z_1,z_2$ and $z_3$ on an Argand diagram. Which complex number does $z_n$ approach as $n$ increases without bound? Justify your answer.
 \end{itemize}
-\newpage
 \challengeexercises 
 \challengeexercise Let $f:\C\,\backslash\,\{-i\}\to\C$, $f(z)=(z-i)/(z+i)$. 
 \begin{itemize}
@@ -546,5 +564,5 @@ The roots are arranged in anticlockwise order in the schematic Argand diagram be
     \item[(b)] Let $w\in\C$ be arbitrary. Show that \[|w-z_k|^2=|w|^2+1-w\bar{z}_k-\overline{w}z_k.\] Hence, show that \[\sum_{k=0}^{n-1}|w-z_k|^2=n\left(|w|^2+1\right).\]
     \item[(c)] Determine the value of $w$ for which the sum of the squared distances from $w$ to the vertices of the polygon is smallest. Hence, determine the set of points $w$ for which this sum is equal to $5n$. 
 \end{itemize}
-\newpage
+\endchallengeexercises
 %  VECTORS in 3 dimensions
