@@ -253,7 +253,7 @@ We may check our result by noting that $\cos\theta$ and $\sin\theta$ have the sa
 \begin{exercise}
     If $z=r\cis\theta$ is a complex number, show that the conjugate of $z$ is given by $\bar{z}=r\cis(-\theta)$.
 \end{exercise}
-\begin{theorem}[De Moivre's Theorem]
+\begin{theorem}[de Moivre's Theorem]
     \label{thm:de-moivre}
     Let $z=r\cis\theta$, where $r>0$ and $\theta\in\R$. Then, for all $n\in\Z$,
     \[
@@ -281,7 +281,7 @@ We may check our result by noting that $\cos\theta$ and $\sin\theta$ have the sa
     \end{align*} 
 \end{example}
 \begin{exercise}
-    Use De Moivre's theorem to express each of the following in Cartesian form.
+    Use de Moivre's theorem to express each of the following in Cartesian form.
     \par\medskip
     \noindent
     \begin{tabular}{@{}c@{}c@{}c@{}}
@@ -450,18 +450,22 @@ By Corollary~\ref{col:roots}, every polynomial of degree $n\in\Z^+$ has precisel
 \[
     z^n=c
 \]
-the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which occurs $n$ times. When $c\neq 0$, there are $n$ distinct roots. There are two typical methods we use to solve such equations: by factorising, or by employing De Moivre's theorem. 
+the $n$th roots of $c$. When $c=0$, there is only one distinct root, $0$, which occurs $n$ times. When $c\neq 0$, there are $n$ distinct roots. There are two typical methods we use to solve such equations: by factorising, or by employing de Moivre's theorem. 
 \begin{example}
-    Let us solve $z^4=1$ using both factorisation and De Moivre's theorem. First, note that $z^4=1$ is equivalent to $z^4-1$, which is a difference of the squares $z^2$ and $1$. Then, since $z^2-1$ and $z^2+1$ are also differences of two squares (the latter of which being $z^2-i^2$), we have: \[z^4-1=(z^2+1)(z^2-1)=(z+i)(z-i)(z+1)(z-1).\] Hence the solutions are $z=i,-i,1,-1$. 
+    Let us solve $z^4=1$ using both factorisation and de Moivre's theorem. First, note that $z^4=1$ is equivalent to $z^4-1=0$. The expression on the left is a difference of the squares $z^2$ and $1$. Then, since $z^2-1$ and $z^2+1$ are also differences of two squares (the latter being $z^2-i^2$), we have
+    \[
+        z^4-1=(z^2+1)(z^2-1)=(z+i)(z-i)(z+1)(z-1).
+    \]
+    Hence the solutions are $z=i,-i,1,-1$.
 
-    Let's now solve for $z$ by expressing $1$ in polar form.  
+    Now let us solve for $z$ using polar form. Recall $1=\cis 0$, and so $1=\cis 2k\pi$, where $k$ is an integer (by Proposition \ref{prop:cis-identities}). Hence, we have \[z^4=1\cis 2k\pi\iff z=1^{1/4}\cis \frac{k\pi}{2}\quad (\text{de Moivre's theorem}).\]
 \end{example}
 
-% Indeed, if $\alpha$ is an $n$th root of $c\neq 0$, then
-% \[
-%     z^n-c=(z-\alpha)\sum_{k=0}^{n-1}z^{n-1-k}\alpha^k.
-% \]
-% Substituting $z=\alpha$ into the quotient gives $n\alpha^{n-1}\neq 0$. Thus $\alpha$ cannot be a repeated root.
+More generally, let $c=r\cis\phi$, where $r>0$. By de Moivre's theorem, the numbers
+\[
+    r^{1/n}\cis\left(\frac{\phi+2k\pi}{n}\right),\quad k=0,1,\ldots,n-1,
+\]
+are all $n$th roots of $c$. Their arguments differ by non-zero multiples of $2\pi/n$ of magnitude less than $2\pi$, so these $n$ roots are distinct. By Corollary~\ref{col:roots}, there are no further roots.
 
 \begin{definition}
     Let $n\in\Z^+$. The $n$th roots of unity are the $n$ distinct solutions to the equation
@@ -477,7 +481,7 @@ In this exercise, whenever we write $\sqrt{z}$, we mean the square root of $z$ w
 \]
 Thus, for example, $z_2=\sqrt{\sqrt{i}}$.
 \begin{itemize}
-    \item[(a)] Using De Moivre's theorem, determine both solutions of $w^2=i$ in polar form. Hence, determine $z_1$.
+    \item[(a)] Using de Moivre's theorem, determine both solutions of $w^2=i$ in polar form. Hence, determine $z_1$.
     \item[(b)] Determine $z_2$ and $z_3$ in polar form.
     \item[(c)] Conjecture an expression in polar form for
     \[
