@@ -222,13 +222,13 @@ How does this affect the graph of $y=P(x)$? Suppose $P(x)$ is a real polynomial 
         \centering
         \begin{tikzpicture}[x=1.45cm,y=.44cm,>=stealth,font=\small]
             \draw[step=1,gray!30,very thin] (-1.65,-4.2) grid (2.35,5.3);
-            \draw[->] (-1.75,0)--(2.45,0) node[right] {$x$};
+            \draw[->] (-1.9,0)--(2.45,0) node[right] {$x$};
             \draw[->] (0,-4.35)--(0,5.5) node[above] {$y$};
-            \draw[thick,domain=-1.6:2.25,samples=100]
+            \draw[<->, thick,domain=-1.6:2.25,samples=100]
                 plot (\x,{(\x+1)*(\x-1)^2});
             \foreach \a in {-1,1,2}
                 \draw (\a,.12)--(\a,-.12) node[below] {$\a$};
-            \draw (.045,1)--(-.045,1) node[left] {$1$};
+            \draw (.045,1)--(-.045,1) node[above left] {$1$};
             \node[below left] at (0,0) {$O$};
             \node at (1.53,3.65) {$y=P(x)$};
             \fill (-1,0) circle[radius=1.5pt];
@@ -239,7 +239,7 @@ How does this affect the graph of $y=P(x)$? Suppose $P(x)$ is a real polynomial 
         \label{fig:polynomial-graph-root-multiplicity}
     \end{figure}
 \end{example}
-
+\Needspace{12\baselineskip}
 \begin{exercise}
     \label{ex:polynomial-graph-root-multiplicity}
     Let $Q(x)=-(x+2)^2(x-1)(x-2)$.
@@ -354,7 +354,7 @@ Consider the equation $ax=2x$, which holds for all $x\in\R$. Taking any non-zero
     \label{ex:factorising-real-polynomials}
     Factorise each of the following fully over $\R$ into linear and irreducible quadratic factors. 
     \[
-        \begin{array}{@{}l@{\quad}l@{\quad}l@{}}
+        \begin{array}{@{}l@{\enspace}l@{\enspace}l@{}}
             \text{(i)}\; x^2-7x+12 & \text{(ii)}\; x^2-6x+9 & \text{(iii)}\; 2x^2+x-6 \\[12pt]
             \text{(iv)}\; x^3-4x & \text{(v)}\; x^3-2x^2-5x+6 & \text{(vi)}\; x^3-x^2-4 \\[12pt]
             \text{(vii)}\; 2x^3-x^2-8x+4 & \text{(viii)}\; x^4-13x^2+36 & \text{(ix)}\; x^4+3x^2-4 \\[12pt]
@@ -368,7 +368,7 @@ We have arrived at the most aesthetically titled theorem so far, the fundamental
     \label{thm:fta}
     Every non-constant single-variable polynomial with \emph{complex coefficients}\footnote{This includes real polynomials, as every real number is a complex number.} has \emph{at least one} complex root.  
 \end{theorem}
-Note that this may not seem very useful to us yet. However, the fundamental theorem of algebra allows us to prove the following important corollary.
+Note that this may not seem very useful to us yet. However, the fundamental theorem of algebra allows us to prove the following important corollary, that every $n$-degree polynomial has exactly $n$ roots.
 \begin{corollary}
     Every non-constant polynomial of degree $n$ has exactly $n$ complex roots, counting repeated roots.
     \begin{proof}
@@ -493,7 +493,6 @@ We summarise our results for non-constant real polynomials below.
 \moreexercises
 \moreexercise Let $P:\R\to\R$, $P(x)=x^3+x^2+x+1$ and $G:\R\to\R$, $G(x)=3x^4+2x^3+x^2+3$. Determine $P(x)+G(x)$ and $P(x)G(x)$. 
 \moreexercise (a) Show that there are no real solutions to $z^2+z+1=0$ \emph{without} computing them. (b) Determine whether the solutions to $z^4+3z^2+2=0$ are \emph{purely imaginary} without computing them. \emph{Note. Be careful in your justification.}
-\newpage 
 \challengeexercises 
 \challengeexercise\label{ex:even-polynomial-conjugate-zeros}
 A real polynomial $R$ satisfies $R(-x)=R(x)$ for every $x\in\C$. It has a zero at $2+i$, and $R(0)=50$.
@@ -516,4 +515,5 @@ Let $P:\C\to\C$ be a polynomial with complex coefficients, satisfying \[P(z^2)=P
     \item[(c)] Determine the number of distinct real zeros of $P_a$ for all $a\in\R$. 
     \item[(d)] Show that the product of each non-real zero $\zeta$ of $P_a$ and its complex conjugate is $1$.
 \end{itemize}
+\endchallengeexercises
 %  FUNCTIONS 

@@ -11,9 +11,9 @@ Before we introduce the Principle of Induction, it is worthwhile to take some ti
 \end{definition}
 Definition \ref{def:odd-even} is quite obvious, and may not seem useful at first glance. However, we may in fact use it to prove a litany of statements. 
 \begin{example}
-    Let's prove that the product of two odd integers is itself odd.\begin{proof} Let the two integers be $x$ and $y$. Definition \ref{def:odd-even} implies that $x=2n+1$ and $y=2m+1$ for integers $n,m$. Hence, \begin{align*}
-        xy&=(2n+1)(2m+1)\\&=4nm+2m+1+2n\\&=2(2nm+m+n)+1.
-    \end{align*}
+    Let's prove that the product of two odd integers is itself odd.\begin{proof} Let the two integers be $x$ and $y$. Definition \ref{def:odd-even} implies that $x=2n+1$ and $y=2m+1$ for integers $n,m$. Hence, \[
+        xy=(2n+1)(2m+1)=4nm+2m+1+2n=2(2nm+m+n)+1.
+    \]
     Since $n$ and $m$ are integers, their product is also an integer, so the sum $2nm+m+n$ is also an integer. Hence, $xy$ may be written in the form $2a+1$, where $a=2nm+m+n$ is an integer. By Definition \ref{def:odd-even}, $xy$ is odd.
     \end{proof} 
 \end{example}
@@ -33,12 +33,21 @@ Let $P(n)$ be a property defined for $n\in\Z^+$. Suppose that
 \end{itemize}
 Then $P(n)$ is true for all $n\in\Z^+$.
 \end{principle}
-An example of why we cannot just consider the first few cases of a statement arises when considering whether the sequence $a_n=n^2+n+41$ is always prime. Indeed, every integer $n=0,1,\dots,39$, $f(n)$ outputs a prime number. However, $a_{40}=41^2$, forty cases after our base case!
+We may also begin at an integer other than $1$. For instance, to prove that $P(n)$ holds for all $n\in\N$, we first show that $P(0)$ is true. We then show that $P(k)$ implies $P(k+1)$ for every integer $k\geq 0$. The same applies if we are proving $P(n)$ holds for integers $n\geq 2$, with $n=2$ as our base case.
+
+An example of why we cannot just consider the first few cases of a statement arises when considering whether the sequence $a_n=n^2+n+41$ is always prime. Indeed, $a_n$ is prime for every $n=0,1,\dots,39$. However, $a_{40}=41^2$, which is not prime.
+
+\Needspace{6\baselineskip}
+When proving that $P(k+1)$ is true, it is often useful to first write down what we wish to prove. If we are proving an equality, we may try to rearrange one side of the equation so that we can apply our inductive hypothesis. For example, in a sum of $k+1$ terms, separating the last term leaves us with the sum of the first $k$ terms.
 \begin{example}
-    Let us use induction to prove that $1+2+\dots+n=n(n+1)/2$ for $n\in\Z^+$. Let $P(n)$ be the property that $1+2+\dots+n=n(n+1)/2$. This is true for $n=1$, as $1=1(1+1)/2$. Say $1+2+\dots+k=k(k+1)/2$ for some $k\in\Z^+$. Then, for $k+1$, we have \begin{align*}1+2+ \dots+k+(k+1)&=\frac{k(k+1)}{2}+(k+1)\\&=\frac{k(k+1)+2(k+1)}{2}\\&=\frac{(k+1)(k+2)}{2}.\end{align*} That is, $P(k+1)$ holds when $P(k)$ holds. By induction, we see that $P(n)$ holds for all $n\in\Z^+$. 
+    Let us use induction to prove that $1+2+\dots+n=n(n+1)/2$ for $n\in\Z^+$. Let $P(n)$ be the property that $1+2+\dots+n=n(n+1)/2$. This is true for $n=1$, as $1=1(1+1)/2$. Say $1+2+\dots+k=k(k+1)/2$ for some $k\in\Z^+$. Then, for $k+1$, we have \begin{align*}1+2+\dots+k+(k+1)&=\frac{k(k+1)}{2}+(k+1)\;\{\text{inductive hypothesis}\}\\&=\frac{k(k+1)+2(k+1)}{2}\\&=\frac{(k+1)(k+2)}{2}.\end{align*} That is, $P(k+1)$ holds when $P(k)$ holds. By induction, we see that $P(n)$ holds for all $n\in\Z^+$. 
 \end{example}
 \begin{exercise}
-    Prove that $1+3+5+\dots+(2n-1)=n^2$ for $n\in\Z^{+}$.
+    \leavevmode
+    \begin{itemize}[topsep=3pt,itemsep=3pt]
+        \item[(a)] Prove by induction that $1+3+5+\dots+(2n-1)=n^2$ for $n\in\Z^{+}$.
+        \item[(b)] Hence, determine $21+23+25+\dots+199$.
+    \end{itemize}
 \end{exercise}
 \section{Sums, products and divisibility}
 \begin{definition}
@@ -49,14 +58,16 @@ An example of why we cannot just consider the first few cases of a statement ari
     By convention, $0!=1$.
 \end{definition}
 \begin{exercise}
-    Prove that $1\cdot 1!+2\cdot 2!+...+n\cdot n!=(n+1)!-1$ for $n\in\Z^+$.
+    Prove that $1\cdot 1!+2\cdot 2!+\dots+n\cdot n!=(n+1)!-1$ for $n\in\Z^+$.
 \end{exercise}
 \begin{exercise}
     \label{ex:induction-conjecture-cubes}
     Calculate $1^3$, $1^3+2^3$, $1^3+2^3+3^3$ and $1^3+2^3+3^3+4^3$. Use these values to conjecture a formula for $\displaystyle\sum_{i=1}^{n}i^3$ in terms of $n$, and prove your conjecture by induction for all $n\in\Z^+$.
 \end{exercise}
+\Needspace{12\baselineskip}
 \begin{exercise}
-    \begin{itemize}
+    \leavevmode
+    \begin{itemize}[topsep=3pt,itemsep=3pt]
         \item[(a)] Prove by induction that \[1+\frac{1}{x}+\frac{1}{x^2}+\dots+\frac{1}{x^n}=\frac{x^{n+1}-1}{x^n(x-1)},\,\, n\in \Z^{+},x\neq 0, x\neq 1.\]
         \item[(b)] Hence, show that \[1+\frac{1}{11}+\frac{1}{11^2}+\dots+\frac{1}{11^n}<1.1,\,\, n\in\Z^{+}.\]
     \end{itemize}
@@ -89,7 +100,11 @@ We now turn to proofs of divisibility.
     An integer $m$ is divisible by an integer $n$ if there exists an integer $x$ such that $m=xn$. 
     \label{def:divisibility}
 \end{definition}
-As an example, $4$ is divisible by $2$ because $4=2\cdot 2$. This idea may be freely expanded to our strategy of induction. Namely, take the sequence $a_n=6^n+4$ for $n\in\Z^{+}$. Then $a_1=6+4=5\cdot 2$, $a_2=36+4=5\cdot 8$, and so on. Let's prove the following conjecture about the expression $6^n+4$ for $n\in\Z^{+}$:
+As an example, $4$ is divisible by $2$ because $4=2\cdot 2$.
+
+When proving a divisibility result by induction, our aim is to express the quantity in question as an integer multiple of the divisor. To do so, we look for a way to use the expression appearing in our inductive hypothesis. For instance, if our hypothesis involves $6^k$, we may write $6^{k+1}=6\cdot 6^k$.
+
+Let us take the sequence $a_n=6^n+4$ for $n\in\Z^{+}$. Then $a_1=6+4=5\cdot 2$, $a_2=36+4=5\cdot 8$, and so on. Let's prove the following conjecture about the expression $6^n+4$ for $n\in\Z^{+}$:
 \[
 6^n+4\text{ is divisible by }5\text{ for }n\in\Z^{+}. 
 \]
@@ -107,14 +122,19 @@ Note that all the above proof required was substituting the inductive hypothesis
     Let's prove that $5^n+8n+3$ is divisible by $4$ for $n\in\Z^{+}$. 
     \begin{proof}
         Let $P(n)$ be the property that $5^n+8n+3$ is divisible by $4$ for $n\in\Z^{+}$. First, $P(1)$ is true, since $5+8+3=16=4\cdot 4$. As in our previous example, suppose that $5^k+8k+3$ is divisible by $4$ for some $k\in\Z^{+}$. Hence, there is an integer $x$ such that $5^k+8k+3=4x$. Now, \begin{align*}
-            5^{k+1}+8(k+1)+3&=5\cdot 5^k+8k+11\\&= 5(4x-8k-3)+8k+11\quad\{\text{hypothesis}\}\\&= 20x-32k-15+11\\&=4(5x-8k-1).
+            5^{k+1}+8(k+1)+3&=5\cdot 5^k+8k+11\\&= 5(4x-8k-3)+8k+11\;\{\text{\small inductive hypothesis}\}\\&= 20x-32k-15+11\\&=4(5x-8k-1).
         \end{align*}
         Since $x,k\in\Z$, we have $5x-8k-1\in\Z$, so $5^{k+1}+8(k+1)+3$ is divisible by $4$ when $5^k+8k+3$ is too. Hence, $P(k+1)$ is true when $P(k)$ is true. Since $P(1)$ is also true, the Principle of Mathematical Induction implies $P(n)$ is true for all $n\in\Z^{+}$. 
     \end{proof}
 \end{example}
 
+\Needspace{8\baselineskip}
 \begin{exercise}
-     Prove that $3\times 5^{2n+1}+2^{3n+1}$ is divisible by 17 for all $n\in\Z^+$. 
+    \leavevmode
+    \begin{itemize}[topsep=3pt,itemsep=3pt]
+        \item[(a)] Prove by induction that $3\times 5^{2n+1}+2^{3n+1}$ is divisible by $17$ for all $n\in\Z^+$.
+        \item[(b)] Hence, show that $15\times 25^{50}+2\times 8^{50}$ is divisible by $17$.
+    \end{itemize}
 \end{exercise}
 
 \section{Proofs involving matrix powers}
@@ -131,8 +151,8 @@ Note that all the above proof required was substituting the inductive hypothesis
     \end{bmatrix}$. Then \[AB=\begin{bmatrix}
         a_1a_2+b_1c_2 & a_1b_2+b_1d_2 \\c_1a_2+d_1c_2&c_1b_2+d_1d_2
     \end{bmatrix}.\]
-    Furthermore, the \emph{determinant} of $A$, denoted $\det{A}$ or $|A|$, is: \[\det{A}=a_1d_1-b_1c_1.\]
-\end{remark}
+    Furthermore, the \emph{determinant} of $A$, denoted $\det{A}$ or $|A|$, is $\det{A}=a_1d_1-b_1c_1$.
+\end{remark} 
 For instance, if $M=\begin{bmatrix}2&3\\0&1\end{bmatrix}$, the entry in the first row and second column of $MM$ is $2\cdot 3+3\cdot 1=9$. Thus
 \[
     M^2=MM=\begin{bmatrix}4&9\\0&1\end{bmatrix}.
@@ -143,8 +163,9 @@ In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we k
         2 &3\\0 & 1
     \end{bmatrix}.$ We will prove by induction that \[M^n=\begin{bmatrix}
         2^n & 3(2^n-1)\\0 & 1
-    \end{bmatrix}\]for $n\in\Z^{+}$. 
-    \begin{proof}
+    \end{bmatrix}\qquad\text{for }n\in\Z^{+}.\] 
+    \Needspace{22\baselineskip}
+\begin{proof}
         Let $P(n)$ be the proposition that $M^n=\begin{bmatrix}
         2^n &3(2^n-1)\\0 & 1
     \end{bmatrix}$ for $n\in\Z^+$. When $n=1$, $M^1=\begin{bmatrix}
@@ -159,7 +180,7 @@ In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we k
             2 & 3\\0 & 1
         \end{bmatrix}\begin{bmatrix}
             2^k & 3(2^k-1)\\0 & 1
-        \end{bmatrix}\\&= \begin{bmatrix}
+        \end{bmatrix}\quad\{\text{inductive hypothesis}\}\\&= \begin{bmatrix}
             2\cdot 2^k+3\cdot 0 & 2\cdot 3(2^k-1)+3\cdot 1\\0 & 0+1\cdot 1
         \end{bmatrix}\\&=\begin{bmatrix}
             2^{k+1} & 2 \cdot 3\cdot 2^k-3\\0 & 1
@@ -171,6 +192,7 @@ In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we k
     \end{proof}
 \end{example}
 \section{Advanced induction}
+The difficulty in proving trigonometric identities by induction often lies in the manipulation of trigonometric expressions. The principle of induction, however, remains unchanged. Before proceeding, we recall some useful identities.
 \begin{identity}[Trigonometric Identities]
     \label{id:trig}
     Let $x,y\in\R$. The following identities hold wherever their expressions are defined.
@@ -195,42 +217,6 @@ In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we k
         \item $\cos(2x)=\cos^2 x-\sin^2 x=2\cos^2 x-1=1-2\sin^2 x$.
     \end{itemize}
 \end{identity}
-\begin{example}
-    \label{example:trig-sum-induction}
-    Fix $x\in\R$ with $\sin x\neq 0$. Let $P(n)$ be the proposition that
-    \[
-        \sum_{i=1}^{n}2\cos(2ix)=\frac{\sin[(2n+1)x]}{\sin x}-1.
-    \]
-    Let us prove that $P(n)$ is true for all $n\in\Z^+$.
-    \begin{proof}
-        When $n=1$, the sum is $2\cos(2x)$. By the addition and double-angle identities, the right-hand side is
-        \begin{align*}
-            \frac{\sin 3x}{\sin x}-1
-            &=\frac{\sin(2x)\cos x+\cos(2x)\sin x}{\sin x}-1\\
-            &=2\cos^2 x+\cos(2x)-1\\
-            &=2\cos(2x).
-        \end{align*}
-        Thus $P(1)$ is true.
-
-        Suppose $P(k)$ is true for some $k\in\Z^+$. Adding the next term and using the inductive hypothesis gives
-        \begin{align*}
-            \sum_{i=1}^{k+1}2\cos(2ix)
-            &=\frac{\sin[(2k+1)x]}{\sin x}-1+2\cos[(2k+2)x]\\
-            &=\frac{\sin[(2k+1)x]+2\sin x\cos[(2k+2)x]}{\sin x}-1.
-        \end{align*}
-        Adding the sine addition and subtraction identities gives
-        $2\sin x\cos u=\sin(x+u)+\sin(x-u)$.
-        Taking $u=(2k+2)x$ and using $\sin(-v)=-\sin v$, we obtain
-        \[
-            2\sin x\cos[(2k+2)x]=\sin[(2k+3)x]-\sin[(2k+1)x].
-        \]
-        Substituting this expression cancels the two $\sin[(2k+1)x]$ terms, leaving
-        \[
-            \sum_{i=1}^{k+1}2\cos(2ix)=\frac{\sin[(2k+3)x]}{\sin x}-1.
-        \]
-        Since $2k+3=2(k+1)+1$, this establishes $P(k+1)$. Hence, by mathematical induction, $P(n)$ is true for all $n\in\Z^+$.
-    \end{proof}
-\end{example}
 \begin{example}
     \label{example:trig-products}
     For each $n\in\Z^+$, let $P(n)$ be the proposition that
@@ -271,6 +257,104 @@ In an induction proof, we can use the same rule to find $M^{k+1}=MM^k$ once we k
         =(-1)^{\frac{n(n+1)}{2}}.
     \]
 \end{remark}
+\begin{example}
+    \label{example:trig-sum-induction}
+    Fix $x\in\R$ with $\sin x\neq 0$. Let $P(n)$ be the proposition that
+    \[
+        \sum_{i=1}^{n}2\cos(2ix)=\frac{\sin[(2n+1)x]}{\sin x}-1.
+    \]
+    Let us prove that $P(n)$ is true for all $n\in\Z^+$.
+    \begin{proof}
+        When $n=1$, the sum is $2\cos(2x)$. By the addition and double-angle identities, the right-hand side is
+        \begin{align*}
+            \frac{\sin 3x}{\sin x}-1
+            &=\frac{\sin(2x)\cos x+\cos(2x)\sin x}{\sin x}-1\\
+            &=2\cos^2 x+\cos(2x)-1\\
+            &=2\cos(2x).
+        \end{align*}
+        Thus $P(1)$ is true.
+
+        Suppose $P(k)$ is true for some $k\in\Z^+$. Separating the last term, we obtain
+        \begin{align*}
+            &\sum_{i=1}^{k+1}2\cos(2ix)=\sum_{i=1}^{k}2\cos(2ix)+2\cos[(2k+2)x]\\
+            &\quad=\frac{\sin[(2k+1)x]}{\sin x}-1+2\cos[(2k+2)x]\quad\{\text{inductive hypothesis}\}\\
+            &\quad=\frac{\sin[(2k+1)x]+2\sin x\cos[(2k+2)x]}{\sin x}-1.
+        \end{align*}
+        Adding the sine addition and subtraction identities gives
+        $2\sin x\cos u=\sin(x+u)+\sin(x-u)$.
+        Taking $u=(2k+2)x$ and using $\sin(-v)=-\sin v$, we obtain
+        \[
+            2\sin x\cos[(2k+2)x]=\sin[(2k+3)x]-\sin[(2k+1)x].
+        \]
+        Substituting this expression cancels the two $\sin[(2k+1)x]$ terms, leaving
+        \[
+            \sum_{i=1}^{k+1}2\cos(2ix)=\frac{\sin[(2k+3)x]}{\sin x}-1.
+        \]
+        Since $2k+3=2(k+1)+1$, this establishes $P(k+1)$. Hence, by mathematical induction, $P(n)$ is true for all $n\in\Z^+$.
+    \end{proof}
+\end{example}
+\begin{exercise}
+    \label{ex:induction-consecutive-sines}
+    Let $x\in\R$ with $\sin x\neq 0$.
+    \begin{itemize}
+        \item[(a)] Show that $2\sin x\sin y=\cos(y-x)-\cos(y+x)$ for all $y\in\R$.
+        \item[(b)] Hence, prove by induction that
+        \[
+            \sin 2x+\sin 4x+\dots+\sin(2nx)=\frac{\cos x-\cos[(2n+1)x]}{2\sin x}
+        \]
+        for all $n\in\Z^+$.
+    \end{itemize}
+\end{exercise}
+\begin{exercise}
+    \label{ex:induction-consecutive-cosines}
+    Let $x\in\R$ with $\sin x\neq 0$.
+    \begin{itemize}
+        \item[(a)] Show that $2\sin x\cos y=\sin(y+x)-\sin(y-x)$ for all $y\in\R$.
+        \item[(b)] Hence, prove by induction that
+        \[
+            \cos x+\cos 3x+\dots+\cos[(2n-1)x]=\frac{\sin(2nx)}{2\sin x}
+        \]
+        for all $n\in\Z^+$.
+    \end{itemize}
+\end{exercise}
+Finally, let's look at proving properties about the $n$th derivative of functions with induction. Much of this process is the same as we've encountered, but it is important to employ clear and accurate notation and reasoning when approaching these problems.  
+\begin{example}
+    \label{example:induction-nth-derivative-x-exp-x}
+    Define $f:\R\to\R$ by $f(x)=xe^x$, where $e\approx 2.718$ is Euler's number. Let $y=f(x)$. Applying the product rule repeatedly, we obtain
+    \begin{align*}
+        \frac{\mathrm{d}y}{\mathrm{d}x} &= e^x+xe^x=(x+1)e^x,\\
+        \frac{\mathrm{d}^2y}{\mathrm{d}x^2} &= e^x+(x+1)e^x=(x+2)e^x,\\
+        \frac{\mathrm{d}^3y}{\mathrm{d}x^3} &= e^x+(x+2)e^x=(x+3)e^x.
+    \end{align*}
+    This suggests that
+    \[
+        \frac{\mathrm{d}^ny}{\mathrm{d}x^n}=(x+n)e^x
+    \]
+    for all $n\in\Z^+$. Let us prove this by induction.
+    \par\Needspace{14\baselineskip}
+    \begin{proof}
+        Our first calculation establishes the result for $n=1$. Suppose that for some $k\in\Z^+$,
+        \[
+            \frac{\mathrm{d}^ky}{\mathrm{d}x^k}=(x+k)e^x
+        \]
+        for all $x\in\R$. Differentiating both sides with respect to $x$ and applying the product rule, we obtain
+        \begin{align*}
+            \frac{\mathrm{d}^{k+1}y}{\mathrm{d}x^{k+1}}
+            &=\frac{\mathrm{d}}{\mathrm{d}x}\big[(x+k)e^x\big]\quad\{\text{inductive hypothesis}\}\\
+            &=e^x+(x+k)e^x\\
+            &=(x+(k+1))e^x.
+        \end{align*}
+        Thus the result holds for $k+1$ when it holds for $k$ and hence, by induction, for all $n\in\Z^+$.
+    \end{proof}
+\end{example}
+\begin{exercise}
+    \label{ex:induction-nth-derivative-exp-two-x}
+    Define $f:\R\to\R$ by $f(x)=e^{2x}$ and let $y=f(x)$. Prove by induction that
+    \[
+        \frac{\mathrm{d}^ny}{\mathrm{d}x^n}=2^ne^{2x}
+    \]
+    for all $n\in\Z^+$.
+\end{exercise}
 \moreexercises
 \moreexercise Prove that $9^n+3$ is divisible by $4$ for all $n\in\N$. 
 \moreexercise (i) Prove that $1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}{6}$ for $n\in\Z^+$. 
@@ -284,6 +368,7 @@ We first establish the base case for one horse ($n=1$). If there is only one hor
 Suppose that $n\in\N$ horses are always the same colour, and consider a group of $n+1$ horses. If we remove the first horse from the group, then, by the inductive hypothesis, the remaining $n$ horses must all have the same colour. Similarly, if we return the first horse to the group and instead remove the last horse, then the remaining $n$ horses must also have the same colour. Since these two groups have horses in common, all $n+1$ horses must have the same colour. Hence, by mathematical induction, all horses are the same colour.
 \end{proof}
 \noindent Explain why the above proof by induction is invalid.
+\Needspace{5\baselineskip}
 \moreexercise (i) Prove by induction that $7^n-6n-1$ is divisible by $36$ for all $n\in\Z^+$.
 
 (ii) Hence, determine the remainder when $7^{2025}$ is divided by $36$.
@@ -300,18 +385,21 @@ Suppose that $n\in\N$ horses are always the same colour, and consider a group of
         3^n-1 & 3^n+1
     \end{bmatrix}.
 \]
-\moreexercise Let $f:\R\,\backslash\,\{0\}\to\R$, $f(x)=1/x$. Prove that the $n$th derivative of $f$, denoted $f^{(n)}(x)$, is given by $\displaystyle f^{(n)}(x)=\frac{(-1)^n n!}{x^{n+1}}$, for $n\in\Z^+$.
-
-\moreexercise Let $f:\R\to\R$, $f(x)=x^2e^x$. Prove by induction that the $n$th derivative of $f$ is given by
+\moreexercise Let $f:\R\setminus\{0\}\to\R$ be defined by $f(x)=1/x$ and let $y=f(x)$. Prove by induction that
 \[
-    f^{(n)}(x)=\left(x^2+2nx+n(n-1)\right)e^x
+    \frac{\mathrm{d}^ny}{\mathrm{d}x^n}=\frac{(-1)^n n!}{x^{n+1}}
 \]
 for all $n\in\Z^+$.
-\moreexercise\label{ex:de-moivre} Define $z=r\operatorname{cis}\theta=r(\cos\theta+i\sin\theta)$ where $r\geq 0$, so $z\in\C$. In this exercise, we will prove that $z^n=r^n\operatorname{cis} n\theta=r^n(\cos n\theta+i\sin n\theta)$ when $n\in\Z^+$. This relation is the positive integer case of Theorem \ref{thm:de-moivre}. \begin{itemize}
-    \item[(i)] Show that $z^2=r^2(\cos2\theta+i\sin2\theta)$. 
-    \item[(ii)] Hence, show that $z^3=r^3(\cos3\theta+i\sin3\theta)$. 
-    \item[(iii)] Let $n\in\Z^+$. Use induction to prove that $z^n=r^n\operatorname{cis} n\theta$.
-\end{itemize}
+
+\moreexercise Let $f:\R\to\R$ be defined by $f(x)=x^2e^x$ and let $y=f(x)$. Prove by induction that
+\[
+    \frac{\mathrm{d}^ny}{\mathrm{d}x^n}=\left(x^2+2nx+n(n-1)\right)e^x
+\]
+for all $n\in\Z^+$.
+\moreexercise Prove the following proposition.
+\begin{center}
+$n(n^2-1)(3n+2)$ is divisible by 24 for every positive integer $n$. 
+\end{center}\emph{Hint. Let $a_n=n(n^2-1)(3n+2)$ and consider $a_{k+1}-a_k$.} 
 \challengeexercises 
 \challengeexercise\label{ex:challenge-well-ordering}
 Provide a proof by induction of the following theorem. 
@@ -335,6 +423,8 @@ Consider the following theorem from calculus.
 
 Using Rolle's theorem and induction, prove that a real polynomial of degree $n$ has at most $n$ distinct real roots, for all $n\in\Z^+$. \emph{When performing your inductive step, consider the degree of a derivative.}
 
+\challengeexercise Define the sequence $(f_n)$ by $f_1=1$, $f_2=1$, $f_3=2$, and $f_{n}=f_{n-1}+f_{n-2}$ for integer $n\geq 3$. These are known as the \emph{fibonacci numbers}. In this exercise we will prove some properties of the fibonacci sequence.\footnote{Note that this is a challenge exercise as proofs of recursive sequences are not in this course, but are assumed knowledge.} (a) Prove that $f_1+f_2+\dots+f_n=f_{n+2}-1$. (b) Prove that $f_1+f_3+\dots+f_{2n-1}=f_{2n}$. (c) Prove that $f_{n+1}^2-f_nf_{n+2}=(-1)^n$.
+\endchallengeexercises
 % ============================================================
 % NEXT CHAPTER
 % ============================================================
