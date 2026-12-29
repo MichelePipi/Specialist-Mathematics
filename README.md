@@ -1,5 +1,7 @@
 # Specialist Mathematics
 
+_Note: This repository is a mirror of the Overleaf project that we use to work on the textbook._
+
 We are writing this textbook for Year 12 students studying SACE Specialist Mathematics. Our aim is to place the subject on a fair but rigorous foundation. We want students to understand why the results they use are true and how to apply them. We also aim to resolve the unfortunate discrepency other textbooks have in covering the full scope of the specialist maths syllabus. 
 
 Where a formal proof requires mathematics beyond the course, we outline the main idea behind the proof. Otherwise, we aim to fully cover the entire course, and give highly relevant and purposeful exercises to the student. 
