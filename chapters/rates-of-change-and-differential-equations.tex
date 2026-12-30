@@ -40,7 +40,7 @@ where the positive and negative square roots are the top and bottom halves of th
 \vspace{1em}
 
 \noindent
-\textbf{Implicit Differentiation. }When a function defines $y$ implicitly as a function of $x$, we differentiate both sides with respect to $x$ as normal using standard calculus techniques (such as power, chain, product rules). By the chain rule, differentiating a term involving $y$ requires multiplying the differential $\frac{dy}{dx}$. This may be denoted as
+\textbf{Implicit Differentiation. }When $y$ is defined implicitly as a function of $x$, we differentiate both sides with respect to $x$ as normal using standard calculus techniques (such as power, chain, product rules). By the chain rule, differentiating a term involving $y$ requires multiplying the differential $\frac{dy}{dx}$. This may be denoted as
 $$\frac{d}{dx}\left(y^n\right) = ny^{n-1} \frac{dy}{dx}.$$
 We proceed to make $\frac{dy}{dx}$ the subject of the equation. Let's apply this useful tool to the above circle problem.
 
@@ -126,7 +126,7 @@ $$\frac{dy}{dx}=-\frac{2x}{2y}=-\frac{x}{y}.$$
     $$e^y\frac{dy}{dx}=1 \quad\implies\quad \frac{dy}{dx}=\frac{1}{e^y}=\frac{1}{x}.$$
 \end{example}
 \begin{exercise}
-    If $y=\log_a x$ then use implicit differentiation to show that $\frac{dy}{dx}=\frac{1}{x\ln a}$.
+    Let $a>0$ be a constant with $a\ne 1$. If $y=\log_a x$ for $x>0$, use implicit differentiation to show that $\frac{dy}{dx}=\frac{1}{x\ln a}$.
 \end{exercise}
 The gradient of a tangent, or $\frac{dy}{dx}$, at a particular point can be determined if both the $x$ and $y$ coordinates of the point are known.
 \begin{example}
@@ -934,7 +934,7 @@ $$\int g(y) \,dy=\int f(x)\, dx.$$
 \end{tikzpicture}
 \end{center}
 \end{example}
-Slope fields show the behaviour of the differential equation without the need to solve algebraically. Any solution $y(x)$ to the differential equation is a smooth curve that follows the direction of the line segments, remaining tangent to them at every point along its path. We have already established that a differential equation has infinitely many particular solutions; accordingly, its solution curves form a family of functions that satisfy the slope field. Specifying an initial condition, such as $y(x_0)=y_0$, yields a particular solution curve passing through $(x_0,y_0)$.
+Slope fields show the behaviour of the differential equation without the need to solve algebraically. Any solution $y(x)$ to the differential equation is a smooth curve that follows the direction of the slope line segments, remaining tangent to them at every point along its path. We have already established that a differential equation has infinitely many particular solutions; accordingly, its solution curves form a family of functions that satisfy the slope field. Specifying an initial condition, such as $y(x_0)=y_0$, yields a particular solution curve passing through $(x_0,y_0)$.
 \begin{example}
     The slope field for $\frac{dy}{dx}=y$ is shown below. Sketch the solution curve which passes through $(1,2)$.
     \begin{center}
@@ -996,7 +996,7 @@ Slope fields show the behaviour of the differential equation without the need to
 \end{center}
 This solution curve is the function $y=2e^{x-1}$ which may be found analytically using the methods presented in Section \ref{sect:solving-diffeq}. 
 \end{example}
-It is important to note that the solution curve \textbf{does not touch} any line segments except for the one corresponding to its initial condition (that is, (1,2), in the above example).
+It is important to note that the solution curve \textbf{does not touch} any slope line segments except for the one corresponding to its initial condition (that is, (1,2), in the above example).
 \begin{aside}
 Although understanding how slope fields are constructed is important, greater emphasis is placed on correctly sketching solution curves.
 \label{asd:slope-fields}
