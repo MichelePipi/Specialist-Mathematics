@@ -41,6 +41,7 @@
 \usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
 % \usepackage{thmtools}
 
 % Uncomment for clickable links, once the layout is finalized:
@@ -233,6 +234,23 @@
 \newtheorem*{definition*}{Definition}
 \newtheorem*{remark*}{Remark}
 \newtheorem*{example*}{Example}
+
+% The rule sits in the margin so examples retain the full text width.
+\definecolor{examplerule}{HTML}{828889}
+\tcbset{worked example/.style={
+  blanker,breakable,
+  borderline west={0.85pt}{-10pt}{examplerule},
+  before skip=9pt,after skip=9pt,
+  top=3pt,bottom=3pt,
+  lines before break=7,
+  before upper={%
+    \setlength{\parindent}{1.15em}%
+    \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+    \postdisplaypenalty=1000\relax
+  }
+}}
+\tcolorboxenvironment{example}{worked example}
+\tcolorboxenvironment{example*}{worked example} 
 
 % amsthm already supplies:
 % \begin{proof} ... \end{proof}

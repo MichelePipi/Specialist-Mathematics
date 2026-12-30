@@ -861,7 +861,7 @@ $$\int g(y) \,dy=\int f(x)\, dx.$$
 \end{definition}
 \begin{example}
     We wish to construct the slope field for $\frac{dy}{dx}=y$ on the grid of points $(x,y)$ where $x$ and $y$ range from $-3$ to 3 in steps of 0.5. To do so, we must calculate the slope at each \textit{desired} point. Since the gradient $\frac{dy}{dx}$ only depends on $y$, we do not need to consider the $x$-coordinates.
-    \begin{table}[h]
+    \begin{table}[H]
         \centering
         \begin{tabular}{c|c}
            $y$  & $\frac{dy}{dx}=y$ \\[4pt]
@@ -935,6 +935,7 @@ $$\int g(y) \,dy=\int f(x)\, dx.$$
 \end{center}
 \end{example}
 Slope fields show the behaviour of the differential equation without the need to solve algebraically. Any solution $y(x)$ to the differential equation is a smooth curve that follows the direction of the slope line segments, remaining tangent to them at every point along its path. We have already established that a differential equation has infinitely many particular solutions; accordingly, its solution curves form a family of functions that satisfy the slope field. Specifying an initial condition, such as $y(x_0)=y_0$, yields a particular solution curve passing through $(x_0,y_0)$.
+\Needspace{24\baselineskip}
 \begin{example}
     The slope field for $\frac{dy}{dx}=y$ is shown below. Sketch the solution curve which passes through $(1,2)$.
     \begin{center}
@@ -1566,13 +1567,44 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
 \end{tikzpicture}
 \end{center}
 \begin{exercise}
-    
+    After a patient receives an intravenous dose of an antibiotic, the concentration $C$ (in milligrams per litre, mg/L) in the bloodstream decreases according to the differential equation 
+    $$\frac{dC}{dt}=-0.32C$$
+    where $t$ is the time in hours after the dose is administrated. Immediately after administration, the concentration in the bloodstream is $125$ mg/L.
+    \begin{enumerate}
+        \item[(a)] Express $C$ as a function of $t$.
+        \item[(b)] Calculate the concentration of the antibiotic in the bloodstream $4$ hours after administration.
+        \item[(c)] Determine the time required for the concentration to drop to $25$ mg/L.
+    \end{enumerate}
 \end{exercise}
 \begin{exercise}
-    
+    A perfectly spherical snowball melts uniformly so that the rate of change of its volume $V$ is modelled by
+    $$\frac{dV}{dt}=-kV^{\frac{2}{3}}$$
+    where $t$ is time in minutes and $k$ is a positive constant. The snowball has an initial volume of $216$ cm$^3$, and after $20$ minutes its volume is $64$ cm$^3$.
+    \begin{enumerate}
+        \item[(a)] Find $V$ in terms of $t$.
+        \item[(b)] How long does it take for the snowball to lose half its volume?
+        \item[(c)] Show that it takes 47.6 minutes longer for the snowball to melt completely.
+    \end{enumerate}
 \end{exercise}
 \begin{exercise}
-    
+    Electrical circuit example
+\end{exercise}
+\begin{exercise}
+    In a chemical reactor, two reactants combine to form a product. The mass $M$ (in grams) of the product formed at time $t$ (in minutes) satisfies the differential equation
+    $$\frac{dM}{dt}=0.004\left(50-M\right)\left(100-M\right).$$
+    Initially, when the reactor begins, there is no product present.
+    \begin{enumerate}
+        \item[(a)] Find constants $A$ and $B$ if $\frac{1}{\left(50-M\right)\left(100-M\right)}=\frac{A}{50-M}+\frac{B}{100-M}.$
+        \item[(b)] Hence show that $M=\frac{100\left(1-e^{-0.2t}\right)}{2-e^{-0.2t}}.$
+        \item[(c)] Determine the mass of the product after $5$ minutes.
+        \item[(d)] Calculate when the mass of the product reaches $40$ grams.
+        \item[(e)] What is the maximum amount of product the reactor can form?
+    \end{enumerate}
+\end{exercise}
+\begin{exercise}
+    Suppose a skydiver and his equipment have a combined mass of $80$ kg. He jumps from a stationary hot air balloon and falls vertically. His velocity $v$ after $t$ seconds is governed by
+    $$80\frac{dv}{dt}=80g-kv^2$$
+    where $g=9.8$ m s$^{-2}$ and $k$ is a positive constant.
 \end{exercise}
 \begin{example}
     Super advanced chain rule example 
