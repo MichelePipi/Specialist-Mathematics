@@ -70,13 +70,28 @@ The following exercise illustrates the fact the quadratic formula is valid for p
             \end{scope}
         }
         \begin{scope}[xshift=11cm]
-            \fill (2,3) circle (2pt) node[above] {$2+3i$};
+            \draw[thick,->] (0,0)--(2,3) node[above] {$2+3i$};
             \fill (-3,1) circle (2pt) node[above] {$-3+i$};
             \fill (2,-2) circle (2pt) node[below] {$2-2i$};
             \fill (0,-2) circle (2pt) node[above right,inner sep=2pt] {$-2i$};
         \end{scope}
     \end{tikzpicture}
     \caption{The complex plane (left) and an Argand diagram (right).}
+    \label{fig:complex-plane-and-argand-diagram}
+\end{figure}
+By Definition~\ref{def:complex-plane}, the complex number $2+3i$ is represented by the point $(2,3)$. We can also represent it by the vector from the origin to that point, as shown in Figure~\ref{fig:complex-plane-and-argand-diagram}. The arrow shows a displacement of $2$ units to the right and $3$ units upwards. The vector representation of complex numbers is also aided by the \emph{parallelogram rule}: when we add or subtract two complex numbers $u$ and $v$ represented as vectors from the origin, the vectors $u$ and $v$ form adjacent sides of a parallelogram whose diagonals represent $u+v$ and $u-v$, as shown in Figure~\ref{fig:parallelogram-rule}. Specifically, $u+v$ is the diagonal from the origin to the opposite vertex, whilst $u-v$ is the diagonal directed from the tip of $v$ to the tip of $u$.
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=1.05,>=stealth,font=\small]
+        \draw[densely dashed,gray!75] (1.5,1.8)--(4.3,1.35);
+        \draw[densely dashed,gray!75] (2.8,-0.45)--(4.3,1.35);
+        \draw[thick,->] (0,0)--(1.5,1.8) node[midway,above left,inner sep=2pt] {$v$};
+        \draw[thick,->] (0,0)--(2.8,-0.45) node[midway,below,inner sep=3pt] {$u$};
+        \draw[thick,->] (0,0)--(4.3,1.35) node[pos=.68,above,inner sep=3pt] {$u+v$};
+        \draw[thick,->] (1.5,1.8)--(2.8,-0.45) node[pos=.72,left,inner sep=3pt] {$u-v$};
+    \end{tikzpicture}
+    \caption{The parallelogram rule for complex addition and subtraction.}
+    \label{fig:parallelogram-rule}
 \end{figure}
 \begin{remark}
     Notice that the real numbers lie on the real axis, whilst the purely imaginary numbers lie on the imaginary axis. In particular, the origin $O$ represents the complex number $0$.
@@ -456,6 +471,61 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
 \begin{exercise}
     Let $z=\cis\theta$, where $\theta\in\R$, and let $n\in\Z$. (a) Prove that $z+1/z=2\cos\theta$. (b) Prove that $z^n+1/z^n=2\cos n\theta$. 
 \end{exercise}
+\Needspace{11\baselineskip}
+\begin{example}
+    \label{example:read-argand-loci}
+    Let us determine an equation or inequality for each set shown in Figure~\ref{fig:read-argand-loci}.
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[scale=.57,>=stealth,font=\small]
+            \foreach \offset/\panel in {0/a,6.05/b,12.1/c}{
+                \begin{scope}[shift={(\offset,0)}]
+                    \if\panel c
+                        \fill[gray!20] (-1.5,1) rectangle (3,2.5);
+                    \fi
+                    \draw[step=.5,gray!35,very thin] (-1.5,-1.5) grid (3,2.5);
+                    \draw[<->] (-1.65,0)--(3.15,0) node[right] {$\Re$};
+                    \draw[<->] (0,-1.65)--(0,2.65) node[above] {$\Im$};
+                    \node[below left,inner sep=2pt] at (0,0) {$O$};
+
+                    \if\panel a
+                        \draw[thick] (1,1) circle (1);
+                        \draw (1,1)--(2,1) node[midway,above,inner sep=1pt] {$1$};
+                        \fill (1,1) circle (1.5pt);
+                        \node[below,inner sep=2pt] at (1,1) {$1+i$};
+                    \fi
+                    \if\panel b
+                        \draw[thick,<->] (1,-1.6)--(1,2.6);
+                        \node[below right,inner sep=2pt] at (1,0) {$1$};
+                    \fi
+                    \if\panel c
+                        \draw[thick,dashed,<->] (-1.6,1)--(3.1,1);
+                        \node[below left,inner sep=2pt] at (0,1) {$1$};
+                    \fi
+                    \node[below] at (.75,-1.8) {\textup{(\panel)}};
+                \end{scope}
+            }
+        \end{tikzpicture}
+        \caption{Three sets shown on Argand diagrams.}
+        \label{fig:read-argand-loci}
+    \end{figure}
+    Write $z=x+iy$, where $x,y\in\R$. The distance between the points representing $z$ and $w$ is $\lvert z-w\rvert$, the modulus of their difference.
+    \begin{itemize}
+        \item[(a)] The points on the circle are all at distance $1$ from $1+i$. Thus $\lvert z-(1+i)\rvert=1$. In Cartesian form, this is $(x-1)^2+(y-1)^2=1$.
+        \item[(b)] The vertical line crosses the real axis at $1$, so its Cartesian equation is $x=1$ (or $\Re(z)=1$). It is also the perpendicular bisector of the segment joining $0$ and $2$. Its points are exactly those that are the same distance from $0$ and $2$, so we may write $\lvert z\rvert=\lvert z-2\rvert$.
+        \item[(c)] The dashed horizontal line is at height $1$ and is excluded. The shading extends above this line, so $\Im(z)>1$, or equivalently $y>1$.
+    \end{itemize}
+\end{example}
+
+\begin{exercise}
+    \label{ex:sketch-shifted-disk-and-intersection}
+    On separate Argand diagrams, sketch the following sets. Give a Cartesian description of each set and indicate which parts of its boundary are included.
+    \begin{itemize}
+        \item[(a)] $\lvert z-(1+i)\rvert\leq 2$.
+        \item[(b)] $\lvert z+1\rvert<\lvert z-3\rvert$ and $0\leq\Im(z)\leq 2$.
+    \end{itemize}
+\end{exercise}
+
 \section{Roots of complex numbers}
 By Corollary~\ref{col:roots}, every polynomial of degree $n\in\Z^+$ has precisely $n$ complex roots, counting each root as many times as its corresponding linear factor occurs. For $c\in\C$, we call the solutions to the equation
 \[
