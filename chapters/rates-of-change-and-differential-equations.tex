@@ -1566,6 +1566,29 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
   ] at ([xshift=-26pt]plot.west) {Tea temperature ($^\circ\text{C}$)};
 \end{tikzpicture}
 \end{center}
+\begin{aside}
+    \textit{Partial fraction decomposition} is a helpful technique when solving differential equations, particularly in this section. It is the process of splitting a rational expression $\frac{P(x)}{Q(x)}$ into a sum of simpler fractions. This allows us to work with expressions we can integrate.
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Form of the rational expression} & \textbf{Form of the partial fraction} \\[2pt]
+        \hline
+        $\dfrac{px+q}{(x-a)(x-b)},\; a \neq b$ & $\dfrac{A}{x-a} + \dfrac{B}{x-b}$ \\
+        \hline
+        $\dfrac{px+q}{(x-a)^2}$ & $\dfrac{A}{x-a} + \dfrac{B}{(x-a)^2}$ \\
+        \hline
+        $\dfrac{px^2+qx+r}{(x-a)(x-b)(x-c)}$ & $\dfrac{A}{x-a} + \dfrac{B}{x-b} + \dfrac{C}{x-c}$ \\
+        \hline
+        $\dfrac{px^2+qx+r}{(x-a)^2(x-b)}$ & $\dfrac{A}{x-a} + \dfrac{B}{(x-a)^2} + \dfrac{C}{x-b}$ \\
+        \hline
+        $\dfrac{px^2+qx+r}{(x-a)(x^2+bx+c)}$ & $\dfrac{A}{x-a} + \dfrac{Bx+C}{x^2+bx+c}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+\noindent
+Note that partial fraction decomposition is \textit{not} assessable in this course.
+\end{aside}
 \begin{exercise}
     After a patient receives an intravenous dose of an antibiotic, the concentration $C$ (in milligrams per litre, mg/L) in the bloodstream decreases according to the differential equation 
     $$\frac{dC}{dt}=-0.32C$$
@@ -1581,13 +1604,38 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
     $$\frac{dV}{dt}=-kV^{\frac{2}{3}}$$
     where $t$ is time in minutes and $k$ is a positive constant. The snowball has an initial volume of $216$ cm$^3$, and after $20$ minutes its volume is $64$ cm$^3$.
     \begin{enumerate}
-        \item[(a)] Find $V$ in terms of $t$.
+        \item[(a)] Find $V$ in terms of $t$ and state the interval of time for which this expression models the snowball.
         \item[(b)] How long does it take for the snowball to lose half its volume?
-        \item[(c)] Show that it takes 47.6 minutes longer for the snowball to melt completely.
+        \item[(c)] Show that it takes approximately $47.6$ additional minutes after losing half its volume for the snowball to melt completely.
     \end{enumerate}
 \end{exercise}
 \begin{exercise}
-    Electrical circuit example
+    Consider the resistor-inductor (RL) circuit shown below.
+    \begin{center}
+        \begin{circuitikz}[scale=0.9, transform shape]
+          % top wire with current arrow
+          \draw (0,3.2) to[short, i={\raisebox{4pt}{$I$}}] (5,3.2);
+          % right side with resistor
+          \draw (5,3.2) to[R, l=$R$] (5,0);
+          % bottom wire with inductor
+          \draw (0,0) to[L, l=$L$] (5,0);
+          % left side with AC supply
+          \draw (0,0) to[sV, l=$E$] (0,3.2);
+        \end{circuitikz}
+    \end{center}
+    The current $I$ amperes in an RL circuit follows the differential equation
+    $$L\frac{dI}{dt}+RI=E$$
+    where $R=8~\Omega$ (Ohms) is the resistance, $L=0.4$ H (Henries) is the inductance, $E=36$ V (Volts) is the supply voltage, and $t$ is time in seconds.
+    \begin{enumerate}[label=(\alph*)]
+        \item Write an equation for $I(t)$ containing an arbitrary constant.
+        \item The circuit is switched on at $t=0$, before which no current is flowing. Hence find the particular solution for $I(t)$.
+        \item Determine the limiting current of the circuit as $t\to\infty$.
+        \item The current takes approximately 150 milliseconds to reach 95\% of its limiting value. An engineer wants to reduce this time to 100 milliseconds by replacing the inductor, while keeping $R=8~\Omega$.
+        \begin{enumerate}
+            \item[(i)] Find the required value of $L$.
+            \item[(ii)] A student suggests that increasing the supply voltage $E$, without changing $L$, would also achieve this. Is the student correct? Justify your answer.
+        \end{enumerate}
+    \end{enumerate}
 \end{exercise}
 \begin{exercise}
     In a chemical reactor, two reactants combine to form a product. The mass $M$ (in grams) of the product formed at time $t$ (in minutes) satisfies the differential equation
@@ -1598,13 +1646,38 @@ $$t=20\ln\left(\frac{7}{4}\right) \approx 11.2\text{ minutes}$$
         \item[(b)] Hence show that $M=\frac{100\left(1-e^{-0.2t}\right)}{2-e^{-0.2t}}.$
         \item[(c)] Determine the mass of the product after $5$ minutes.
         \item[(d)] Calculate when the mass of the product reaches $40$ grams.
-        \item[(e)] What is the maximum amount of product the reactor can form?
+        \item[(e)] Determine the limiting mass of the product as $t\to\infty$.
     \end{enumerate}
 \end{exercise}
 \begin{exercise}
-    Suppose a skydiver and his equipment have a combined mass of $80$ kg. He jumps from a stationary hot air balloon and falls vertically. His velocity $v$ after $t$ seconds is governed by
+    A falcon dives from a cliff and follows a curved path. Let $y$ be its height above the ground, and $t$ its horizontal distance from the cliff, both measured in metres. The path satisfies
+    $$\left(10\,000+t^2\right)\frac{dy}{dt}=-ky^2$$
+    where $k$ is a positive constant. The dive begins at a height of 400 m, directly above the base of the cliff ($t=0$). When the falcon is 100 m horizontally from the cliff, its height is 200 m.
+    \begin{enumerate}[label=(\alph*)]
+        \item Solve the differential equation to find $y$ in terms of $t$.
+        \item A pigeon is flying at a steady height of 160 m, in the same vertical plane as the falcon's path. Show that the falcon will intercept it if the pigeon is $100\left(1+\sqrt{2}\right)$ metres horizontally from the cliff.
+        \item Find the angle below the horizontal at which the falcon begins its dive.
+        \item Show that, according to this model, the falcon never reaches the ground, and find that its path approaches.
+    \end{enumerate}
+\end{exercise}
+\begin{exercise}
+    Suppose a skydiver and his equipment have a combined mass of $80$ kg. He jumps from a stationary hot air balloon and falls vertically. Taking the downward direction to be positive, his velocity $v$ (in m s$^{-1}$) after $t$ seconds is governed by
     $$80\frac{dv}{dt}=80g-kv^2$$
-    where $g=9.8$ m s$^{-2}$ and $k$ is a positive constant.
+    where $g=9.8$ m s$^{-2}$ and $k$ is a positive constant. The skydiver's initial velocity is zero, and his terminal velocity (the velocity at which his acceleration is zero) is $49$ m s$^{-1}$. Assume that the parachute remains closed for the duration of the model.
+    \begin{enumerate}
+        \item[(a)] Determine the value of $k$.
+        \item[(b)] By separating variables and using the partial fraction decomposition
+        \[
+            \frac{1}{49^2-v^2}
+            =\frac{1}{98}\left(\frac{1}{49-v}+\frac{1}{49+v}\right),
+        \]
+        show that
+        \[
+            v=\frac{49(e^{0.4t}-1)}{e^{0.4t}+1}.
+        \]
+        \item[(c)] Determine the exact time at which the skydiver's velocity reaches $35$ m s$^{-1}$.
+        \item[(d)] Determine his acceleration at this instant.
+    \end{enumerate}
 \end{exercise}
 \begin{example}
     Super advanced chain rule example 
