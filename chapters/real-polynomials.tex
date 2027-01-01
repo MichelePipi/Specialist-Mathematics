@@ -23,7 +23,7 @@ Note that standard arithmetic with polynomials applies to the coefficients of ea
 \begin{exercise}
     Let $P(x)$ and $G(x)$ be non-zero polynomials of degree $n$ and $m$ respectively. Prove that the degree of the  product $P(x)G(x)$ is $n+m$. 
 \end{exercise}
-\section{Polynomial Division}
+\section{Polynomial division}
 Having seen how to add and multiply polynomials, we now consider division. As with integers, we may divide one polynomial by another to obtain a quotient and a remainder. Given a polynomial $P(x)$ and a non-zero polynomial $D(x)$, polynomial division gives
 \[
     P(x)=D(x)Q(x)+R(x),
@@ -180,11 +180,11 @@ By the factor theorem, which we will prove shortly, we can use the roots of $P(x
 \end{theorem}
 \begin{remark}
     When applying the remainder theorem, it is useful to recognise that for $k,R\in\C$ the following statements are equivalent:
-    \begin{itemize}
+   \begin{enumerate}[label=(\alph*),topsep=3pt,itemsep=3pt]
         \item $P(x)=(x-k)Q(x)+R$ for some polynomial $Q(x)$, for all $x\in\C$.
         \item $P(k)=R$.
         \item The remainder when $P(x)$ is divided by $x-k$ is $R$.
-    \end{itemize}
+    \end{enumerate}
 \end{remark}
 \begin{exercise}
     Determine the remainder when the polynomial $x^4+3x^2+3x+3$ is divided by $x-9$. 
@@ -274,9 +274,9 @@ How does this affect the graph of $y=P(x)$? Suppose $P(x)$ is a real polynomial 
 Since $\zeta$ is a root, $P(\zeta)=0$. Further, since each coefficient $a_r$ is real, $\overline{a_r}=a_r$. Hence,
         \begin{align*}
             P(\bar{\zeta})
-            &=\sum_{r=0}^{n}a_r(\bar{\zeta})^r
-            =\sum_{r=0}^{n}\overline{a_r\zeta^r}\\
-            &=\overline{\sum_{r=0}^{n}a_r\zeta^r}
+            =\sum_{r=0}^{n}a_r(\bar{\zeta})^r
+            =\sum_{r=0}^{n}\overline{a_r\zeta^r}
+            =\overline{\sum_{r=0}^{n}a_r\zeta^r}
             =\overline{P(\zeta)}=0.
         \end{align*}
         Thus $\bar{\zeta}$ is also a root of $P$.

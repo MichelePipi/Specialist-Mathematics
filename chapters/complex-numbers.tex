@@ -12,7 +12,7 @@ The roots of the polynomial $f(x)=x^2-2$ are given by $x=\pm \sqrt{2}$, where $\
     \label{def:complex-numbers}
 \end{definition}
 \begin{remark}
-    The set of all complex numbers is denoted by $\C$, and may be represented as $\C=\set{x+yi:x,y\in\R}.$ All real numbers may be expressed as complex numbers by choosing $y=0$ in Definition \ref{def:complex-numbers}, that is, every real number is a complex number.
+    The set of all complex numbers is denoted by $\C$, and may be represented as $\C=\set{x+yi:x,y\in\R}.$ All real numbers may be expressed as complex numbers by choosing $y=0$ in Definition \ref{def:complex-numbers}. Hence, every real number is a complex number, and so $\R\subset\C$.\footnote{Fun fact: There is as many real numbers as complex numbers! ($|\R|=|\C|$)}
 \end{remark}
 \begin{remark}
     The set of complex numbers $\C$ is not ordered. That is, the statement $z_1<z_2$ does not make sense for complex numbers $z_1$ and $z_2$. 
@@ -423,7 +423,7 @@ As shown in Figure \ref{fig:arg-ray}, this set is represented on an Argand diagr
             \draw[thick,fill=white] (0,0) circle (2pt) node[below left] {$O$};
         \end{tikzpicture}
     \end{center}
-    Write $z=x+iy$, where $x,y\in\R$. Since the ray lies in the first quadrant, $x>0$ and
+    We may also determine a cartesian equation for rays. Let $z=x+iy$, where $x,y\in\R$. Since the ray lies in the first quadrant, $x>0$ and
     \[
         \arg z=\arctan\left(\frac{y}{x}\right)=\frac{\pi}{4}.
     \]
@@ -434,7 +434,7 @@ As shown in Figure \ref{fig:arg-ray}, this set is represented on an Argand diagr
     The restriction $x>0$ selects the first-quadrant ray and excludes the origin.
 \end{example}
 
-We may extend this result to inequalities involving $\arg z$. Rather than a single ray, a range of arguments describes a region between rays. Whether a boundary ray is included depends on the inequality; the origin is always excluded because its argument is undefined.
+We may extend this result to inequalities involving $\arg z$. Rather than a single ray, a range of arguments describes a region between rays. Whether a boundary ray is included depends on the inequality; the origin is always excluded because $\arg 0$ is undefined.
 
 \begin{example}
     \label{example:argument-inequality-region}
@@ -471,6 +471,25 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
 \begin{exercise}
     Let $z=\cis\theta$, where $\theta\in\R$, and let $n\in\Z$. (a) Prove that $z+1/z=2\cos\theta$. (b) Prove that $z^n+1/z^n=2\cos n\theta$. 
 \end{exercise}
+Recall that the unit circle has Cartesian equation $x^2+y^2=1$. On an Argand diagram, the point $(x,y)$ represents $z=x+iy$. Since $\lvert z\rvert^2=x^2+y^2$, we can write the same equation in terms of the modulus of $z$.
+\[
+    x^2+y^2=1 \iff \lvert z\rvert^2=1 \iff \lvert z\rvert=1.
+\]
+In this form, the equation says that every point on the unit circle is one unit from the origin.
+Replacing $1$ by any $r>0$ gives the circle of radius $r$ centred at the origin.
+
+To move the centre to $(a,b)$, where $a,b\in\R$, we measure the distance from $a+bi$ instead of from $0$. The difference
+\[
+    z-(a+bi)=(x-a)+i(y-b)
+\]
+has real and imaginary parts equal to the horizontal and vertical displacements from $(a,b)$ to $(x,y)$. By Pythagoras' theorem, its modulus is the distance between the two points. So the circle with centre $(a,b)$ and radius $r$ consists of all points satisfying
+\[
+    \lvert z-(a+bi)\rvert=r
+    \iff (x-a)^2+(y-b)^2=r^2.
+\]
+
+A point is inside this circle exactly when its distance from the centre is less than $r$. The inequality $\lvert z-(a+bi)\rvert<r$ therefore describes the interior. Using $\lvert z-(a+bi)\rvert\leq r$ includes the circle itself as well.
+
 \Needspace{11\baselineskip}
 \begin{example}
     \label{example:read-argand-loci}
@@ -516,6 +535,16 @@ We may extend this result to inequalities involving $\arg z$. Rather than a sing
         \item[(c)] The dashed horizontal line is at height $1$ and is excluded. The shading extends above this line, so $\Im(z)>1$, or equivalently $y>1$.
     \end{itemize}
 \end{example}
+
+\begin{exercise}
+    \label{ex:circle-cartesian-to-modulus}
+    A circle has Cartesian equation $(x-3)^2+(y+2)^2=16$. Let $z=x+iy$. Write a modulus equation for the circle and a modulus inequality for the region inside it.
+\end{exercise}
+
+\begin{exercise}
+    \label{ex:circle-point-positions}
+    Consider the circle $\lvert z+1-2i\rvert=3$. State its centre and radius. For each of $-1+4i$, $2+2i$ and $1-i$, determine whether the point it represents lies inside, on or outside the circle. Justify your answers using distances from the centre.
+\end{exercise}
 
 \begin{exercise}
     \label{ex:sketch-shifted-disk-and-intersection}
@@ -583,7 +612,7 @@ Thus, for example, $z_2=\sqrt{\sqrt{i}}$.
 \challengeexercise Let $f:\C\,\backslash\,\{-i\}\to\C$, $f(z)=(z-i)/(z+i)$. 
 \begin{itemize}
     \item[(a)] Show that $|f(z)|<1$ if and only if $\Im(z)>0$, and $|f(z)|=1$ if and only if $\Im (z)=0$. \textit{Hint. Let $z=x+yi$.}
-    \item[(b)] Make $z$ the subject of the equation $w=f(z)$. Hence, prove that for all $w\in\C$ with $|w|<1$, there is exactly one $z$ with $\Im (z)>0$ that satisfies $f(z)=w$. 
+    \item[(b)] If $w=f(z)$ for some $w\in\C$, determine an expression for $z$. Hence, prove that for all $w\in\C$ with $|w|<1$, there is exactly one $z$ with $\Im (z)>0$ that satisfies $f(z)=w$. 
 \end{itemize}
 \challengeexercise Define the polynomials $T_0(x)=1$, $T_1(x)=x$ and \[T_{n+1}(x)=2xT_n(x)-T_{n-1}(x),\quad n\in\Z^{+}.\]
 \begin{itemize}
