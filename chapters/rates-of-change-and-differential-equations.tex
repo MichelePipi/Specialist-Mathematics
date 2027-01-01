@@ -46,7 +46,7 @@ We proceed to make $\frac{dy}{dx}$ the subject of the equation. Let's apply this
 
 \vspace{1em}
 
-\textit{Recall.} A circle of radius $r$ centered at the origin is described by
+Recall that a circle of radius $r$ centred at the origin is described by
 $$x^2+y^2=r^2.$$
 Differentiating both sides with respect to $x$ gives
 $$\frac{d}{dx}\left(x^2+y^2\right) = \frac{d}{dx}(r^2),$$
@@ -1799,7 +1799,7 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
         $$\ln\left|\frac{y}{1000-y}\right| = 0.5t + c$$
         $$\therefore \frac{y}{1000-y} = \pm e^{c} \cdot e^{0.5t}$$
         $$\frac{1000-y}{y} = \pm e^{-c} \cdot e^{-0.5t}$$
-        $$\frac{1000}{y} - 1 = Ae^{-0.5t} \quad \{A = \pm e^{-c}\}$$
+        $$\frac{1000}{y} - 1 = Ae^{-0.5t}  \rlap{$\quad\{A=\pm e^{-c}\}$}$$
         $$y(t) = \frac{1000}{1 + Ae^{-0.5t}}.$$
         Substituting the initial condition $t = 0$, $y = 200$
         $$200 = \frac{1000}{1 + A}$$
@@ -1961,6 +1961,12 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
     \end{enumerate}
 \end{exercise}
 
+\challengeexercises
+\challengeexercise\label{ex:challenge-DE-substitution}
+Use the substitution $y=ux$ to find the particular solution to
+$$\frac{dy}{dx}=\frac{y}{x}+\frac{x}{y}$$
+for $x\ge1$, given that $y(1)=2.$
+
 \newpage
 \section{Chapter summary}
 \subsection{Implicit differentiation}
@@ -1981,7 +1987,7 @@ If $A(x,y)=B(x,y)=0$, then $\frac{dy}{dx}$ is undefined. This information alone 
     \item Solve for the required rate of change at that instant.
 \end{itemize}
 \subsection{Differential equations}
-A \textit{first-order ordinary differential equation} is an equation that relates an unknown function (dependent variable) to one or more of its derivatives with respect to one independent variable. The order of the highest derivative is one. \\
+An ordinary differential equation is an equation that relates an unknown function (dependent variable) to one or more of its derivatives with respect to one independent variable. First-order means the highest order of a derivative is one. \\
 A \textbf{solution} to a differential equation is a function defined in some interval that satisfies the differential equation.
 \begin{itemize}
     \item \textbf{General solution: }contains an arbitrary constant forming a `family of functions'
@@ -2004,10 +2010,10 @@ Specifying an initial condition $y(x_0)=y_0$ yields a particular solution curve 
 Suppose $y=y(x)$ and $x$ varies over time. Then $y$ varies over time. Their rates of change are connected by the chain rule:
 $$\frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}.$$
 \subsection{Logistic differential equation}
-\textbf{Logistic growth: }a growth pattern where a population (a relatively large quantity of a certain thing) begins to accelerate, then eventually plateaus as it approaches a limiting value. If $y$ denotes the quantity of the population, $P>0$ is the carrying capacity, and $k>0$ controls population growth, then
+\textbf{Logistic growth: }a growth pattern where a population begins to accelerate, then eventually plateaus as it approaches a limiting value. If $y$ denotes the quantity of the population, $P>0$ is the carrying capacity, and $k>0$ controls population growth, then
 $$\frac{dy}{dt}=k\left(P-y\right)y \quad\implies\quad y(t)=\frac{P}{1+Ae^{-kPt}}$$
-Solve using the identity:
-
+The differential equation is solved using the partial fractions identity:
+$$\frac{P}{\left(P-y\right)y}=\frac{1}{y}+\frac{1}{P-y}.$$
 Logistic growth is characterised by the condition that:
 $$\frac{dy}{dt}\to0 \quad\text{as}\quad y\to P.$$
 
