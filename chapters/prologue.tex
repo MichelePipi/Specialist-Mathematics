@@ -21,7 +21,31 @@ Similarly, $\Q$ is the set of numbers expressed in the form $p/q$, where $p$ and
 \begin{exercise}
     State the set of rational numbers greater than $5$ in set-builder notation.
 \end{exercise}
-\section{Sums and Products}
+\section{Intervals}
+We can write the set $\{x\in\R : 0\leq x\leq 1\}$ more briefly as $[0,1]$. This is an example of \emph{interval notation}.
+\begin{definition}
+    \label{def:real-interval}
+    An \emph{interval} of $\R$ is a set of one of the following forms, where $a,b\in\R$ and $a\leq b$.
+    \begin{align*}
+        (a,b) &= \{x\in\R : a < x < b\}\\
+        [a,b] &= \{x\in\R : a \leq x \leq b\}\\
+        (a,b] &= \{x\in\R : a < x \leq b\}\\
+        [a,b) &= \{x\in\R : a \leq x < b\}\\
+        (a,\infty) &= \{x\in\R : x > a\}\\
+        (-\infty,a) &= \{x\in\R : x < a\}\\
+        [a,\infty) &= \{x\in\R : x \geq a\}\\
+        (-\infty,a] &= \{x\in\R : x \leq a\}\\
+        (-\infty,\infty) &= \R
+    \end{align*}
+\end{definition}
+A square bracket includes the endpoint and a round bracket excludes it. For instance, $(0,1]$ contains $1$ but does not contain $0$. We always use round brackets at $-\infty$ and $\infty$ since neither is a real number.
+\Needspace{4\baselineskip}
+\begin{exercise}
+    \label{ex:real-interval-integers}
+    State the set of real numbers between $-10$ and $10$ inclusive in interval notation. State the set of \emph{integers} between $-10$ and $10$ inclusive in any form. 
+\end{exercise}
+
+\section{Sums and products}
 Unfortunately, a litany of notational quirks in mathematics are not emphasised enough for students to grasp. Namely, the summation notation $\sum_{i=1}^{n}$ is quite misunderstood by students. In this section, we will closely examine such notation and learn how to understand, interpret, and write clear mathematics. 
 Suppose we wish to add the first $100$ positive integers. We could write
 \[

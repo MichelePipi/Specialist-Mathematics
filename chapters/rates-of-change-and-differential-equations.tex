@@ -1679,9 +1679,32 @@ Note that partial fraction decomposition is \textit{not} assessable in this cour
         \item[(d)] Determine his acceleration at this instant.
     \end{enumerate}
 \end{exercise}
+Suppose a variable $y$ is a function of another variable $x$, that is $y=y(x)$. Suppose also $x$ varies over time, that is $x=x(t)$. Then $y$ also varies over time. If both functions are differentiable, their rates of change are connected by the chain rule:
+$$\frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}.$$
 \begin{example}
-    Super advanced chain rule example 
+    A spherical ballon has a slow leak. The rate at which the volume $V$ of air escapes is proportional to the radius $r$ of the balloon. Initially the radius is 10 cm, and after 27 minutes the radius is 8 cm. How long will it take for the balloon to fully deflate, assuming it remains spherical? Note that the volume of a sphere is $$V=\frac{4}{3}\pi r^3.$$
+    In this example, $V$ is a function of $r$, that is $V=\frac{4}{3}\pi r^3$, and $r$ varies over time which is currently an unknown relation. We must find the relation between $r$ and $t$ which will allow us to determine when the balloon is fully deflated.
+    $$\frac{dV}{dt}\propto r \quad\implies\quad \frac{dV}{dt}=-kr$$
+    for some positive constant $k$. We simply cannot separate the variables and integrate, so we use the chain rule
+    $$\frac{dV}{dt}=\frac{dV}{dr}\frac{dr}{dt},$$
+    thus
+    $$\frac{dV}{dr}\frac{dr}{dt}=-kr$$
+    $$4\pi r^2 \frac{dr}{dt}=-kr$$
+    $$4\pi r\frac{dr}{dt}=-k \rlap{\quad$(r>0).$}$$
+    Now we can separate variables and integrate,
+    $$\int4\pi r\,dr=\int-k\,dt$$
+    $$2\pi r^2=-kt+c.$$
+    Using the condition $r=10$ when $t=0$, so $c=200\pi$. Also $r=8$ when $t=27$, so
+    $$128\pi=-27k+200\pi \quad\implies\quad k=8\pi/3$$
+    $$\therefore2\pi r^2=-\frac{8\pi}{3}t+200\pi.$$
+    Since $r\ne0$, we can consider the balloon to be deflated as $r\to0$:
+    $$0=-\frac{8\pi}{3}t+200\pi \quad\implies\quad t=75.$$
+    Hence the balloon takes 75 minutes to deflate.
 \end{example}
+\begin{exercise}
+    A cylindrical storage tank with base radius 3 m containing oil is being emptied through an outlet in its base. At any moment, the oil leaves at a rate proportional to the square root of the oil's height $h$ in the tank. The height of the oil is 16 m initially, and it falls to 9 m after 20 minutes. Determine the time required for the tank to drain completely. Note that the volume $V$ of a cylinder with base radius $r$ and height $h$ is
+    $$V=\pi r^2h.$$
+\end{exercise}
 \begin{exercise}
     Suppose liquid flows out of the vertex of an initially full inverted cone with base radius $6$ cm and height $12$ cm into an initially empty rectangular tray of horizontal cross-sectional area $20\pi$ cm$^{2}$ at a constant rate of $12\pi$ cm$^3$s$^{-1}$. Assume that all liquid leaving the cone is collected in the tray without loss or overflow. At time $t$, the depth of the liquid remaining in the cone is $h$, and the depth of the liquid in the tray is $y$. The volume of a cone is given by $V_{cone}=\frac{1}{3}\pi r^2h$.
     \begin{enumerate}
@@ -1937,3 +1960,54 @@ where $A=\pm e^{-c}$ and the formula applies on intervals where the denominator 
         \end{center}
     \end{enumerate}
 \end{exercise}
+
+\newpage
+\section{Chapter summary}
+\subsection{Implicit differentiation}
+If $y$ is defined implicitly as a function of $x$, then by the chain rule,
+$$\frac{d}{dx}\left(y^n\right)=ny^{n-1}\frac{dy}{dx}.$$
+We solve for $\frac{dy}{dx}$ to obtain an expression for the derivative, which can then be evaluated to find the gradient at a particular point. \\
+Suppose $A(x,y)+B(x,y)\frac{dy}{dx}=0$. The tangent to a point on the curve is:
+\begin{itemize}
+    \item horizontal $\iff \frac{dy}{dx}=0 \iff A(x,y)=0,\, B(x,y)\ne0$
+    \item vertical $\iff \frac{dx}{dy}=-\frac{B(x,y)}{A(x,y)}=0 \iff B(x,y)=0,\, A(x,y)\ne0$
+\end{itemize}
+If $A(x,y)=B(x,y)=0$, then $\frac{dy}{dx}$ is undefined. This information alone is not enough to conclude that the tangent is vertical.
+\subsection{Related rates}
+\begin{itemize}
+    \item Construct an equation relating the two variables from the given scenario.
+    \item Differentiate with respect to time $t$ (or common parameter).
+    \item Substitute the known values and rates at the \textit{particular} point of interest.
+    \item Solve for the required rate of change at that instant.
+\end{itemize}
+\subsection{Differential equations}
+A \textit{first-order ordinary differential equation} is an equation that relates an unknown function (dependent variable) to one or more of its derivatives with respect to one independent variable. The order of the highest derivative is one. \\
+A \textbf{solution} to a differential equation is a function defined in some interval that satisfies the differential equation.
+\begin{itemize}
+    \item \textbf{General solution: }contains an arbitrary constant forming a `family of functions'
+    \item \textbf{Particular solution: } contains no arbitrary constants obtained from the \textbf{initial condition}
+\end{itemize}
+Solving differential equations
+$$\frac{dy}{dx}=f(x) \quad\implies\quad y=\int f(x)\,dx$$
+$$\frac{dy}{dx}=\frac{f(x)}{g(y)} \quad\implies\quad \int g(y)\,dy = \int f(x)\,dx$$
+\subsection{Slope fields}
+A slope field for the differential equation $\frac{dy}{dx}=f(x,y)$ where $f$ is defined on domain $D\subseteq\mathbb{R}^2$ is a graphical representation in the $xy$-plane consisting of short line segments centred at selected grid points $(x_i,y_j)\in D$ each drawn with slope
+$$m_{i,j}=f(x_i,y_j).$$
+Specifying an initial condition $y(x_0)=y_0$ yields a particular solution curve passing through ($x_0,y_0$).
+\subsection{Modelling}
+\begin{itemize}
+    \item Formulate a separable differential equation to represent the given scenario
+    \item Solve to obtain a general solution
+    \item Apply the initial condition specific to the problem
+    \item Calculate any required quantities (e.g. height, volume, time taken, etc)
+\end{itemize}
+Suppose $y=y(x)$ and $x$ varies over time. Then $y$ varies over time. Their rates of change are connected by the chain rule:
+$$\frac{dy}{dt}=\frac{dy}{dx}\frac{dx}{dt}.$$
+\subsection{Logistic differential equation}
+\textbf{Logistic growth: }a growth pattern where a population (a relatively large quantity of a certain thing) begins to accelerate, then eventually plateaus as it approaches a limiting value. If $y$ denotes the quantity of the population, $P>0$ is the carrying capacity, and $k>0$ controls population growth, then
+$$\frac{dy}{dt}=k\left(P-y\right)y \quad\implies\quad y(t)=\frac{P}{1+Ae^{-kPt}}$$
+Solve using the identity:
+
+Logistic growth is characterised by the condition that:
+$$\frac{dy}{dt}\to0 \quad\text{as}\quad y\to P.$$
+
